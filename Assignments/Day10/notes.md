@@ -22,6 +22,7 @@ printReverseOrder(Arr);
 ====================================================================
 
 understand about concept of coercion in JS
+
 coercion is the automatic or implicit conversion from one data type to another data type
 
 
