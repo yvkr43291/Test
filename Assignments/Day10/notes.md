@@ -20,11 +20,13 @@ function printReverseOrder(Arr) {
 printReverseOrder(Arr);
 
 ====================================================================
+
 understand about concept of coercion in JS
 coercion is the automatic or implicit conversion from one data type to another data type
 
 
 ====================================================================
+
 WAP to to check if a given value present or not without using any built in method
 
 let fruits = ["Apple", "Banana", "Mango", 10, 20];
