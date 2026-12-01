@@ -53,7 +53,7 @@ for (let i=1; i<=arr.length; i++){
 }
 console.log("print Max value:" + secondmax); */
 
-let arr = [90, 50, 40, 20, 30, 60, 90, 80, 70, 20, 10]
+/* let arr = [90, 50, 40, 20, 30, 60, 90, 80, 70, 20, 10]
 let search;
 function present(search) {
     for (let i = 0; i < arr.length; i++) {
@@ -65,4 +65,21 @@ function present(search) {
 
 }
 
-present(20);
+present(20); */
+
+let arr = [20, 50, 10, 40, 90, 10];
+let search;
+function duplicate(search) {
+
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] === search && arr[j] === search) {
+                return console.log(true);
+            }
+        }
+    }
+    return console.log(false);
+}
+
+duplicate(10);
+
