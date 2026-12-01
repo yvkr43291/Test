@@ -43,4 +43,15 @@ let arr = [10,20,30,40,50,20,25, "Sai"];
  //console.log(arr.find((n) => n > 10));
 
  //console.log(arr.findLast((n) => n % 2 !== 0));
+//let res = arr.toSorted();
+// console.log(res);
+//console.log(arr.toReversed());
+//let arr2 = [10,...arr, 30]
+//console.log(arr2);
+
+//let [a,b,...c] = [10,20,30,40,50,60];
+
+//console.log(a);
+//console.log(b);
+//console.log(c);
     
