@@ -32,3 +32,7 @@ console.log(arr);
 let arr1: any[] = ["apple", "banana", 125];  // Generic array type
 console.log(arr1);
 
+let t: readonly [string, number] = ["Hello", 42];  // Tuple is a fixed-length array with specified types
+console.log(t);
+
+
