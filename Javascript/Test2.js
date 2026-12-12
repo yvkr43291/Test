@@ -67,7 +67,7 @@ function present(search) {
 
 present(20); */
 
-let arr = [20, 50, 10, 40, 90, 10];
+/* let arr = [20, 50, 10, 40, 90, 10];
 let search;
 function duplicate(search) {
 
@@ -81,5 +81,32 @@ function duplicate(search) {
     return console.log(false);
 }
 
-duplicate(10);
+duplicate(10); */
+
+
+
+let Arr = [10, 20, 30, 40, 50,50, 5];
+
+    /* let revArr = Arr.reverse()
+    console.log(revArr);
+let dup = Arr.filter((item, index) => Arr.indexOf(item) !== index);
+console.log(dup);
+
+let max = Math.max(...Arr);
+console.log(max);
+
+for (let i = 0; i < Arr.length; i++) {
+    if(Arr[i] % 2 === 0){
+        console.log("number is even" + " " +Arr[i]);
+
+    }else
+        console.log("number is odd" + " " +Arr[i]);
+} */
+
+let remove = [new Set(Arr)];
+console.log(remove);
+
+let str = "Hello World";
+console.log(str.length);
+
 
