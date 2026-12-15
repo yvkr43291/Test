@@ -23,8 +23,21 @@ console.log((kk as string).toUpperCase());
      console.log(aa.toUpperCase()); */
 
 function sum(a: number, b:number, c?:number): number{
+    a=20;
+    b=20;
     return a+b;
 }
 
-console.log(sum(10,20));
+//console.log(sum(10,20));
+
+function sum1(a: number, b:number, c?:number): number{
+    sum(10, 10, 10);
+    if(c){
+        return a+b+c;
+    }
+    return a+b;
+}
+
+console.log(sum1(10,20,30));
+
 

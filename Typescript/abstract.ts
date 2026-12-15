@@ -20,3 +20,5 @@ class Cat extends Dog {
     
 let d = new Cat();
  console.log(d.makeSound(10,20));
+
+     
