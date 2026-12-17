@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('My first Playwright test', async ({ page }) => {
+test('My first Playwright test', async ({ page }) => {
    await page.goto('https://mdbasheer333.github.io/equalitydemosite/');
     await page.waitForTimeout(5000);
    // await page.getByPlaceholder("Enter username").first().fill("krishna");
@@ -21,5 +21,6 @@ test.only('My first Playwright test', async ({ page }) => {
    await expect(
         page.getByTitle('Help Link', { exact: true })
     ).toBeVisible();
+    
 
 });
