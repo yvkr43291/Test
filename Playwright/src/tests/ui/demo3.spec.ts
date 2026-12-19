@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test.only("test 3", async ({ page }) => {
+test("test 3", async ({ page }) => {
     await page.goto('https://mdbasheer333.github.io/equalitydemosite/');
     await page.locator('.colorBtn').first().click();
     await page.waitForTimeout(5000);
