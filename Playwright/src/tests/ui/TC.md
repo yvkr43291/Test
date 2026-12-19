@@ -18,5 +18,10 @@ Click on logout link
 Verify the sucessfully logged out
 =====================================================================
 Test3: Verify the Categories in home page
+steps: 
+Navigate to https://demowebshop.tricentis.com/
+Verify the Categories list Books, computers, Electronics, Apparel& shoes, Digital downloads, jewelry, Gift cards
+====================================================================
+
 Test4: Verify the community poll sucess message
 Test5: Verify the added cart the Book in Shopping cart
