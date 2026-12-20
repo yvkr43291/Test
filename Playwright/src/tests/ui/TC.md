@@ -29,7 +29,7 @@ Login with Email and password
 click on Excellent and then vote
 verify the voted message
 ====================================================================
-Test5: Verify the added cart the Book in Shopping cart
+Test5: Verify the added cart in Shopping cart
 steps:
 Navigate to https://demowebshop.tricentis.com/
 Login with Email and password
@@ -39,5 +39,14 @@ Enter the Receipt Name, Receipt Email and Message
 click on shopping cart
 Verify the Added cart is in the Shopping cart
 ====================================================================
-
+Test6: Verify Newsletter subscripton
+Test7: Verify update shopping cart 
+Test8: Verify Continue shopping cart
+Test9: Verify Estimate shopping
+Test10: Verify shopping cart order successfully placed
+Test11: Verify print Order information
+Test12: Verify pdf invoice order information
+Test13: Verify Reorder
+Test14: Verify Change Password
+Test15: Verify Add New addresses to my account
 
