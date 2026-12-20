@@ -31,4 +31,13 @@ verify the voted message
 ====================================================================
 Test5: Verify the added cart the Book in Shopping cart
 steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Giftcards category
+Click Add to card for gift card
+Enter the Receipt Name, Receipt Email and Message
+click on shopping cart
+Verify the Added cart is in the Shopping cart
+====================================================================
+
 

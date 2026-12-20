@@ -92,6 +92,5 @@ test.only("Test5: Verify the added cart in shopping cart", async ({page})=>{
     await page.locator('li#topcartlink a.ico-cart').click();
     await page.waitForTimeout(2000);
     await expect(page.locator("td.product-picture img")).toBeVisible();
-
 });
 
