@@ -22,6 +22,13 @@ steps:
 Navigate to https://demowebshop.tricentis.com/
 Verify the Categories list Books, computers, Electronics, Apparel& shoes, Digital downloads, jewelry, Gift cards
 ====================================================================
-
 Test4: Verify the community poll sucess message
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+click on Excellent and then vote
+verify the voted message
+====================================================================
 Test5: Verify the added cart the Book in Shopping cart
+steps:
+
