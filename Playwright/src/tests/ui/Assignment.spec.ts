@@ -56,7 +56,7 @@ async function login(page) {
     await page.waitForTimeout(2000);
 }
 
-test.only("Test4: Verify the community poll", async ({ page }) => {
+test("Test4: Verify the community poll", async ({ page }) => {
     await login(page);
     const present = await page.getByLabel("Excellent").count();
     if (present > 0) {
@@ -77,3 +77,21 @@ test.only("Test4: Verify the community poll", async ({ page }) => {
         }
     }
 });
+
+test.only("Test5: Verify the added cart in shopping cart", async ({page})=>{
+    await login(page);
+    await page.locator("div.listbox ul.list").getByText('Gift Cards').click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByLabel("Recipient's Name:").fill('pushpha');
+    await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
+    await page.getByLabel("Message:").fill('pushpha the rule');
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.locator('li#topcartlink a.ico-cart').click();
+    await page.waitForTimeout(2000);
+    await expect(page.locator("td.product-picture img")).toBeVisible();
+
+});
+
