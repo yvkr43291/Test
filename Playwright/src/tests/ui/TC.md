@@ -40,7 +40,26 @@ click on shopping cart
 Verify the Added cart is in the Shopping cart
 ====================================================================
 Test6: Verify Newsletter subscripton
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Subscribe
+Verify the message
+====================================================================
 Test7: Verify update shopping cart 
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Giftcards category
+Click Add to card for gift card
+Enter the Receipt Name, Receipt Email and Message
+click on shopping cart
+Verify the Added cart is in the Shopping cart
+Click on Update shopping cart
+Edit the product value
+Click on Update shopping cart
+Verify the updated qty value in the cart
+=======================================================
 Test8: Verify Continue shopping cart
 Test9: Verify Estimate shopping
 Test10: Verify shopping cart order successfully placed

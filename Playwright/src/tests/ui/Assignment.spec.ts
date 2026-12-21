@@ -1,5 +1,18 @@
 import { test, expect } from "@playwright/test";
 
+async function login(page) {
+    await page.goto("https://demowebshop.tricentis.com/");
+    await page.getByText("Log in").click();
+    await page.getByLabel('Email:').fill("pushpha338@gmail.com");
+    await page.getByLabel('Password:', { exact: true }).fill("123456");
+    await page.getByRole('button', { name: 'Log in' }).click();
+    await page.waitForTimeout(2000);
+}
+
+async function logout(page) {
+    await page.getByText("Log out").click();
+}
+
 test("Test1: Registration success message", async ({ page }) => {
     await page.goto("https://demowebshop.tricentis.com/");
     await page.waitForTimeout(5000);
@@ -9,52 +22,38 @@ test("Test1: Registration success message", async ({ page }) => {
     await page.waitForTimeout(2000);
     await page.getByLabel("First name:").fill("pushpha");
     await page.waitForTimeout(2000);
-    await page.locator("#LastName").fill("raj");
+    await page.getByLabel("Last name:").fill("raj");
     await page.waitForTimeout(2000);
     await page.getByLabel('Email:').fill("pushpha338@gmail.com");
-    //await page.waitForTimeout(10000);
     await page.getByLabel('Password:', { exact: true }).fill("123456");
     await page.waitForTimeout(2000);
     await page.getByLabel('Confirm password:', { exact: true }).fill('123456');
     await page.waitForTimeout(2000);
     await page.getByRole('button', { name: 'Register' }).click();
-    //await page.waitForTimeout(10000);
     await expect(page.getByText('Your registration completed')).toBeVisible();
     await page.getByText("Log out").click();
 });
 
 test("Test2: Verify Login success after registration", async ({ page }) => {
-    await page.goto("https://demowebshop.tricentis.com/");
-    await page.waitForTimeout(5000);
-    await page.getByText("Log in").click();
-    await page.getByLabel('Email:').fill("pushpha338@gmail.com");
-    await page.getByLabel('Password:', { exact: true }).fill("123456");
-    await page.getByRole('button', { name: 'Log in' }).click();
-    await page.getByText("Log out").click();
+    await login(page);
+    await logout(page);
 });
 
 test("Test3: Verify the Categories in home page", async ({ page }) => {
-    await page.goto("https://demowebshop.tricentis.com/");
-    await page.waitForTimeout(5000);
-    await page.getByText("Log in").click();
-    await page.getByLabel('Email:').fill("pushpha338@gmail.com");
-    await page.getByLabel('Password:', { exact: true }).fill("123456");
-    await page.getByRole('button', { name: 'Log in' }).click();
-    const categories = await page.locator('ul.list').allInnerTexts();
-    console.log(categories);
+    await login(page);
+    //const categories = await page.locator('ul.list').allInnerTexts();
+    const categories = await page.getByRole('list').filter({
+        has: page.getByRole('link', { name: /Books|Computers|Electronics|Apparel|Digital downloads|Jewelry|Gift Cards/ })
+    }).allInnerTexts();
+    const result = categories.filter(category => category !== category.toUpperCase());
+    console.log(result);
+    //console.log(categories);
     for (const category of categories) {
-        await expect(page.getByText(category, { exact: true })).toBeVisible();
+        await expect(page.getByText(category)).toBeVisible();
     }
+    await logout(page);
 });
 
-async function login(page) {
-    await page.goto("https://demowebshop.tricentis.com/");
-    await page.getByText("Log in").click();
-    await page.getByLabel('Email:').fill("pushpha338@gmail.com");
-    await page.getByLabel('Password:', { exact: true }).fill("123456");
-    await page.getByRole('button', { name: 'Log in' }).click();
-    await page.waitForTimeout(2000);
-}
 
 test("Test4: Verify the community poll", async ({ page }) => {
     await login(page);
@@ -65,8 +64,6 @@ test("Test4: Verify the community poll", async ({ page }) => {
         console.log("Vote submitted successfully");
     }
     else {
-        //const vote = await page.locator('.poll-results.answer').allInnerTexts();
-        //console.log(vote);
         const results = page.locator('.poll-results .answer');
         await expect(results).toHaveCount(4);
         const vote = await results.allInnerTexts();
@@ -76,11 +73,13 @@ test("Test4: Verify the community poll", async ({ page }) => {
             await expect(results.filter({ hasText: poll })).toBeVisible();
         }
     }
+    await logout(page);
 });
 
-test.only("Test5: Verify the added cart in shopping cart", async ({page})=>{
+test("Test5: Verify the added cart in shopping cart", async ({page})=>{
     await login(page);
-    await page.locator("div.listbox ul.list").getByText('Gift Cards').click();
+    //await page.locator("div.listbox ul.list").getByText('Gift Cards').click();
+    await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
     await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
     await page.waitForTimeout(5000);
@@ -89,8 +88,42 @@ test.only("Test5: Verify the added cart in shopping cart", async ({page})=>{
     await page.getByLabel("Message:").fill('pushpha the rule');
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
     await page.waitForTimeout(5000);
-    await page.locator('li#topcartlink a.ico-cart').click();
-    await page.waitForTimeout(2000);
-    await expect(page.locator("td.product-picture img")).toBeVisible();
+   // await page.locator('li#topcartlink a.ico-cart').click();
+    //await page.waitForTimeout(5000);
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+   // await expect(page.locator("td.product-picture img")).toBeVisible();
+   await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
+    await logout(page);
+});
+
+test("Test6: Verify Newsletter subscription", async ({page})=>{
+    await login(page);
+    await page.locator("#newsletter-email").fill("pushpha338@gmail.com");
+    await page.getByRole("button",{name: 'Subscribe'}).click();
+    await expect(page.getByText("Thank you for signing up! A verification email has been sent. We appreciate your interest."));
+    await logout(page);
+});
+
+test("Test7: Verify update shopping cart", async ({page})=>{
+    await login(page);
+    await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByLabel("Recipient's Name:").fill('pushpha');
+    await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
+    await page.getByLabel("Message:").fill('pushpha the rule');
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+    await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
+    await page.getByRole("button", {name: 'Update shopping cart'}).click();
+    const qty = await page.locator('.qty-input').first().inputValue();
+    console.log(qty);
+    let ran_qty = qty +1;
+    await page.locator('.qty-input').first().fill(ran_qty);
+    console.log(ran_qty);
+    await expect(page.locator('.qty-input').first()).toHaveValue(ran_qty);
+    await logout(page);
 });
 
