@@ -1,6 +1,6 @@
-import { test, expect } from "@playwright/test";
-
-async function login(page) {
+import { test, expect, Page } from "@playwright/test";
+ 
+async function login(page: Page) {
     await page.goto("https://demowebshop.tricentis.com/");
     await page.getByText("Log in").click();
     await page.getByLabel('Email:').fill("pushpha338@gmail.com");
@@ -9,7 +9,7 @@ async function login(page) {
     await page.waitForTimeout(2000);
 }
 
-async function logout(page) {
+async function logout(page: Page) {
     await page.getByText("Log out").click();
 }
 
@@ -145,5 +145,9 @@ test("Test8: Verify Continue shopping cart", async ({page})=>{
     await page.getByLabel("Message:").fill('pushpha the rule');
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
     await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
+});
+
+test("Test9: Verify Estimate shopping", async ({page})=>{
+    await login(page);
 });
 
