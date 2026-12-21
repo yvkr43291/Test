@@ -114,7 +114,6 @@ test("Test7: Verify update shopping cart", async ({page})=>{
     await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
     await page.getByLabel("Message:").fill('pushpha the rule');
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
     await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
     await page.getByRole("button", {name: 'Update shopping cart'}).click();
@@ -125,5 +124,26 @@ test("Test7: Verify update shopping cart", async ({page})=>{
     console.log(ran_qty);
     await expect(page.locator('.qty-input').first()).toHaveValue(ran_qty);
     await logout(page);
+});
+
+test("Test8: Verify Continue shopping cart", async ({page})=>{
+    await login(page);
+    await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByLabel("Recipient's Name:").fill('pushpha');
+    await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
+    await page.getByLabel("Message:").fill('pushpha the rule');
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+    await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
+    await page.getByRole('button', {name: 'Continue shopping', exact: true}).click();
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.getByLabel("Recipient's Name:").fill('pushpha');
+    await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
+    await page.getByLabel("Message:").fill('pushpha the rule');
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
 });
 
