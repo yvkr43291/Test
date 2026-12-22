@@ -74,6 +74,7 @@ click on add cart same
 Verify the shopping cart
 =======================================================
 Test9: Verify Estimate shopping
+steps:
 Navigate to https://demowebshop.tricentis.com/
 Login with Email and password
 Click on Books
@@ -84,6 +85,21 @@ Click on Estimate shopping
 Verify the details
 ===========================================================
 Test10: Verify shopping cart order successfully placed
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Books
+click on Add to cart
+Click on shopping cart
+Check the Terms
+Click checkout
+Enter the Billing Address
+continue shipping Method
+continue Payemnt mthod
+continue payment info
+confirm order
+continue success order
+=============================================================
 Test11: Verify print Order information
 Test12: Verify pdf invoice order information
 Test13: Verify Reorder
