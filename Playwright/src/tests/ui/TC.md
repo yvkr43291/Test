@@ -74,6 +74,15 @@ click on add cart same
 Verify the shopping cart
 =======================================================
 Test9: Verify Estimate shopping
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Books
+click on Add to cart
+Click on shopping cart
+select the country like india
+Click on Estimate shopping
+Verify the details
+===========================================================
 Test10: Verify shopping cart order successfully placed
 Test11: Verify print Order information
 Test12: Verify pdf invoice order information

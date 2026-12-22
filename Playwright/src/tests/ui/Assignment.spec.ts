@@ -149,5 +149,18 @@ test("Test8: Verify Continue shopping cart", async ({page})=>{
 
 test("Test9: Verify Estimate shopping", async ({page})=>{
     await login(page);
+    await page.getByRole('link', {name:'Books'}).first().click();
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+    await page.getByLabel("Country:").selectOption("India");
+    await page.getByRole('button', {name:'Estimate shipping'}).click();
+    const expectedOptions = [
+    'Ground (0.00)',
+    'Next Day Air (0.00)',
+    '2nd Day Air (0.00)',
+    'In-Store Pickup (0.00)'
+    ];
+    await expect(page.locator('.option-name')).toHaveText(expectedOptions);
+
 });
 
