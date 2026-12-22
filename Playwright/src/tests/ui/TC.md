@@ -100,8 +100,40 @@ continue payment info
 confirm order
 continue success order
 =============================================================
-Test11: Verify print Order information
-Test12: Verify pdf invoice order information
+Test11: Verify pdf invoice download Order information
+stpes:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Books
+click on Add to cart
+Click on shopping cart
+Check the Terms
+Click checkout
+Enter the Billing Address
+continue shipping Method
+continue Payemnt mthod
+continue payment info
+confirm order
+click success order
+Click pdf invoice and save
+=============================================================
+Test12: Verify print order information
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Books
+click on Add to cart
+Click on shopping cart
+Check the Terms
+Click checkout
+Enter the Billing Address
+continue shipping Method
+continue Payemnt mthod
+continue payment info
+confirm order
+click success order
+Click print invoice and save
+============================================================
 Test13: Verify Reorder
 Test14: Verify Change Password
 Test15: Verify Add New addresses to my account

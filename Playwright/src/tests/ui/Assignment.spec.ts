@@ -197,3 +197,66 @@ test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
     await page.getByRole('button', { name: 'Continue' }).click();
     await logout(page);
 });
+
+test("Test11: Verify pdf invoice Order information", async ({page})=>{
+    await login(page);
+    await page.waitForTimeout(5000);
+    await page.getByRole('link', {name:'Books'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+    await page.locator("#termsofservice").check();
+    await page.getByRole('button', {name:'checkout'}).click();
+    await page.locator('#billing-address-select').selectOption('New Address');
+    await page.getByLabel("Country:").selectOption("India");
+    await page.getByLabel("City:").fill("ongole");
+    await page.getByLabel("Address 1:").fill("ongole");
+    await page.getByLabel("Zip / postal code:").fill(randomZipcode());
+    await page.getByLabel("Phone number:").fill("9856895689");
+    await page.getByRole('button', {name: 'Continue'}).click();
+    await page.waitForTimeout(5000);
+    await page.locator('#shipping-buttons-container .new-address-next-step-button').click();
+    await page.locator('#shipping-method-buttons-container .shipping-method-next-step-button').click();
+    await page.locator('#payment-method-buttons-container .payment-method-next-step-button').click();
+    await page.locator('#payment-info-buttons-container .payment-info-next-step-button').click();
+    await page.locator('#confirm-order-buttons-container .confirm-order-next-step-button').click();
+    await page.getByText("Click here for order details.").click();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByText('PDF Invoice').click();
+    const download = await downloadPromise;
+    await download.saveAs('C:/Test/reports/DemoWebShoporder.pdf');
+    await logout(page);
+});
+
+test("Test12: Verify print Order information", async ({page})=>{
+    await login(page);
+    await page.waitForTimeout(5000);
+    await page.getByRole('link', {name:'Books'}).first().click();
+    await page.waitForTimeout(5000);
+    await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
+    await page.waitForTimeout(5000);
+    await page.locator("#termsofservice").check();
+    await page.getByRole('button', {name:'checkout'}).click();
+    await page.locator('#billing-address-select').selectOption('New Address');
+    await page.getByLabel("Country:").selectOption("India");
+    await page.getByLabel("City:").fill("ongole");
+    await page.getByLabel("Address 1:").fill("ongole");
+    await page.getByLabel("Zip / postal code:").fill(randomZipcode());
+    await page.getByLabel("Phone number:").fill("9856895689");
+    await page.getByRole('button', {name: 'Continue'}).click();
+    //await page.waitForTimeout(5000);
+    await page.locator('#shipping-buttons-container .new-address-next-step-button').click();
+    await page.locator('#shipping-method-buttons-container .shipping-method-next-step-button').click();
+    await page.locator('#payment-method-buttons-container .payment-method-next-step-button').click();
+    await page.locator('#payment-info-buttons-container .payment-info-next-step-button').click();
+    await page.locator('#confirm-order-buttons-container .confirm-order-next-step-button').click();
+    await page.getByText("Click here for order details.").click();
+    await page.getByText('Print').click();
+    await page.pdf({
+        path: 'C:/Test/reports/DemoWebShopOrderprint.pdf',
+        format: 'A4',
+        printBackground: true
+    });
+    
+});
