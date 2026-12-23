@@ -135,6 +135,21 @@ click success order
 Click print invoice and save
 ============================================================
 Test13: Verify Reorder
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+Click on Books
+click on Add to cart
+Click on shopping cart
+Check the Terms
+Click checkout
+Enter the Billing Address
+continue shipping Method
+continue Payemnt mthod
+continue payment info
+confirm order
+
+==========================================================
 Test14: Verify Change Password
 Test15: Verify Add New addresses to my account
 
