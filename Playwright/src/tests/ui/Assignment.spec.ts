@@ -6,7 +6,6 @@ async function login(page: Page) {
     await page.getByLabel('Email:').fill("pushpha338@gmail.com");
     await page.getByLabel('Password:', { exact: true }).fill("123456");
     await page.getByRole('button', { name: 'Log in' }).click();
-    await page.waitForTimeout(2000);
 }
 
 async function logout(page: Page) {
@@ -19,20 +18,13 @@ function randomZipcode() {
 
 test("Test1: Registration success message", async ({ page }) => {
     await page.goto("https://demowebshop.tricentis.com/");
-    await page.waitForTimeout(5000);
     await page.getByText("Register").click();
-    await page.waitForTimeout(5000);
     await page.getByText("Male", { exact: true }).click();
-    await page.waitForTimeout(2000);
     await page.getByLabel("First name:").fill("pushpha");
-    await page.waitForTimeout(2000);
     await page.getByLabel("Last name:").fill("raj");
-    await page.waitForTimeout(2000);
     await page.getByLabel('Email:').fill("pushpha338@gmail.com");
     await page.getByLabel('Password:', { exact: true }).fill("123456");
-    await page.waitForTimeout(2000);
     await page.getByLabel('Confirm password:', { exact: true }).fill('123456');
-    await page.waitForTimeout(2000);
     await page.getByRole('button', { name: 'Register' }).click();
     await expect(page.getByText('Your registration completed')).toBeVisible();
     await page.getByText("Log out").click();
@@ -45,13 +37,11 @@ test("Test2: Verify Login success after registration", async ({ page }) => {
 
 test("Test3: Verify the Categories in home page", async ({ page }) => {
     await login(page);
-    //const categories = await page.locator('ul.list').allInnerTexts();
     const categories = await page.getByRole('list').filter({
         has: page.getByRole('link', { name: /Books|Computers|Electronics|Apparel|Digital downloads|Jewelry|Gift Cards/ })
     }).allInnerTexts();
     const result = categories.filter(category => category !== category.toUpperCase());
     console.log(result);
-    //console.log(categories);
     for (const category of categories) {
         await expect(page.getByText(category)).toBeVisible();
     }
@@ -82,20 +72,13 @@ test("Test4: Verify the community poll", async ({ page }) => {
 
 test("Test5: Verify the added cart in shopping cart", async ({page})=>{
     await login(page);
-    //await page.locator("div.listbox ul.list").getByText('Gift Cards').click();
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByLabel("Recipient's Name:").fill('pushpha');
     await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
     await page.getByLabel("Message:").fill('pushpha the rule');
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
-    await page.waitForTimeout(5000);
-   // await page.locator('li#topcartlink a.ico-cart').click();
-    //await page.waitForTimeout(5000);
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
-   // await expect(page.locator("td.product-picture img")).toBeVisible();
    await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
     await logout(page);
 });
@@ -111,9 +94,7 @@ test("Test6: Verify Newsletter subscription", async ({page})=>{
 test("Test7: Verify update shopping cart", async ({page})=>{
     await login(page);
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByLabel("Recipient's Name:").fill('pushpha');
     await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
     await page.getByLabel("Message:").fill('pushpha the rule');
@@ -133,9 +114,7 @@ test("Test7: Verify update shopping cart", async ({page})=>{
 test("Test8: Verify Continue shopping cart", async ({page})=>{
     await login(page);
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByLabel("Recipient's Name:").fill('pushpha');
     await page.getByLabel("Recipient's Email:").fill("pushpha338@gmail.com");
     await page.getByLabel("Message:").fill('pushpha the rule');
@@ -154,12 +133,10 @@ test("Test8: Verify Continue shopping cart", async ({page})=>{
 
 test("Test9: Verify Estimate shopping", async ({page})=>{
     await login(page);
-    await page.waitForTimeout(5000);
     await page.getByRole('link', {name:'Books'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.locator('.bar-notification')).toContainText('The product has been added');
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
-    await page.waitForTimeout(5000);
     await page.getByLabel("Country:").selectOption("India");
     await page.getByRole('button', {name:'Estimate shipping'}).click();
     const expectedOptions = [
@@ -174,10 +151,9 @@ test("Test9: Verify Estimate shopping", async ({page})=>{
 
 test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
     await login(page);
-    await page.waitForTimeout(5000);
     await page.getByRole('link', {name:'Books'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.locator('.bar-notification')).toContainText('The product has been added');
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
     await page.locator("#termsofservice").check();
     await page.getByRole('button', {name:'checkout'}).click();
@@ -188,7 +164,6 @@ test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
     await page.getByLabel("Zip / postal code:").fill(randomZipcode());
     await page.getByLabel("Phone number:").fill("9856895689");
     await page.getByRole('button', {name: 'Continue'}).click();
-    await page.waitForTimeout(5000);
     await page.locator('#shipping-buttons-container .new-address-next-step-button').click();
     await page.locator('#shipping-method-buttons-container .shipping-method-next-step-button').click();
     await page.locator('#payment-method-buttons-container .payment-method-next-step-button').click();
@@ -200,10 +175,9 @@ test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
 
 test("Test11: Verify pdf invoice Order information", async ({page})=>{
     await login(page);
-    await page.waitForTimeout(5000);
     await page.getByRole('link', {name:'Books'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.locator('.bar-notification')).toContainText('The product has been added');
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
     await page.locator("#termsofservice").check();
     await page.getByRole('button', {name:'checkout'}).click();
@@ -214,7 +188,6 @@ test("Test11: Verify pdf invoice Order information", async ({page})=>{
     await page.getByLabel("Zip / postal code:").fill(randomZipcode());
     await page.getByLabel("Phone number:").fill("9856895689");
     await page.getByRole('button', {name: 'Continue'}).click();
-    await page.waitForTimeout(5000);
     await page.locator('#shipping-buttons-container .new-address-next-step-button').click();
     await page.locator('#shipping-method-buttons-container .shipping-method-next-step-button').click();
     await page.locator('#payment-method-buttons-container .payment-method-next-step-button').click();
@@ -230,12 +203,10 @@ test("Test11: Verify pdf invoice Order information", async ({page})=>{
 
 test("Test12: Verify print Order information", async ({page})=>{
     await login(page);
-    await page.waitForTimeout(5000);
     await page.getByRole('link', {name:'Books'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.locator('.bar-notification')).toContainText('The product has been added');
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
-    await page.waitForTimeout(5000);
     await page.locator("#termsofservice").check();
     await page.getByRole('button', {name:'checkout'}).click();
     await page.locator('#billing-address-select').selectOption('New Address');
@@ -245,7 +216,6 @@ test("Test12: Verify print Order information", async ({page})=>{
     await page.getByLabel("Zip / postal code:").fill(randomZipcode());
     await page.getByLabel("Phone number:").fill("9856895689");
     await page.getByRole('button', {name: 'Continue'}).click();
-    //await page.waitForTimeout(5000);
     await page.locator('#shipping-buttons-container .new-address-next-step-button').click();
     await page.locator('#shipping-method-buttons-container .shipping-method-next-step-button').click();
     await page.locator('#payment-method-buttons-container .payment-method-next-step-button').click();
@@ -262,11 +232,11 @@ test("Test12: Verify print Order information", async ({page})=>{
 });
 
 test("Test13: Verify Re Order", async ({page})=>{
+    await page.waitForLoadState('domcontentloaded');
     await login(page);
-    await page.waitForTimeout(5000);
     await page.getByRole('link', {name:'Books'}).first().click();
-    await page.waitForTimeout(5000);
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
+    await expect(page.locator('.bar-notification')).toContainText('The product has been added');
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
     await page.locator("#termsofservice").check();
     await page.getByRole('button', {name:'checkout'}).click();
@@ -300,5 +270,4 @@ test("Test13: Verify Re Order", async ({page})=>{
     await page.locator('#confirm-order-buttons-container .confirm-order-next-step-button').click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await logout(page);
-    
 });
