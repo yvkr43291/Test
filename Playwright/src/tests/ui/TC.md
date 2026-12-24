@@ -148,7 +148,12 @@ continue shipping Method
 continue Payemnt mthod
 continue payment info
 confirm order
-
+Click on Re order
+again enter Billing Addresss
+click on shipping methos, payment method, payment info
+click on confirm
+click on continue
+Verify successful order
 ==========================================================
 Test14: Verify Change Password
 Test15: Verify Add New addresses to my account
