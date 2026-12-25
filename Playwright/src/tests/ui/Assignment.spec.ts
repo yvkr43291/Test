@@ -16,13 +16,17 @@ function randomZipcode() {
     return Math.floor(10000 + Math.random() * 90000).toString();
 }
 
+function randomEmail() {
+    return `pushpha${Date.now()}@gmail.com`;
+}
+
 test("Test1: Registration success message", async ({ page }) => {
     await page.goto("https://demowebshop.tricentis.com/");
     await page.getByText("Register").click();
     await page.getByText("Male", { exact: true }).click();
     await page.getByLabel("First name:").fill("pushpha");
     await page.getByLabel("Last name:").fill("raj");
-    await page.getByLabel('Email:').fill("pushpha338@gmail.com");
+    await page.getByLabel('Email:').fill(randomEmail());
     await page.getByLabel('Password:', { exact: true }).fill("123456");
     await page.getByLabel('Confirm password:', { exact: true }).fill('123456');
     await page.getByRole('button', { name: 'Register' }).click();
