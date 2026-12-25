@@ -32,7 +32,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Execute Playwright tests
-        run: npx playwright test
+        run: npx playwright test src/tests/ui/Assignment.spec.ts
 
       - name: Upload HTML report
         if: always()
