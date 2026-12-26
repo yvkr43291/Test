@@ -1,5 +1,7 @@
 name: Playwright Tests
 
+run-name: Playwright - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }}
+
 on:
   push:
     branches:
@@ -43,10 +45,11 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Execute BVT Tests automatically or select suite manually
+        shell: bash
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            npx playwright test src/tests/ui/Assignment.spec.ts
-           elif [ "${{ inputs.test_suite }}" = "All" ]; then
+            npx playwright test src/tests/ui/Assignment.spec.ts --grep "@BVT"
+          elif [ "${{ inputs.test_suite }}" = "All" ]; then
             npx playwright test src/tests/ui/Assignment.spec.ts
           else
             npx playwright test src/tests/ui/Assignment.spec.ts --grep "@${{ inputs.test_suite }}"
