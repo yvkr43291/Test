@@ -1,8 +1,11 @@
 name: Playwright Tests
 
 on:
+push:
+    branches:
+      - main
 
-  workflow_dispatch:
+workflow_dispatch:
     inputs:
       test_suite:
         description: Select test suite
@@ -39,12 +42,14 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
-      - name: Execute Playwright tests
+      - name: Execute BVT Tests automatically or select suite manually
         run: |
-          if [ "${{ inputs.test_suite }}" = "All" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
+            npx playwright test src/tests/ui/Assignment.spec.ts
+           elif [ "${{ inputs.test_suite }}" = "All" ]; then
             npx playwright test src/tests/ui/Assignment.spec.ts
           else
-            npx playwright test --grep "@${{ inputs.test_suite }}"
+            npx playwright test src/tests/ui/Assignment.spec.ts --grep "@${{ inputs.test_suite }}"
           fi
 
       - name: Upload HTML report
