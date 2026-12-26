@@ -11,5 +11,5 @@ test.only("test scenarios", async ({page})=>{
    expect('Hello, World').toHaveLength(12); //expected length is received?
    const value = 'Is 42 enough?';
    expect(value).toMatch(/Is \d+ enough/); // expected matches with receive
-   
+   expect(2).toContain(2);
 });
