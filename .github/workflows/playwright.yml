@@ -1,10 +1,18 @@
 name: Playwright Tests
 
 on:
-  push:
-    branches: [main]
 
   workflow_dispatch:
+    inputs:
+      test_suite:
+        description: Select test suite
+        required: true
+        type: choice
+        options:
+          - Smoke
+          - BVT
+          - Regression
+          - All
 
 jobs:
   playwright-tests:
@@ -32,7 +40,12 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Execute Playwright tests
-        run: npx playwright test src/tests/ui/Assignment.spec.ts
+        run: |
+          if [ "${{ inputs.test_suite }}" = "All" ]; then
+            npx playwright test src/tests/ui/Assignment.spec.ts
+          else
+            npx playwright test --grep "@${{ inputs.test_suite }}"
+          fi
 
       - name: Upload HTML report
         if: always()

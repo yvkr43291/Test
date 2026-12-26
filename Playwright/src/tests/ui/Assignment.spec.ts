@@ -20,7 +20,8 @@ function randomEmail() {
     return `pushpha${Date.now()}@gmail.com`;
 }
 
-test("Test1: Registration success message", async ({ page }) => {
+test("Test1: Registration success message",{tag:['@BVT']},
+    async ({ page }) => {
     await page.goto("https://demowebshop.tricentis.com/");
     await page.getByText("Register").click();
     await page.getByText("Male", { exact: true }).click();
@@ -34,12 +35,14 @@ test("Test1: Registration success message", async ({ page }) => {
     await page.getByText("Log out").click();
 });
 
-test("Test2: Verify Login success after registration", async ({ page }) => {
+test("Test2: Verify Login success after registration", {tag:['@BVT', '@Smoke', '@Regression']},
+     async ({ page }) => {
     await login(page);
     await logout(page);
 });
 
-test("Test3: Verify the Categories in home page", async ({ page }) => {
+test("Test3: Verify the Categories in home page",{tag:['@Smoke']},
+     async ({ page }) => {
     await login(page);
     const categories = await page.getByRole('list').filter({
         has: page.getByRole('link', { name: /Books|Computers|Electronics|Apparel|Digital downloads|Jewelry|Gift Cards/ })
@@ -53,7 +56,8 @@ test("Test3: Verify the Categories in home page", async ({ page }) => {
 });
 
 
-test("Test4: Verify the community poll", async ({ page }) => {
+test("Test4: Verify the community poll",{tag:['@Regression']},
+     async ({ page }) => {
     await login(page);
     const present = await page.getByLabel("Excellent").count();
     if (present > 0) {
@@ -74,7 +78,8 @@ test("Test4: Verify the community poll", async ({ page }) => {
     await logout(page);
 });
 
-test("Test5: Verify the added cart in shopping cart", async ({page})=>{
+test("Test5: Verify the added cart in shopping cart", {tag:['@BVT', '@Smoke', '@Regression']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -87,7 +92,8 @@ test("Test5: Verify the added cart in shopping cart", async ({page})=>{
     await logout(page);
 });
 
-test("Test6: Verify Newsletter subscription", async ({page})=>{
+test("Test6: Verify Newsletter subscription", {tag:['@Regression']},
+    async ({page})=>{
     await login(page);
     await page.locator("#newsletter-email").fill("pushpha338@gmail.com");
     await page.getByRole("button",{name: 'Subscribe'}).click();
@@ -95,7 +101,8 @@ test("Test6: Verify Newsletter subscription", async ({page})=>{
     await logout(page);
 });
 
-test("Test7: Verify update shopping cart", async ({page})=>{
+test("Test7: Verify update shopping cart", {tag:['@Smoke']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -115,7 +122,8 @@ test("Test7: Verify update shopping cart", async ({page})=>{
     await logout(page);
 });
 
-test("Test8: Verify Continue shopping cart", async ({page})=>{
+test("Test8: Verify Continue shopping cart", {tag:['@BVT', '@Regression']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name: 'Gift Cards', exact: true }).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -135,7 +143,8 @@ test("Test8: Verify Continue shopping cart", async ({page})=>{
      await logout(page);
 });
 
-test("Test9: Verify Estimate shopping", async ({page})=>{
+test("Test9: Verify Estimate shopping", {tag:['@BVT', '@Smoke', '@Regression']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name:'Books'}).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -153,7 +162,8 @@ test("Test9: Verify Estimate shopping", async ({page})=>{
     await logout(page);
 });
 
-test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
+test("Test10:Verify shopping cart order successfully placed", {tag:['@BVT']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name:'Books'}).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -177,7 +187,8 @@ test("Test10:Verify shopping cart order successfully placed", async ({page})=>{
     await logout(page);
 });
 
-test("Test11: Verify pdf invoice Order information", async ({page})=>{
+test("Test11: Verify pdf invoice Order information", {tag:['@Smoke']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name:'Books'}).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -205,7 +216,8 @@ test("Test11: Verify pdf invoice Order information", async ({page})=>{
     await logout(page);
 });
 
-test("Test12: Verify print Order information", async ({page})=>{
+test("Test12: Verify print Order information", {tag:['@Regression']},
+    async ({page})=>{
     await login(page);
     await page.getByRole('link', {name:'Books'}).first().click();
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
@@ -235,7 +247,8 @@ test("Test12: Verify print Order information", async ({page})=>{
     
 });
 
-test("Test13: Verify Re Order", async ({page})=>{
+test("Test13: Verify Re Order", {tag:['@Regression']},
+    async ({page})=>{
     await page.waitForLoadState('domcontentloaded');
     await login(page);
     await page.getByRole('link', {name:'Books'}).first().click();
