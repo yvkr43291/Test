@@ -1,0 +1,88 @@
+
+name: Playwright CSharp Tests
+
+run-name: Playwright CSharp - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }} - ${{ github.event_name == 'push' && github.ref_name || inputs.branch_name }}
+
+on:
+  push:
+    branches:
+      - main
+      - KrishnTest
+    paths:
+      - 'PlaywrightNet/**'
+      - '.github/workflows/playwright-dotnet.yml'
+
+  workflow_dispatch:
+    inputs:
+      branch_name:
+        description: Select branch
+        required: true
+        type: choice
+        options:
+          - main
+          - KrishnTest
+
+      test_suite:
+        description: Select test suite
+        required: true
+        type: choice
+        options:
+          - BVT
+          - Smoke
+          - Regression
+          - All
+
+jobs:
+  playwright-dotnet-tests:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./PlaywrightNet
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch_name || github.ref }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore
+
+      - name: Build CSharp project
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Install Playwright Chromium
+        run: |
+          PLAYWRIGHT_SCRIPT=$(find bin/Release -name playwright.ps1 -print -quit)
+          if [ -z "$PLAYWRIGHT_SCRIPT" ]; then
+            echo "Playwright installation script not found"
+            exit 1
+          fi
+          pwsh "$PLAYWRIGHT_SCRIPT" install --with-deps chromium
+
+      - name: Execute CSharp Playwright Tests
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            dotnet test --configuration Release --no-build --filter "Category=BVT" --logger "trx;LogFileName=PlaywrightNetResults.trx" --results-directory TestResults
+
+          elif [ "${{ inputs.test_suite }}" = "All" ]; then
+            dotnet test --configuration Release --no-build --logger "trx;LogFileName=PlaywrightNetResults.trx" --results-directory TestResults
+
+          else
+            dotnet test --configuration Release --no-build --filter "Category=${{ inputs.test_suite }}" --logger "trx;LogFileName=PlaywrightNetResults.trx" --results-directory TestResults
+          fi
+
+      - name: Upload CSharp test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlaywrightNet-Test-Results
+          path: PlaywrightNet/TestResults/**/*.trx
+          retention-days: 30
+          if-no-files-found: warn
