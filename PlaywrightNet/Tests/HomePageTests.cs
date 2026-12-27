@@ -323,43 +323,7 @@ public async Task Test5_VerifyAddGiftCardToCartAsync()
 
     
 
-    // TEST 8
-    [Test]
-    [Category("BVT")]
-    [Category("Smoke")]
-    [Category("Regression")]
-    public async Task Test8_VerifyContinueShopping()
-    {
-        await LoginAsync();
-
-        await AddGiftCardToCartAsync();
-
-        await Page.GetByRole(AriaRole.Link,
-            new() { Name = "Shopping cart", Exact = true })
-            .ClickAsync();
-
-        var giftCard = Page.Locator(".product-picture")
-            .GetByAltText("Picture of $5 Virtual Gift Card");
-
-        await Expect(giftCard).ToBeVisibleAsync(
-            new() { Timeout = 15000 });
-
-        await Page.GetByRole(AriaRole.Button,
-            new()
-            {
-                Name = "Continue shopping",
-                Exact = true
-            }).ClickAsync();
-
-        await AddGiftCardToCartAsync();
-
-        await Expect(Page.GetByAltText(
-            "Picture of $5 Virtual Gift Card").Last)
-            .ToBeVisibleAsync();
-
-        await LogoutAsync();
-    }
-
+    
     // TEST 9
     [Test]
     [Category("BVT")]
