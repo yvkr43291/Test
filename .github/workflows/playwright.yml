@@ -63,6 +63,8 @@ jobs:
           else
             npx playwright test src/tests/ui/Assignment.spec.ts --grep "@${{ inputs.test_suite }}"
           fi
+        env:
+          FORCE_COLOR: 3
 
       - name: Upload HTML report
         if: always()
@@ -70,3 +72,4 @@ jobs:
         with:
           name: playwright-report
           path: Playwright/playwright-report/
+          retention-days: 30
