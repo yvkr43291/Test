@@ -1,3 +1,4 @@
+
 name: Playwright Tests
 
 run-name: Playwright - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }} - ${{ github.event_name == 'push' && github.ref_name || inputs.branch_name }}
@@ -68,18 +69,34 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            echo "Environment: Test"
+            ENVIRONMENT="Test"
           else
-            echo "Environment: ${{ inputs.environment }}"
+            ENVIRONMENT="${{ inputs.environment }}"
           fi
 
-      - name: Execute BVT Tests automatically or select suite manually
+          echo "Selected Environment: $ENVIRONMENT"
+
+          case "$ENVIRONMENT" in
+            Development)
+              echo "BASE_URL=https://demowebshop.tricentis.com/" >> "$GITHUB_ENV"
+              ;;
+            Test)
+              echo "BASE_URL=https://demowebshop.tricentis.com/" >> "$GITHUB_ENV"
+              ;;
+            Production)
+              echo "BASE_URL=https://demowebshop.tricentis.com/" >> "$GITHUB_ENV"
+              ;;
+          esac
+
+      - name: Execute Playwright Tests
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             npx playwright test src/tests/ui/Assignment.spec.ts --grep "@BVT"
+
           elif [ "${{ inputs.test_suite }}" = "All" ]; then
             npx playwright test src/tests/ui/Assignment.spec.ts
+
           else
             npx playwright test src/tests/ui/Assignment.spec.ts --grep "@${{ inputs.test_suite }}"
           fi
@@ -97,37 +114,31 @@ jobs:
           if (!fs.existsSync(file)) {
             fs.appendFileSync(
               summaryFile,
-              '## Playwright Test Summary\n\nTest results file not found.\n'
+              '## Playwright Test Summary\n\nTest results JSON not found.\n'
             );
             process.exit(0);
           }
 
           const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-          const stats = data.stats;
+          const s = data.stats;
 
-          const total =
-            stats.expected +
-            stats.unexpected +
-            stats.flaky +
-            stats.skipped;
+          const total = s.expected + s.unexpected + s.flaky + s.skipped;
 
-          const summary = `
-          ## 🎭 Playwright Test Execution Summary
-
-          | Metric | Count |
-          |---|---:|
-          | Total Tests | ${total} |
-          | ✅ Passed | ${stats.expected} |
-          | ❌ Failed | ${stats.unexpected} |
-          | ⚠️ Flaky | ${stats.flaky} |
-          | ⏭️ Skipped | ${stats.skipped} |
-          `;
+          const summary = [
+            '## 🎭 Playwright Test Execution Summary',
+            '',
+            '| Metric | Count |',
+            '|---|---:|',
+            '| Total Tests | ' + total + ' |',
+            '| Passed | ' + s.expected + ' |',
+            '| Failed | ' + s.unexpected + ' |',
+            '| Flaky | ' + s.flaky + ' |',
+            '| Skipped | ' + s.skipped + ' |',
+            ''
+          ].join('\n');
 
           fs.appendFileSync(summaryFile, summary);
           NODE
-          
-        env:
-          FORCE_COLOR: 3
 
       - name: Upload HTML report
         if: always()
@@ -136,3 +147,12 @@ jobs:
           name: playwright-report
           path: Playwright/playwright-report/
           retention-days: 30
+
+      - name: Upload JSON results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: Playwright/test-results/results.json
+          retention-days: 30
+          if-no-files-found: ignore
