@@ -1,6 +1,6 @@
 name: Playwright Tests
 
-run-name: Playwright - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }}
+run-name: Playwright - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }} - ${{ github.event_name == 'push' && github.ref_name || inputs.branch_name }}
 
 on:
   push:
@@ -28,6 +28,15 @@ on:
           - Regression
           - All
 
+      environment:
+        description: Select test environment
+        required: true
+        type: choice
+        options:
+          - Development
+          - Test
+          - Production
+
 jobs:
   playwright-tests:
     runs-on: ubuntu-latest
@@ -39,6 +48,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch_name || github.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -52,6 +63,15 @@ jobs:
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
+
+      - name: Set test environment
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "Environment: Test"
+          else
+            echo "Environment: ${{ inputs.environment }}"
+          fi
 
       - name: Execute BVT Tests automatically or select suite manually
         shell: bash
