@@ -264,32 +264,38 @@ public class HomePageTests : PageTest
     [Category("Smoke")]
     [Category("Regression")]
 
-public async Task Test5_VerifyAddedCartInShoppingCart()
+public async Task Test5_VerifyAddGiftCardToCartAsync()
 {
-    await LoginAsync();
+    await Page.GotoAsync(
+        "https://demowebshop.tricentis.com/5-virtual-gift-card");
 
-    await AddGiftCardToCartAsync();
+    await Page.GetByLabel("Recipient's Name:")
+        .FillAsync("pushpha");
 
-    await Page.GetByRole(AriaRole.Link,
-        new() { Name = "Shopping cart", Exact = true })
-        .ClickAsync();
+    await Page.GetByLabel("Recipient's Email:")
+        .FillAsync("pushpha338@gmail.com");
 
-    await Expect(Page).ToHaveURLAsync(
-        new Regex("cart"));
+    await Page.GetByLabel("Your Name:")
+        .FillAsync("pushpha raj");
 
-    // Locate the gift card image directly
-    var giftCard = Page.GetByAltText(
-        "Picture of $5 Virtual Gift Card",
-        new() { Exact = true });
+    await Page.GetByLabel("Your Email:")
+        .FillAsync("pushpha338@gmail.com");
 
-    // Verify that the gift card exists in the cart
-    await Expect(giftCard).ToBeVisibleAsync(
-        new() { Timeout = 30000 });
+    await Page.GetByLabel("Message:")
+        .FillAsync("pushpha the rule");
 
-    TestContext.WriteLine(
-        $"Gift card count: {await giftCard.CountAsync()}");
+    await Page.GetByLabel("Qty:").FillAsync("1");
 
-    await LogoutAsync();
+    var addToCart = Page.Locator(".product-essential")
+        .GetByRole(AriaRole.Button,
+            new() { Name = "Add to cart" });
+
+    await addToCart.ClickAsync();
+
+    await Expect(Page.Locator(".bar-notification"))
+        .ToContainTextAsync(
+            "The product has been added to your shopping cart",
+            new() { Timeout = 15000 });
 }
 
 

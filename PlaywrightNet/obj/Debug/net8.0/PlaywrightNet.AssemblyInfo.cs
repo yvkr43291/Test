@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlaywrightNet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d32525d2b781b7266242f7bf14f0c7c814e83e7f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43754beca7bb3daadc5708031de03d2b0b3f5ed3")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlaywrightNet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlaywrightNet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
