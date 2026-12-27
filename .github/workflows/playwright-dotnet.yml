@@ -67,6 +67,8 @@ jobs:
           pwsh "$PLAYWRIGHT_SCRIPT" install --with-deps chromium
 
       - name: Execute CSharp Playwright Tests
+        id: test
+        continue-on-error: true
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             dotnet test --configuration Release --no-build --filter "Category=BVT" --logger "trx;LogFileName=PlaywrightNetResults.trx" --results-directory TestResults
@@ -86,3 +88,68 @@ jobs:
           path: PlaywrightNet/TestResults/**/*.trx
           retention-days: 30
           if-no-files-found: warn
+
+      - name: Generate Execution Summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+          import os
+
+          files = glob.glob("TestResults/**/*.trx", recursive=True)
+
+          total = passed = failed = skipped = 0
+          duration = 0
+
+          for file in files:
+              root = ET.parse(file).getroot()
+
+              for result in root.iter():
+                  if result.tag.endswith("Counters"):
+                      total += int(result.attrib.get("total", 0))
+                      passed += int(result.attrib.get("passed", 0))
+                      failed += int(result.attrib.get("failed", 0))
+                      skipped += int(result.attrib.get("notExecuted", 0))
+
+                  if result.tag.endswith("ResultSummary"):
+                      outcome = result.attrib.get("outcome", "")
+
+              for item in root.iter():
+                  if item.tag.endswith("UnitTestResult"):
+                      from datetime import datetime
+                      start = item.attrib.get("startTime")
+                      end = item.attrib.get("endTime")
+                      if start and end:
+                          try:
+                              s = datetime.fromisoformat(start.replace("Z", "+00:00"))
+                              e = datetime.fromisoformat(end.replace("Z", "+00:00"))
+                              duration += (e - s).total_seconds()
+                          except ValueError:
+                              pass
+
+          percentage = (passed / total * 100) if total else 0
+
+          summary = f"""## Playwright C# Execution Summary
+
+          | Metric | Result |
+          |---|---:|
+          | Branch | {os.environ.get('GITHUB_REF_NAME', '')} |
+          | Test Suite | {os.environ.get('TEST_SUITE', 'BVT (Push)')} |
+          | Total Tests | {total} |
+          | Passed | {passed} |
+          | Failed | {failed} |
+          | Skipped / Not Executed | {skipped} |
+          | Pass Percentage | {percentage:.2f}% |
+          | Execution Duration | {duration:.2f} seconds |
+
+          """
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(summary)
+          PY
+        env:
+          TEST_SUITE: ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }}
+
+      - name: Fail workflow if tests failed
+        if: steps.test.outcome == 'failure'
+        run: exit 1
