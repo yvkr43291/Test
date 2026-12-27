@@ -9,6 +9,14 @@ on:
 
   workflow_dispatch:
     inputs:
+      branch_name:
+        description: Select branch
+        required: true
+        type: choice
+        options:
+          - main
+          - KrishnTest
+
       test_suite:
         description: Select test suite
         required: true
