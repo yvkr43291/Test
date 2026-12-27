@@ -9,6 +9,11 @@ on:
       - main
       - KrishnTest
 
+    paths:
+      - 'Playwright/**'
+      - '!PlaywrightNet/**'
+      - '.github/workflows/playwright.yml'
+
   workflow_dispatch:
     inputs:
       branch_name:
