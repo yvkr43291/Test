@@ -124,13 +124,20 @@ jobs:
 
           const total = s.expected + s.unexpected + s.flaky + s.skipped;
 
+          // Count tests that passed after retry
+          const passedAfterRetry = s.flaky;
+
+          // Count tests that passed without retry
+          const passedNormally = s.expected;
+
           const summary = [
             '## 🎭 Playwright Test Execution Summary',
             '',
             '| Metric | Count |',
             '|---|---:|',
             '| Total Tests | ' + total + ' |',
-            '| Passed | ' + s.expected + ' |',
+            '| Passed Normally | ' + passedNormally + ' |',
+            '| Passed After Retry | ' + passedAfterRetry + ' |',
             '| Failed | ' + s.unexpected + ' |',
             '| Flaky | ' + s.flaky + ' |',
             '| Skipped | ' + s.skipped + ' |',
