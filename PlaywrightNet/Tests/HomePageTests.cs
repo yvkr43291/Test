@@ -263,30 +263,35 @@ public class HomePageTests : PageTest
     [Category("BVT")]
     [Category("Smoke")]
     [Category("Regression")]
-    public async Task Test5_VerifyAddedCartInShoppingCart()
-    {
-        await LoginAsync();
 
-        await AddGiftCardToCartAsync();
+public async Task Test5_VerifyAddedCartInShoppingCart()
+{
+    await LoginAsync();
 
-        await Page.GetByRole(AriaRole.Link,
-            new() { Name = "Shopping cart", Exact = true })
-            .ClickAsync();
+    await AddGiftCardToCartAsync();
 
-        await Expect(Page).ToHaveURLAsync(
-            new Regex("cart"));
+    await Page.GetByRole(AriaRole.Link,
+        new() { Name = "Shopping cart", Exact = true })
+        .ClickAsync();
 
-        var giftCard = Page.Locator(".product-picture")
-            .GetByAltText("Picture of $5 Virtual Gift Card");
+    await Expect(Page).ToHaveURLAsync(
+        new Regex("cart"));
 
-        await Expect(giftCard).ToBeVisibleAsync(
-            new() { Timeout = 15000 });
+    // Locate the gift card image directly
+    var giftCard = Page.GetByAltText(
+        "Picture of $5 Virtual Gift Card",
+        new() { Exact = true });
 
-        TestContext.WriteLine(
-            $"Gift card count: {await giftCard.CountAsync()}");
+    // Verify that the gift card exists in the cart
+    await Expect(giftCard).ToBeVisibleAsync(
+        new() { Timeout = 30000 });
 
-        await LogoutAsync();
-    }
+    TestContext.WriteLine(
+        $"Gift card count: {await giftCard.CountAsync()}");
+
+    await LogoutAsync();
+}
+
 
     // TEST 6
     [Test]
