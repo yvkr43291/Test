@@ -89,8 +89,22 @@ test("Test5: Verify the added cart in shopping cart", {tag:['@BVT', '@Smoke', '@
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
     await expect(page).toHaveURL(/cart/);
-    const giftCard = page.locator('.cart').getByAltText('Picture of $5 Virtual Gift Card');
+    //const giftCard = page.getByAltText('Picture of $5 Virtual Gift Card');
+    const giftCard = page.locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card');
+
     await expect(giftCard).toBeVisible({ timeout: 15000 });
+    console.log('Gift card count:', await giftCard.count());
+    /* console.log(
+  'Image details:',
+  await giftCard.evaluateAll(elements =>
+    elements.map(element => ({  
+      alt: element.getAttribute('alt'),
+      visible: !!(element as HTMLElement).offsetWidth,
+      parent: element.parentElement?.className
+    }))
+  )
+); */
+
     //await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
     await logout(page);
 });
