@@ -289,3 +289,14 @@ test("Test13: Verify Re Order", {tag:['@Regression']},
     await logout(page);
 });
 
+test("Test14: Verify Change Password", {tag:'@Smoke'},
+    async ({page})=>{
+        await login(page);
+        await page.locator('.header-links ul li a.account').click();
+        await page.getByRole('link', {name: 'Change password'}).click();
+        await page.getByLabel('Old password:').fill('123456');
+        await page.getByLabel('New password:').fill('123456');
+        await page.getByLabel('Confirm password:').fill('123456');
+        await page.getByRole('button', {name: 'Change password'}).click();
+    });
+
