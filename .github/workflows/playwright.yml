@@ -88,15 +88,16 @@ jobs:
         if: always()
         shell: bash
         run: |
-          node -e "
+          node <<'NODE'
           const fs = require('fs');
 
           const file = 'test-results/results.json';
+          const summaryFile = process.env.GITHUB_STEP_SUMMARY;
 
           if (!fs.existsSync(file)) {
             fs.appendFileSync(
-              process.env.GITHUB_STEP_SUMMARY,
-              '## Playwright Test Summary\n\nTest results file not found.'
+              summaryFile,
+              '## Playwright Test Summary\n\nTest results file not found.\n'
             );
             process.exit(0);
           }
@@ -104,26 +105,27 @@ jobs:
           const data = JSON.parse(fs.readFileSync(file, 'utf8'));
           const stats = data.stats;
 
-          const total = stats.expected + stats.unexpected +
-                        stats.flaky + stats.skipped;
+          const total =
+            stats.expected +
+            stats.unexpected +
+            stats.flaky +
+            stats.skipped;
 
-          const summary = [
-            '## 🎭 Playwright Test Execution Summary',
-            '',
-            '| Metric | Count |',
-            '|---|---:|',
-            '| Total Tests | ' + total + ' |',
-            '| Passed | ' + stats.expected + ' |',
-            '| Failed | ' + stats.unexpected + ' |',
-            '| Flaky | ' + stats.flaky + ' |',
-            '| Skipped | ' + stats.skipped + ' |'
-          ].join('\n');
+          const summary = `
+          ## 🎭 Playwright Test Execution Summary
 
-          fs.appendFileSync(
-            process.env.GITHUB_STEP_SUMMARY,
-            summary
-          );
+          | Metric | Count |
+          |---|---:|
+          | Total Tests | ${total} |
+          | ✅ Passed | ${stats.expected} |
+          | ❌ Failed | ${stats.unexpected} |
+          | ⚠️ Flaky | ${stats.flaky} |
+          | ⏭️ Skipped | ${stats.skipped} |
+          `;
 
+          fs.appendFileSync(summaryFile, summary);
+          NODE
+          
         env:
           FORCE_COLOR: 3
 
