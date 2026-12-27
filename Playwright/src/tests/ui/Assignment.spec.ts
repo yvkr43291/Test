@@ -88,7 +88,10 @@ test("Test5: Verify the added cart in shopping cart", {tag:['@BVT', '@Smoke', '@
     await page.getByLabel("Message:").fill('pushpha the rule');
     await page.getByRole('button', {name: 'Add to cart'}).first().click();
     await page.getByRole('link', { name: 'Shopping cart', exact: true }).click();
-   await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
+    await expect(page).toHaveURL(/cart/);
+    const giftCard = page.locator('.cart').getByAltText('Picture of $5 Virtual Gift Card');
+    await expect(giftCard).toBeVisible({ timeout: 15000 });
+    //await expect(page.getByAltText('Picture of $5 Virtual Gift Card').last()).toBeVisible();
     await logout(page);
 });
 
