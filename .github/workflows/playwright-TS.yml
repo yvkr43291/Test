@@ -152,6 +152,26 @@ jobs:
           fs.appendFileSync(summaryFile, summary);
           NODE
 
+
+      - name: Create Deployment Package
+        if: success()
+        shell: bash
+        run: |
+          zip -r playwright-automation-package.zip . \
+            -x "node_modules/*" \
+               "playwright-report/*" \
+               "test-results/*" \
+               ".git/*" \
+               ".env*"
+
+      - name: Upload Source Code Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-source-code
+          path: playwright-source-code.zip
+          retention-days: 30
+
       - name: Upload HTML report
         if: always()
         uses: actions/upload-artifact@v4
