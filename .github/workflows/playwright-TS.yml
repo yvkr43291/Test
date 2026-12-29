@@ -1,7 +1,7 @@
 
-name: Playwright Tests
+name: Playwright TypeScript Tests
 
-run-name: Playwright - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }} - ${{ github.event_name == 'push' && github.ref_name || inputs.branch_name }}
+run-name: Playwright TS - ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }} - ${{ github.event_name == 'push' && github.ref_name || inputs.branch_name }}
 
 on:
   push:
