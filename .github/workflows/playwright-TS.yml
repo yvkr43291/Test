@@ -157,7 +157,7 @@ jobs:
         if: success()
         shell: bash
         run: |
-          zip -r playwright-automation-package.zip . \
+          zip -r playwright-source-code.zip . \
             -x "node_modules/*" \
                "playwright-report/*" \
                "test-results/*" \

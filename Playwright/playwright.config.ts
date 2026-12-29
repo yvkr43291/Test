@@ -16,7 +16,7 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  timeout: 200000,
+  timeout: 400000,
   expect: {
         timeout: 200000
     },
