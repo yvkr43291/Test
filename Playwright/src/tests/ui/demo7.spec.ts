@@ -18,7 +18,7 @@ import { test, expect } from "@playwright/test";
 
     //await page.locator("#cbEnabled").setChecked(true);
 
-    await page.waitForTimeout(3000);
+    // await page.waitForTimeout(3000);
 
     // await page.locator("").check();
     

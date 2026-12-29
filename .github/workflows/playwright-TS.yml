@@ -11,8 +11,7 @@ on:
 
     paths:
       - 'Playwright/**'
-      - '!PlaywrightNet/**'
-      - '.github/workflows/playwright.yml'
+      - '.github/workflows/playwright-TS.yml'
 
   workflow_dispatch:
     inputs:
@@ -164,12 +163,16 @@ jobs:
                ".git/*" \
                ".env*"
 
+          echo "Deployment package created:"
+          ls -lh playwright-source-code.zip
+
       - name: Upload Source Code Artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-source-code
-          path: playwright-source-code.zip
+          path: Playwright/playwright-source-code.zip
+          if-no-files-found: error
           retention-days: 30
 
       - name: Upload HTML report
