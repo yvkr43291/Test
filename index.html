@@ -1,61 +1,828 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
-<style>
-table, th, td {
-  border:1px solid black;
-}
-</style>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <title>Playwright Demo Page</title>
 
-	<head>
-	<title>Krishna Page Title</title>
-	</head>
-		<body>
-		<h1 style="background-color:powderblue;">This is a Header part</h1>
-		<p style="color:red;">This is a paragraph.</p>
-		<p> This is a <br> paragraph break line. </p>
-		<a href="https://www.w3schools.com">Visit W3Schools</a>
-		<br>
-		<img src="C:\Users\praki\OneDrive\Desktop\ganesh-chaturthi-vinayaka-chaturthi-vinayagar-chaturthi-greeting-wishes-images-hinduism-free_1157715-7968.avif" width="50" height="60">
-		<hr>
-		<pre> preformatted text </pre>
-		<p><strong>This text is important!</strong></p>
-		<table style="width:100%">
-  			<tr>
-			<th>sno</th>
-    			<th>Company</th>
-   			 <th>Contact</th>
-   			 <th>Country</th>
- 			 </tr>
-  			<tr>
-			 <td>1</td>
-  			  <td>Alfreds Futterkiste</td>
-  			  <td>Maria Anders</td>
-			   <td>Germany</td>
- 			 </tr>
-  			<tr>
-			<td>2</td>
-  			  <td>Centro comercial Moctezuma</td>
-  			  <td>Francisco Chang</td>
-   			 <td>Mexico</td>
- 			 </tr>
-		</table>
-		<ul>
-  		<li>Coffee</li>
- 		 <li>Tea</li>
- 		 <li>Milk</li>
-		</ul>
-		<dl>
-  		<dt>Coffee</dt>
-  		<dd>- black hot drink</dd>
- 		 <dt>Milk</dt>
- 		 <dd>- white cold drink</dd>
-		</dl>
-<div style="background-color:black;color:white;padding:20px;">
-  <h2>London</h2>
-  <p>London is the capital city of England. It is the most populous city in the United Kingdom.</p>
-  <p>Standing on the River Thames, London has been a major settlement for two millennia, its history going back to its founding by the Romans, who named it Londinium.</p>
-</div>
-		</body>
+</head>
+
+<!-- Navigation Menu -->
+<nav id="playwright-nav">
+    <h3>Playwright Playground</h3>
+    <ul>
+        <li><a href="#data-testid-demo">Buttons</a></li>
+        <li><a href="#dropdown-single">Dropdowns</a></li>
+        <li><a href="#checkbox-radio-demo">Checkboxes & Radios</a></li>
+        <li><a href="#alerts">Alerts / Prompt</a></li>
+        <li><a href="#table-demo">Table</a></li>
+        <li><a href="#text-methods-demo">Text Methods</a></li>
+        <li><a href="#same-name-buttons">Same Name Buttons</a></li>
+        <li><a href="#advanced-interactions">Advanced Interactions</a></li>
+        <li><a href="#file-upload-download">File Upload & Download</a></li>
+        <li><a href="#getby-locators">getBy Locators</a></li>
+        <li><a href="#and-or-locators">AND / OR / Filter Locators</a></li>
+        <li><a href="#right-click-demo">Right Click</a></li>
+        <li><a href="#modal-demo">Modal Box</a></li>
+        <li><a href="#table1">Table 1</a></li>
+        <li><a href="#table2">Table 2</a></li>
+        <li><a href="#table3">Table 3</a></li>
+    </ul>
+</nav>
+
+<body>
+    <header class="page-header">
+        <div class="header-top">
+            <div class="social-links" aria-label="Social links">
+                <a href="https://www.linkedin.com/in/basheer-mohammad-292458140" target="_blank"
+                    rel="noopener noreferrer" aria-label="Visit Basheer Mohammad on LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z" />
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/@e-qualitytech" target="_blank" rel="noopener noreferrer"
+                    aria-label="Visit E-Quality Tech on YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <img class="brand-banner" src="equality-banner.jpg" alt="E-Quality Tech banner">
+    </header>
+
+    <!-- Test id demo -->
+    <section id="data-testid-demo" class="inline-style-1">
+        <button data-testid="myTestBtn" id="testidBtn" class="inline-style-2">Click
+            Me 1</button>
+        <button data-qa-id="customBtn" id="customTestidBtn" class="inline-style-3">Click
+            Me 2</button>
+        <div id="testidMsg" class="inline-style-4">You clicked the
+            button with data-testid!</div>
+        <div id="customTestidMsg" class="inline-style-5">You clicked
+            the button with custom test ID!</div>
+
+    </section>
+
+    <!-- GetBy Locators Section -->
+    <section id="getby-locators">
+        <h2>Playwright getBy Locators Demo</h2>
+        <p>This section demonstrates various Playwright <code>getBy*</code> locators.</p>
+
+        <!-- getByLabel -->
+        <label for="usernameInput">User Name</label>
+        <input type="text" id="usernameInput" placeholder="Enter username"><br>
+
+        <!-- getByPlaceholder -->
+        <input type="password" id="passwordInput" placeholder="Enter password"><br>
+
+        <!-- getByRole -->
+        <button id="loginBtn">Login</button>
+        <button id="cancelBtn">Cancel</button><br>
+
+        <!-- getByText -->
+        <p id="infoText">This is a sample paragraph for getByText demo.</p>
+
+        <!-- getByTitle -->
+        <a href="#" title="Help Link" id="helpLink">Help</a><br>
+
+        <!-- getByAltText -->
+        <img src="/Users/basheermohammad/Documents/cjs.png" alt="Sample Image" id="sampleImg">
+
+        <p id="getByResult"></p>
+
+
+    </section>
+
+    <!-- Text Input Section -->
+    <section id="text-input">
+        <h2>TextBox Interaction</h2>
+        <label for="name">Enter Name:</label>
+        <input type="text" id="name" placeholder="Type your name">
+        <input type="email" id="email" placeholder="Enter email">
+        <button onclick="showName()">Show Entered Info</button>
+        <p id="nameResult"></p>
+
+
+    </section>
+
+    <!-- Button Click Section -->
+    <section id="buttons">
+        <h2>Button Clicks</h2>
+        <button id="btnClickMe">Click Here</button>
+        <button id="btnGreet">Greet</button>
+        <p id="clickResult"></p>
+
+
+    </section>
+
+    <!-- Single-select Dropdown Section -->
+    <section id="dropdown-single">
+        <h2>Single-select Dropdown (Indian States)</h2>
+        <select id="statesDropdown">
+            <option value="">Select a state</option>
+            <option value="MH">Maharashtra</option>
+            <option value="KA">Karnataka</option>
+            <option value="DL">Delhi</option>
+            <option value="TN">Tamil Nadu</option>
+            <option value="WB">West Bengal</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="GJ">Gujarat</option>
+        </select>
+        <p id="stateResult"></p>
+
+
+    </section>
+
+    <!-- Multi-select Dropdown Section -->
+    <section id="dropdown-multi">
+        <h2>Multi-select Dropdown (Fruits)</h2>
+        <select id="fruitsDropdown" multiple size="10">
+            <option value="apple">Apple</option>
+            <option value="banana">Banana</option>
+            <option value="mango">Mango</option>
+            <option value="orange">Orange</option>
+            <option value="grapes">Grapes</option>
+            <option value="pineapple">Pineapple</option>
+            <option value="papaya">Papaya</option>
+            <option value="kiwi">Kiwi</option>
+            <option value="strawberry">Strawberry</option>
+            <option value="blueberry">Blueberry</option>
+        </select>
+        <button onclick="showSelectedFruits()">Show Selected Fruits</button>
+        <p id="fruitsResult"></p>
+
+
+    </section>
+
+    <!-- Alerts, Confirm, Prompt Section -->
+    <section id="alerts">
+        <h2>Alerts, Confirm & Prompt</h2>
+        <button onclick="showAlert()">Show Alert</button>
+        <button onclick="showConfirm()">Show Confirm</button>
+        <button onclick="showPrompt()">Show Prompt</button>
+        <p id="alertResult"></p>
+
+
+    </section>
+
+    <!-- Table Section -->
+    <section id="table-demo">
+        <h2>Table Interaction</h2>
+        <table id="productTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Apple</td>
+                    <td>100</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Banana</td>
+                    <td>30</td>
+                    <td>150</td>
+                </tr>
+                <tr>
+                    <td>Mango</td>
+                    <td>120</td>
+                    <td>70</td>
+                </tr>
+                <tr>
+                    <td>Orange</td>
+                    <td>80</td>
+                    <td>90</td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="showTableData()">Show Table Data in Console</button>
+
+
+    </section>
+
+    <!-- Locator All Section -->
+    <section id="locator-all-demo">
+        <h2>Locator All Demo</h2>
+        <p>This section shows multiple elements</p>
+
+        <ul id="fruitList">
+            <li class="fruit">Apple</li>
+            <li class="fruit">Banana</li>
+            <li class="fruit">Mango</li>
+            <li class="fruit">Orange</li>
+            <li class="fruit">Grapes</li>
+            <li class="fruit">Papaya</li>
+            <li class="fruit">Peach</li>
+            <li class="fruit">Avacado</li>
+        </ul>
+
+        <button onclick="highlightAllFruits()">Highlight All Fruits</button>
+        <p id="locatorAllResult"></p>
+
+
+
+
+
+    </section>
+
+    <!-- Text Content Methods Section -->
+    <section id="text-methods-demo">
+        <h2>Playwright Text Methods Demo</h2>
+        <p>We have multiple fruit items, some with hidden text and HTML:</p>
+
+        <ul id="fruitTextListAdv">
+            <li class="fruitAdv" data-info="apple" id="appleId"><span>Apple</span><span class="inline-style-6">
+                    Kashmir</span></li>
+            <li class="fruitAdv" data-info="banana" id="bananaId"><span>Banana</span></li>
+            <li class="fruitAdv" data-info="mango"><span>Mango</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Papaya</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Avacado</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Water melon</span><strong>!</strong></li>
+        </ul>
+
+        <button onclick="showTextDemo()">Show Text Examples</button>
+
+        <p id="textDemoResult"></p>
+
+
+    </section>
+
+    <!-- Advanced Locators Section -->
+    <section id="advanced-locators-demo">
+        <h2>Advanced Locators Demo</h2>
+        <p>This section demonstrates <code>getByRole</code>, <code>getByLabel</code>, <code>filter</code>, and
+            <code>nth</code> methods.
+        </p>
+
+        <!-- Form Inputs -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <button id="logMeInBtn">Log Me In</button>
+
+        <hr>
+
+        <!-- List of buttons to demo nth and filter -->
+        <button class="colorBtn" data-color="red">Red</button>
+        <button class="colorBtn" data-color="green">Green</button>
+        <button class="colorBtn" data-color="blue">Blue</button>
+        <button class="colorBtn" data-color="yellow">Yellow</button>
+        <p id="advancedLocatorResult"></p>
+
+
+    </section>
+
+    <!-- AND / OR Locators Section -->
+    <section id="and-or-locators">
+        <h2>Playwright AND / OR / Filter Locators Demo</h2>
+        <p>Use <code>.and()</code> to require both locator conditions, <code>.or()</code> to match either locator, and
+            <code>.filter()</code> to narrow an existing locator.
+        </p>
+
+
+
+
+        <h3>Real-world Playwright Examples</h3>
+        <div class="live-demo-grid">
+            <div class="live-demo-card" id="checkoutAndExample">
+                <h4><code>and()</code>: Select the checkout button precisely</h4>
+                <p>Both buttons have the same accessible name. The test ID narrows the locator to the actual checkout
+                    action.</p>
+
+
+                <button data-testid="ck-submit" type="button">Dummy order</button>
+                <button data-testid="pk-submit" type="button">Dummy order</button>
+
+                <button data-testid="ck-submit" type="button">Place order</button>
+                <button data-testid="pk-submit" type="button">Place order</button>
+
+            </div>
+
+            <div class="live-demo-card" id="checkoutOrExample">
+                <h4><code>or()</code>: Match the login button with a random label</h4>
+                <p>The button is displayed as Login To App or Sign In To App based on a random number.</p>
+                <button type="button">Login To App</button>
+                <p class="random-login-value"></p>
+
+            </div>
+
+            <div class="live-demo-card" id="productFilterExample">
+                <h4><code>filter()</code>: Add a specific product to the cart</h4>
+                <p>Find the product card by its heading, then click the Add to cart button inside that card.</p>
+                <article class="filter-row">
+                    <h5>Wireless Mouse</h5>
+                    <p>Ergonomic Bluetooth mouse</p>
+                    <button type="button">Add to cart</button>
+                </article>
+                <article class="filter-row">
+                    <h5>Wireless Keyboard</h5>
+                    <p>Compact mechanical keyboard</p>
+                    <button type="button">Add to cart</button>
+                </article>
+
+            </div>
+        </div>
+
+        <p id="andOrLocatorResult" aria-live="polite"></p>
+
+
+    </section>
+
+    <!-- Same-name Buttons Demo -->
+    <section id="same-name-buttons">
+        <h2>Same-name Buttons Demo (6 Buttons)</h2>
+        <p>All buttons have the text "Click Me", but clicking each shows a different message.</p>
+
+        <button class="sameBtn" data-message="Hello from Button 1">Click Me</button>
+        <button class="sameBtn" data-message="Welcome from Button 2">Click Me</button>
+        <button class="sameBtn" data-message="Goodbye from Button 3">Click Me</button>
+        <button class="sameBtn" data-message="Greetings from Button 4">Click Me</button>
+        <button class="sameBtn" data-message="Cheers from Button 5">Click Me</button>
+        <button class="sameBtn" data-message="Farewell from Button 6">Click Me</button>
+
+        <p id="sameBtnResult"></p>
+
+
+    </section>
+
+    <!-- Checkboxes & Radio Buttons Section -->
+    <section id="checkbox-radio-demo">
+        <h2>Checkboxes & Radio Buttons Demo</h2>
+        <p>This section demonstrates different states for checkboxes and radio buttons.</p>
+
+        <h3>Checkboxes</h3>
+        <label><input type="checkbox" id="cbEnabled" /> Enabled / Unchecked</label><br>
+        <label><input type="checkbox" id="cbEnabledChecked" checked /> Enabled / Checked</label><br>
+        <label><input type="checkbox" id="cbDisabled" disabled /> Disabled / Unchecked</label><br>
+        <label><input type="checkbox" id="cbDisabledChecked" disabled checked /> Disabled / Checked</label><br>
+
+        <h3>Radio Buttons (Group 1)</h3>
+        <label><input type="radio" name="radioGroup" id="radioEnabled" /> Enabled / Unselected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioEnabledSelected" checked /> Enabled / Selected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioDisabled" disabled /> Disabled / Unselected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioDisabledSelected" disabled checked /> Disabled /
+            Selected</label><br>
+
+        <p id="checkboxRadioResult"></p>
+
+
+    </section>
+
+    <!-- Advanced Playwright Interactions -->
+    <section id="advanced-interactions">
+        <h2>Advanced Playwright Interactions</h2>
+
+        <!-- Double Click -->
+        <button id="dblClickBtn">Double Click Me</button>
+        <p id="dblClickResult"></p>
+
+        <!-- Drag and Drop -->
+        <div id="dragContainer" class="inline-style-7">
+            <div id="dragItem" draggable="true" class="inline-style-8">
+                Drag Me</div>
+            <div id="dropTarget" class="inline-style-9">
+                Drop Here</div>
+        </div>
+        <p id="dragResult"></p>
+
+        <!-- Hover -->
+        <div id="hoverBox" class="inline-style-10">Hover
+            over me</div>
+        <p id="hoverResult"></p>
+
+        <!-- Date Field -->
+        <input type="date" id="dateField" class="inline-style-11">
+        <p id="dateResult"></p>
+
+        <!-- Menu & Submenu -->
+        <ul id="menu" class="inline-style-12">
+            <li id="menu1" class="inline-style-13">Menu 1
+                <ul class="submenu inline-style-14">
+                    <li class="inline-style-15">Submenu 1-1</li>
+                    <li class="inline-style-15">Submenu 1-2</li>
+                </ul>
+            </li>
+            <li id="menu2" class="inline-style-13">Menu 2
+                <ul class="submenu inline-style-14">
+                    <li class="inline-style-15">Submenu 2-1</li>
+                </ul>
+            </li>
+        </ul>
+        <p id="menuResult"></p>
+
+        <!-- Shadow DOM -->
+        <div id="shadowHost" class="inline-style-11"></div>
+        <p id="shadowResult"></p>
+
+
+    </section>
+
+    <!-- File Upload & Download Section -->
+    <section id="file-upload-download">
+        <h2>File Upload & Download Demo</h2>
+
+        <!-- File Upload -->
+        <label for="uploadFile">Upload a file:</label>
+        <input type="file" id="uploadFile" />
+        <p id="uploadResult"></p>
+
+        <!-- File Download -->
+        <a href="myInfo.txt" download id="downloadLink">Download Sample File</a>
+        <p id="downloadResult"></p>
+
+
+    </section>
+
+    <!-- Right Click / Context Menu Section -->
+    <section id="right-click-demo">
+        <h2>Right Click / Context Menu Demo</h2>
+        <p>Right-click the box below to see a context menu action.</p>
+
+        <div id="rightClickBox" class="inline-style-16">
+            Right Click Me
+        </div>
+        <p id="rightClickResult"></p>
+
+
+    </section>
+
+    <!-- Modal Box Section -->
+    <section id="modal-demo">
+        <h2>Modal Box Demo</h2>
+        <p>Click the button below to open a modal.</p>
+
+        <button id="openModalBtn">Open Modal</button>
+
+        <!-- Modal -->
+        <div id="myModal" class="inline-style-17">
+            <div class="inline-style-18">
+                <p>This is a modal box!</p>
+                <button id="closeModalBtn">Close Modal</button>
+            </div>
+        </div>
+
+        <p id="modalResult"></p>
+
+
+    </section>
+
+    <section id="wait-for-hidden-demo" class="inline-style-19">
+        <h2 class="inline-style-20">Wait for Hidden Demo</h2>
+        <p>Click the button to trigger a message which will appear after 15 seconds and then disappear after 10 seconds:
+        </p>
+
+        <button id="showMessageBtn" class="inline-style-21">
+            Click Me
+        </button>
+
+        <div id="messageContainer"></div>
+
+
+    </section>
+
+    <section id="table1">
+        <h2>Table 1 – Static Data</h2>
+        <table border="1" id="mytable1">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Dept</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td>Inactive</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td>Inactive</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Meena</td>
+                    <td>India</td>
+                    <td>Finance</td>
+                    <td>Analyst</td>
+                    <td>36</td>
+                    <td>68K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Tom</td>
+                    <td>UK</td>
+                    <td>Support</td>
+                    <td>Exec</td>
+                    <td>31</td>
+                    <td>48K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Nina</td>
+                    <td>Germany</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>28</td>
+                    <td>52K</td>
+                    <td>Active</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="table2">
+        <h2>Table 2 – Select Rows</h2>
+        <table border="1" id="mytable2">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Dept</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Select</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="table3">
+        <h2>Table 3 – Delete Row</h2>
+
+        <table border="1" id="mytable3" class="inline-style-22">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Meena</td>
+                    <td>India</td>
+                    <td>Finance</td>
+                    <td>Analyst</td>
+                    <td>36</td>
+                    <td>68K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Tom</td>
+                    <td>UK</td>
+                    <td>Support</td>
+                    <td>Exec</td>
+                    <td>31</td>
+                    <td>48K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Nina</td>
+                    <td>Germany</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>28</td>
+                    <td>52K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+
+
+</body>
 
 </html>
