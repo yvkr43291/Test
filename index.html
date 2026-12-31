@@ -821,6 +821,241 @@
     </section>
 
 
+<!-- Playwright Chatbot -->
+<div id="playwright-chatbot">
+
+  <!-- Floating Chatbot Button -->
+  <button id="chatbot-toggle" onclick="toggleChatbot()"
+          aria-label="Open Playwright chatbot">
+    🤖
+  </button>
+
+  <!-- Chatbot Window -->
+  <div id="chatbot-window">
+
+    <div class="chatbot-header">
+      <div>
+        <strong>Playwright Assistant</strong>
+        <small>Testing Hub | Online</small>
+      </div>
+      <button onclick="toggleChatbot()">✕</button>
+    </div>
+
+    <div id="chatbot-messages">
+      <div class="bot-message">
+        Hello! 👋 Welcome to Playwright Testing Hub.
+        <br><br>
+        I can help you execute your Playwright test suites.
+        <br><br>
+        Select an option below:
+      </div>
+    </div>
+
+    <div class="chatbot-actions">
+      <button onclick="runBVT()">🚀 Run BVT Tests</button>
+      <button onclick="showMessage('Regression execution selected.')">
+        Run Regression Tests
+      </button>
+      <button onclick="showMessage('Smoke execution selected.')">
+        Run Smoke Tests
+      </button>
+    </div>
+
+    <div class="chatbot-input">
+      <input type="text" id="chat-input"
+             placeholder="Ask Playwright Assistant..."
+             onkeydown="if(event.key === 'Enter') sendMessage()">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+#playwright-chatbot {
+  font-family: Arial, sans-serif;
+}
+
+#chatbot-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 15px #0004;
+}
+
+#chatbot-window {
+  display: none;
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 340px;
+  height: 480px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0004;
+  overflow: hidden;
+  z-index: 9999;
+  flex-direction: column;
+}
+
+.chatbot-header {
+  background: #172554;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-header small {
+  display: block;
+  margin-top: 5px;
+  color: #bfdbfe;
+}
+
+.chatbot-header button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+.bot-message, .user-message {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bot-message {
+  background: #e2e8f0;
+  color: #172554;
+}
+
+.user-message {
+  background: #dbeafe;
+  text-align: right;
+  margin-left: 35px;
+}
+
+.chatbot-actions {
+  padding: 10px;
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid #ddd;
+}
+
+.chatbot-actions button {
+  padding: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.chatbot-actions button:hover {
+  background: #dbeafe;
+}
+
+.chatbot-input {
+  display: flex;
+  padding: 10px;
+  gap: 5px;
+}
+
+.chatbot-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+.chatbot-input button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 450px) {
+  #chatbot-window {
+    right: 10px;
+    left: 10px;
+    bottom: 85px;
+    width: auto;
+    height: 75vh;
+  }
+}
+</style>
+
+<script>
+function toggleChatbot() {
+  const chatbot = document.getElementById("chatbot-window");
+
+  chatbot.style.display =
+    chatbot.style.display === "flex" ? "none" : "flex";
+}
+
+function showMessage(message) {
+  const messages = document.getElementById("chatbot-messages");
+
+  messages.innerHTML +=
+    `<div class="bot-message">${message}</div>`;
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function runBVT() {
+  showMessage(
+    "🚀 BVT execution requested! GitHub Actions integration will be connected in the next step."
+  );
+}
+
+function sendMessage() {
+  const input = document.getElementById("chat-input");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const messages = document.getElementById("chatbot-messages");
+
+  messages.innerHTML +=
+    `<div class="user-message"></div>`;
+
+  messages.lastElementChild.textContent = message;
+  input.value = "";
+
+  showMessage(
+    "I'm your Playwright Testing Assistant. BVT execution integration is coming soon!"
+  );
+}
+</script>
+
+
+
 
 
 </body>
