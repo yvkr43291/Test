@@ -43,7 +43,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: playwright-${{ github.ref }}
@@ -289,26 +289,43 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ ! -f reports/latest-results.json ]; then
-            echo "Results JSON not available. Skipping publication."
-            exit 0
+          RESULTS_FILE="$GITHUB_WORKSPACE/Playwright/test-results/results.json"
+          SUMMARY_FILE="$GITHUB_WORKSPACE/reports/latest-results.json"
+          TARGET="$GITHUB_WORKSPACE/results-repo"
+
+          # Verify Playwright JSON
+          if [ ! -f "$RESULTS_FILE" ]; then
+            echo "ERROR: Playwright results.json not found!"
+            exit 1
           fi
 
-          mkdir -p results-repo/reports
+          # Create destination folders
+          mkdir -p "$TARGET/test-results"
+          mkdir -p "$TARGET/reports"
 
-          cp reports/latest-results.json \
-             results-repo/reports/latest-results.json
+          # Copy Playwright JSON
+          cp "$RESULTS_FILE" "$TARGET/test-results/results.json"
 
-          cd results-repo
+          # Copy summary JSON if available
+          if [ -f "$SUMMARY_FILE" ]; then
+            cp "$SUMMARY_FILE" "$TARGET/reports/latest-results.json"
+          else
+            echo "WARNING: latest-results.json not found."
+          fi
+
+          # Commit and push
+          cd "$TARGET"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add reports/latest-results.json
+          git add test-results/results.json reports/latest-results.json
 
           if git diff --cached --quiet; then
             echo "No result changes to publish."
           else
-            git commit -m "Update latest Playwright test results [skip ci]"
+            git commit -m "Update latest Playwright results [skip ci]"
             git push origin HEAD:main
           fi
+
+          echo "Results publication completed."
