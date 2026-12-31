@@ -1116,7 +1116,7 @@
                 );
 
                 // Trigger GitHub Actions through the secure Worker.
-                const response = await fetch(`${API_BASE_URL}/dispatch`, {
+                const response = await fetch(`${WORKER_URL}/dispatch`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
