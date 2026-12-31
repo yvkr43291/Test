@@ -1,0 +1,753 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.24.0/x64/bin/node",
+      "/home/runner/work/Test/Test/Playwright/node_modules/.bin/playwright",
+      "test",
+      "src/tests/ui/Assignment.spec.ts",
+      "--grep",
+      "@Smoke",
+      "--reporter=html,json"
+    ],
+    "configFile": "/home/runner/work/Test/Test/Playwright/playwright.config.ts",
+    "rootDir": "/home/runner/work/Test/Test/Playwright/src/tests/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
+      },
+      "gitCommit": {
+        "shortHash": "7b117db",
+        "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "subject": "Update latest Playwright results [skip ci]",
+        "body": "Update latest Playwright results [skip ci]\n",
+        "author": {
+          "name": "github-actions[bot]",
+          "email": "41898282+github-actions[bot]@users.noreply.github.com",
+          "time": 1798736041000
+        },
+        "committer": {
+          "name": "github-actions[bot]",
+          "email": "41898282+github-actions[bot]@users.noreply.github.com",
+          "time": 1798736041000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Test/Test/Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
+          },
+          "gitCommit": {
+            "shortHash": "7b117db",
+            "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "subject": "Update latest Playwright results [skip ci]",
+            "body": "Update latest Playwright results [skip ci]\n",
+            "author": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
+            },
+            "committer": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/Test/Test/Playwright/src/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 400000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Test/Test/Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
+          },
+          "gitCommit": {
+            "shortHash": "7b117db",
+            "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "subject": "Update latest Playwright results [skip ci]",
+            "body": "Update latest Playwright results [skip ci]\n",
+            "author": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
+            },
+            "committer": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/runner/work/Test/Test/Playwright/src/tests/ui",
+        "snapshotDir": "/home/runner/work/Test/Test/Playwright/src/tests/ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 400000,
+        "use": {
+          "actionTimeout": 200000,
+          "navigationTimeout": 200000,
+          "trace": "on-first-retry",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "Assignment.spec.ts",
+      "file": "Assignment.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Test2: Verify Login success after registration",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:55:38.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-770bb313defa6618fffa",
+          "file": "Assignment.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "Test3: Verify the Categories in home page",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3148,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  \u001b[32m'Books\\n'\u001b[39m +\n    \u001b[32m'Computers\\n'\u001b[39m +\n    \u001b[32m'Electronics\\n'\u001b[39m +\n    \u001b[32m'Apparel & Shoes\\n'\u001b[39m +\n    \u001b[32m'Digital downloads\\n'\u001b[39m +\n    \u001b[32m'Jewelry\\n'\u001b[39m +\n    \u001b[32m'Gift Cards'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:55:41.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-f5b75d98a185f4a522f0",
+          "file": "Assignment.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "Test4: Verify the community poll",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3144,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[\n  \u001b[32m'Excellent (7477 vote(s) - 52.0%)'\u001b[39m,\n  \u001b[32m'Good (3661 vote(s) - 25.4%)'\u001b[39m,\n  \u001b[32m'Poor (825 vote(s) - 5.7%)'\u001b[39m,\n  \u001b[32m'Very bad (2429 vote(s) - 16.9%)'\u001b[39m\n]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:55:44.525Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-5d707317472c35d65974",
+          "file": "Assignment.spec.ts",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "Test5: Verify the added cart in shopping cart",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20029,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\u001b[22m\n\n    at /home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts:95:28",
+                    "location": {
+                      "file": "/home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts",
+                      "column": 28,
+                      "line": 95
+                    },
+                    "snippet": "  93 |     const giftCard = page.locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card');\n  94 |\n> 95 |     await expect(giftCard).toBeVisible({ timeout: 15000 });\n     |                            ^\n  96 |     console.log('Gift card count:', await giftCard.count());\n  97 |     /* console.log(\n  98 |   'Image details:',"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts",
+                        "column": 28,
+                        "line": 95
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\u001b[22m\n\n\n  93 |     const giftCard = page.locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card');\n  94 |\n> 95 |     await expect(giftCard).toBeVisible({ timeout: 15000 });\n     |                            ^\n  96 |     console.log('Gift card count:', await giftCard.count());\n  97 |     /* console.log(\n  98 |   'Image details:',\n    at /home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts:95:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:55:47.672Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/Test/Test/Playwright/test-results/Assignment-Test5-Verify-the-added-cart-in-shopping-cart-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts",
+                    "column": 28,
+                    "line": 95
+                  }
+                },
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5703,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Gift card count: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-31T16:56:08.141Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/runner/work/Test/Test/Playwright/test-results/Assignment-Test5-Verify-the-added-cart-in-shopping-cart-chromium-retry1/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-e22e511efda39ab1beed",
+          "file": "Assignment.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "Test6: Verify Newsletter subscription",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:14.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-b25732fa5cccab556396",
+          "file": "Assignment.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "Test7: Verify update shopping cart",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5717,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "3\n"
+                    },
+                    {
+                      "text": "31\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:17.383Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-f211eb29f5d7db52f60a",
+          "file": "Assignment.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "Test8: Verify Continue shopping cart",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:23.102Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-6aa9bb056d817d5c6f94",
+          "file": "Assignment.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "Test9: Verify Estimate shopping",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:29.797Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-6039ceff928946831545",
+          "file": "Assignment.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "Test10:Verify shopping cart order successfully placed",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:34.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-9eda4d1f3e08ffd60d24",
+          "file": "Assignment.spec.ts",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "Test11: Verify pdf invoice Order information",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:44.165Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-64a04cd5d82e0a7ee46a",
+          "file": "Assignment.spec.ts",
+          "line": 213,
+          "column": 1
+        },
+        {
+          "title": "Test12: Verify print Order information",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:56:53.411Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-5c44df3ec5c75a15dca6",
+          "file": "Assignment.spec.ts",
+          "line": 242,
+          "column": 1
+        },
+        {
+          "title": "Test13: Verify Re Order",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14226,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:57:02.049Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-4b9cdd2757d07eac29ea",
+          "file": "Assignment.spec.ts",
+          "line": 273,
+          "column": 1
+        },
+        {
+          "title": "Test14: Verify Change Password",
+          "ok": true,
+          "tags": [
+            "BVT",
+            "Smoke",
+            "Regression"
+          ],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T16:57:16.283Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "faa9d0ebab802e1e546d-b3438b389649a37de9c2",
+          "file": "Assignment.spec.ts",
+          "line": 315,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-31T16:55:37.437Z",
+    "duration": 102527.33,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 1
+  }
+}
