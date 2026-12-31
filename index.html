@@ -1062,184 +1062,217 @@
 </style>
 
 <script>
+    // Replace this with your deployed Render backend URL.
+    // Example: https://playwright-chatbot-api.onrender.com
+    const API_BASE_URL = "https://YOUR-RENDER-SERVICE.onrender.com";
 
-const API_URL =
-    "https://playwright-chatbot-api.YOUR-SUBDOMAIN.workers.dev";
+    let executionInProgress = false;
 
-let executionInProgress = false;
+    function toggleChatbot() {
+        const chatbot = document.getElementById("chatbot-window");
+        chatbot.style.display =
+            chatbot.style.display === "flex" ? "none" : "flex";
+    }
 
-function toggleChatbot() {
-    const chatbot = document.getElementById("chatbot-window");
+    function showMessage(message) {
+        const messages = document.getElementById("chatbot-messages");
+        const div = document.createElement("div");
 
-    chatbot.style.display =
-        chatbot.style.display === "flex" ? "none" : "flex";
-}
+        div.className = "bot-message";
+        div.textContent = message;
 
-function showMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
 
-    div.className = "bot-message";
-    div.textContent = message;
+    function addUserMessage(message) {
+        const messages = document.getElementById("chatbot-messages");
+        const div = document.createElement("div");
 
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
+        div.className = "user-message";
+        div.textContent = message;
 
-function addUserMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
 
-    div.className = "user-message";
-    div.textContent = message;
+    function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
 
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-async function runBVT() {
-    showMessage(
-        "🚀 Starting BVT execution...\n\n" +
-        "Application: Demo Web Shop\n" +
-        "Connecting to GitHub Actions..."
-    );
-
-    try {
-        const response = await fetch(
-            "YOUR_BACKEND_API_URL/api/run-bvt",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    branch: "main",
-                    testSuite: "BVT",
-                    environment: "Test"
-                })
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error(`HTTP Error: ${response.status}`);
+    // Handles BVT, Smoke, Regression and All test-suite buttons.
+    async function runTests(testSuite) {
+        if (executionInProgress) {
+            showMessage("⏳ A test execution is already in progress. Please wait.");
+            return;
         }
 
-        const result = await response.json();
+        executionInProgress = true;
+
+        const actionButtons = document.querySelectorAll(".chatbot-actions button");
+        actionButtons.forEach(button => button.disabled = true);
 
         showMessage(
-            "✅ BVT execution started!\n\n" +
-            "Run ID: " + result.runId
+            `🚀 Starting ${testSuite} execution...\n\n` +
+            "Application: Demo Web Shop\n" +
+            "Connecting to Playwright backend..."
         );
-
-    } catch (error) {
-        showMessage(
-            "❌ Execution failed to start.\n\n" +
-            error.message
-        );
-
-        console.error(error);
-    }
-}
-
-async function pollTestResults(branch, dispatchedAt) {
-
-    showMessage("⏳ Waiting for Playwright test results...");
-
-    for (let attempt = 1; attempt <= 120; attempt++) {
-
-        await new Promise(resolve => setTimeout(resolve, 10000));
 
         try {
+            if (API_BASE_URL.includes("YOUR-RENDER-SERVICE")) {
+                throw new Error(
+                    "Backend URL is not configured. Replace YOUR-RENDER-SERVICE " +
+                    "with your deployed Render service hostname."
+                );
+            }
 
-            const response = await fetch(
-                `${API_URL}/status?branch=${encodeURIComponent(branch)}` +
-                `&since=${encodeURIComponent(dispatchedAt)}`
+            const triggerResponse = await fetch(
+                `${API_BASE_URL}/api/run-bvt`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branch: "main",
+                        testSuite: testSuite,
+                        environment: "Test"
+                    })
+                }
             );
 
-            const data = await response.json();
+            const triggerResult = await triggerResponse.json();
 
-            if (!response.ok) {
-                throw new Error(data.error || "Unable to get test status");
+            if (!triggerResponse.ok) {
+                throw new Error(
+                    triggerResult.error || `Backend returned HTTP ${triggerResponse.status}`
+                );
             }
 
-            if (data.status === "completed") {
+            showMessage(
+                `✅ ${testSuite} execution request accepted!\n\n` +
+                "Application: Demo Web Shop\n" +
+                "Branch: main\n" +
+                `Test Suite: ${testSuite}\n` +
+                "Environment: Test\n\n" +
+                "⏳ Waiting for GitHub Actions to start..."
+            );
 
-                const result = data.results;
+            // The backend's current dispatch endpoint does not return a run ID.
+            // Poll its latest-run endpoint until GitHub reports completion.
+            let lastStatus = "";
+            let completed = false;
 
-                if (!result) {
-                    showMessage(
-                        "⚠️ Workflow completed, but result JSON is unavailable.\n" +
-                        data.run_url
-                    );
-                    return;
-                }
+            for (let attempt = 1; attempt <= 180; attempt++) {
+                await delay(10000);
 
-                showMessage(
-                    "🎭 PLAYWRIGHT TEST EXECUTION RESULTS\n\n" +
-                    `Suite: ${result.suite}\n` +
-                    `Execution Status: ${data.conclusion}\n\n` +
-                    `Total Tests: ${result.total}\n` +
-                    `✅ Passed: ${result.passed}\n` +
-                    `❌ Failed: ${result.failed}\n` +
-                    `⏭ Skipped: ${result.skipped}\n\n` +
-                    `GitHub Actions:\n${data.run_url}`
+                const statusResponse = await fetch(
+                    `${API_BASE_URL}/api/latest-run`,
+                    { method: "GET" }
                 );
 
-                return;
-            }
+                const statusData = await statusResponse.json();
 
-            if (data.status === "queued" || data.status === "in_progress") {
-                if (attempt % 3 === 0) {
-                    showMessage(
-                        `⏳ Execution is ${data.status}...\n` +
-                        `Checking again. Attempt: ${attempt}`
+                if (statusResponse.status === 404) {
+                    if (attempt % 3 === 0) {
+                        showMessage("⏳ Waiting for the new GitHub Actions run to appear...");
+                    }
+                    continue;
+                }
+
+                if (!statusResponse.ok) {
+                    throw new Error(
+                        statusData.error || `Status check failed: HTTP ${statusResponse.status}`
                     );
                 }
+
+                if (statusData.status !== lastStatus) {
+                    lastStatus = statusData.status;
+
+                    showMessage(
+                        `🔄 GitHub Actions status: ${statusData.status}\n` +
+                        `Run ID: ${statusData.runId || "Not available"}`
+                    );
+                }
+
+                if (statusData.status === "completed") {
+                    completed = true;
+
+                    showMessage(
+                        "🎭 PLAYWRIGHT EXECUTION FINISHED\n\n" +
+                        `Test Suite: ${testSuite}\n` +
+                        `Run ID: ${statusData.runId}\n` +
+                        `Branch: ${statusData.branch || "Not available"}\n` +
+                        `Conclusion: ${statusData.conclusion || "Not available"}\n\n` +
+                        "Execution details:\n" +
+                        `${statusData.htmlUrl || "GitHub Actions run URL unavailable"}\n\n` +
+                        "Note: Passed/failed test counts require the backend " +
+                        "to retrieve and parse the Playwright JSON report."
+                    );
+
+                    break;
+                }
+
+                if (statusData.status !== "queued" &&
+                    statusData.status !== "in_progress") {
+                    showMessage(
+                        `⚠️ Unexpected workflow status: ${statusData.status}`
+                    );
+                }
+            }
+
+            if (!completed) {
+                showMessage(
+                    "⚠️ The execution is taking longer than 30 minutes.\n\n" +
+                    "Please check GitHub Actions for the latest status."
+                );
             }
 
         } catch (error) {
+            console.error("Playwright execution error:", error);
 
-            showMessage("❌ Status error: " + error.message);
-            return;
+            showMessage(
+                "❌ Execution failed!\n\n" +
+                error.message +
+                "\n\nCheck your backend URL, Render deployment logs, " +
+                "CORS configuration and GitHub token permissions."
+            );
+        } finally {
+            executionInProgress = false;
+            actionButtons.forEach(button => button.disabled = false);
         }
     }
 
-    showMessage(
-        "⚠️ Execution is taking longer than expected.\n" +
-        "Please check GitHub Actions."
-    );
-}
-
-function sendMessage() {
-
-    const input = document.getElementById("chat-input");
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    addUserMessage(message);
-
-    input.value = "";
-
-    const query = message.toLowerCase();
-
-    if (query.includes("bvt")) {
-        runTests("BVT");
-    } else if (query.includes("regression")) {
-        runTests("Regression");
-    } else if (query.includes("smoke")) {
-        runTests("Smoke");
-    } else if (query.includes("all")) {
-        runTests("All");
-    } else {
-        showMessage(
-            "I can execute BVT, Smoke, Regression and All tests."
-        );
+    // Keep compatibility if another part of the page calls runBVT().
+    function runBVT() {
+        return runTests("BVT");
     }
-    messages.scrollTop = messages.scrollHeight;
-}
 
+    function sendMessage() {
+        const input = document.getElementById("chat-input");
+        const message = input.value.trim();
 
+        if (!message) return;
+
+        addUserMessage(message);
+        input.value = "";
+
+        const query = message.toLowerCase();
+
+        if (query.includes("bvt")) {
+            runTests("BVT");
+        } else if (query.includes("regression")) {
+            runTests("Regression");
+        } else if (query.includes("smoke")) {
+            runTests("Smoke");
+        } else if (query.includes("all")) {
+            runTests("All");
+        } else {
+            showMessage(
+                "I can execute BVT, Smoke, Regression and All tests."
+            );
+        }
+    }
 </script>
 
 
