@@ -8,7 +8,6 @@ on:
     branches:
       - main
       - KrishnTest
-
     paths:
       - 'Playwright/**'
       - '.github/workflows/playwright-TS.yml'
@@ -42,24 +41,33 @@ on:
           - Test
           - Production
 
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   playwright-tests:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      actions: read
 
     defaults:
       run:
         working-directory: ./Playwright
 
+    env:
+      PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/results.json
+
     steps:
+      # 1. Checkout selected branch
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch_name || github.ref }}
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -67,12 +75,15 @@ jobs:
           cache: npm
           cache-dependency-path: Playwright/package-lock.json
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # 4. Install browsers
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
+      # 5. Set environment
       - name: Set test environment
         shell: bash
         run: |
@@ -94,68 +105,133 @@ jobs:
             Production)
               echo "BASE_URL=https://demowebshop.tricentis.com/" >> "$GITHUB_ENV"
               ;;
+            *)
+              echo "Invalid environment"
+              exit 1
+              ;;
           esac
 
+          echo "TEST_ENVIRONMENT=$ENVIRONMENT" >> "$GITHUB_ENV"
+
+      # 6. Execute selected suite
       - name: Execute Playwright Tests
         shell: bash
         run: |
+          mkdir -p test-results
+
           if [ "${{ github.event_name }}" = "push" ]; then
-            npx playwright test src/tests/ui/Assignment.spec.ts --grep "@BVT"
+            npx playwright test src/tests/ui/Assignment.spec.ts \
+              --grep "@BVT" --reporter=html,json
 
           elif [ "${{ inputs.test_suite }}" = "All" ]; then
-            npx playwright test src/tests/ui/Assignment.spec.ts
+            npx playwright test src/tests/ui/Assignment.spec.ts \
+              --reporter=html,json
 
           else
-            npx playwright test src/tests/ui/Assignment.spec.ts --grep "@${{ inputs.test_suite }}"
+            npx playwright test src/tests/ui/Assignment.spec.ts \
+              --grep "@${{ inputs.test_suite }}" --reporter=html,json
           fi
 
+      # 7. Generate JSON execution summary
       - name: Generate Test Execution Summary
         if: always()
         shell: bash
         run: |
           node <<'NODE'
           const fs = require('fs');
+          const path = require('path');
 
           const file = 'test-results/results.json';
           const summaryFile = process.env.GITHUB_STEP_SUMMARY;
 
-          if (!fs.existsSync(file)) {
-            fs.appendFileSync(
-              summaryFile,
-              '## Playwright Test Summary\n\nTest results JSON not found.\n'
-            );
-            process.exit(0);
+          let total = 0;
+          let passed = 0;
+          let failed = 0;
+          let skipped = 0;
+          let flaky = 0;
+
+          if (fs.existsSync(file)) {
+            const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const s = data.stats || {};
+
+            passed = (s.expected || 0) + (s.flaky || 0);
+            failed = s.unexpected || 0;
+            skipped = s.skipped || 0;
+            flaky = s.flaky || 0;
+
+            total = passed + failed + skipped;
           }
 
-          const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-          const s = data.stats;
+          const conclusion = failed > 0 || !fs.existsSync(file)
+            ? 'failure'
+            : 'success';
 
-          const total = s.expected + s.unexpected + s.flaky + s.skipped;
+          const result = {
+            runId: process.env.GITHUB_RUN_ID,
+            runNumber: process.env.GITHUB_RUN_NUMBER,
+            testSuite: process.env.TEST_SUITE,
+            branch: process.env.GITHUB_REF_NAME,
+            environment: process.env.TEST_ENVIRONMENT || 'Test',
+            commit: process.env.GITHUB_SHA,
+            total,
+            passed,
+            failed,
+            skipped,
+            flaky,
+            conclusion,
+            createdAt: new Date().toISOString(),
+            htmlUrl: `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+          };
 
-          // Count tests that passed after retry
-          const passedAfterRetry = s.flaky;
+          const output = path.join(
+            process.env.GITHUB_WORKSPACE,
+            'reports',
+            'latest-results.json'
+          );
 
-          // Count tests that passed without retry
-          const passedNormally = s.expected;
+          fs.mkdirSync(path.dirname(output), { recursive: true });
+          fs.writeFileSync(output, JSON.stringify(result, null, 2));
 
           const summary = [
             '## 🎭 Playwright Test Execution Summary',
             '',
+            `**Suite:** ${result.testSuite}`,
+            `**Branch:** ${result.branch}`,
+            `**Environment:** ${result.environment}`,
+            '',
             '| Metric | Count |',
             '|---|---:|',
-            '| Total Tests | ' + total + ' |',
-            '| Passed Normally | ' + passedNormally + ' |',
-            '| Passed After Retry | ' + passedAfterRetry + ' |',
-            '| Failed | ' + s.unexpected + ' |',
-            '| Flaky | ' + s.flaky + ' |',
-            '| Skipped | ' + s.skipped + ' |',
-            ''
+            `| Total Tests | ${total} |`,
+            `| Passed | ${passed} |`,
+            `| Failed | ${failed} |`,
+            `| Flaky | ${flaky} |`,
+            `| Skipped | ${skipped} |`,
+            '',
+            `**Conclusion:** ${conclusion}`,
+            '',
+            `[View GitHub Actions Run](${result.htmlUrl})`
           ].join('\n');
 
-          fs.appendFileSync(summaryFile, summary);
+          fs.appendFileSync(summaryFile, summary + '\n');
+
+          console.log('Results JSON generated:', output);
+          console.log(JSON.stringify(result, null, 2));
           NODE
+        env:
+          TEST_SUITE: ${{ github.event_name == 'push' && 'BVT' || inputs.test_suite }}
 
+      # 8. Capture execution details
+      - name: Capture Execution Details
+        if: always()
+        shell: bash
+        run: |
+          echo "## Execution Details" >> "$GITHUB_STEP_SUMMARY"
+          echo "Run ID: ${GITHUB_RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Run Number: ${GITHUB_RUN_NUMBER}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
 
+      # 9. Create source package
       - name: Create Deployment Package
         if: success()
         shell: bash
@@ -167,9 +243,9 @@ jobs:
                ".git/*" \
                ".env*"
 
-          echo "Deployment package created:"
           ls -lh playwright-source-code.zip
 
+      # 10. Upload source artifact
       - name: Upload Source Code Artifact
         if: success()
         uses: actions/upload-artifact@v4
@@ -179,33 +255,60 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Upload HTML report
+      # 11. Upload HTML report
+      - name: Upload HTML Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: Playwright/playwright-report/
+          if-no-files-found: ignore
           retention-days: 30
 
-      - name: Upload JSON results
+      # 12. Upload JSON report
+      - name: Upload JSON Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-results
           path: Playwright/test-results/results.json
-          retention-days: 30
           if-no-files-found: ignore
+          retention-days: 30
 
-      - name: Capture Execution Details
+      # 13. Checkout main branch to publish latest results
+      - name: Checkout main for results publishing
+        if: always()
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: results-repo
+          token: ${{ github.token }}
+
+      # 14. Publish latest-results.json
+      - name: Publish Latest Results
         if: always()
         shell: bash
         run: |
-          echo "RUN_ID=${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
-          echo "RUN_NUMBER=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-          echo "BRANCH=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
-          echo "COMMIT=${GITHUB_SHA}" >> "$GITHUB_ENV"
+          if [ ! -f reports/latest-results.json ]; then
+            echo "Results JSON not available. Skipping publication."
+            exit 0
+          fi
 
-          echo "## Execution Details" >> "$GITHUB_STEP_SUMMARY"
-          echo "Run ID: ${GITHUB_RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p results-repo/reports
+
+          cp reports/latest-results.json \
+             results-repo/reports/latest-results.json
+
+          cd results-repo
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add reports/latest-results.json
+
+          if git diff --cached --quiet; then
+            echo "No result changes to publish."
+          else
+            git commit -m "Update latest Playwright test results [skip ci]"
+            git push origin HEAD:main
+          fi

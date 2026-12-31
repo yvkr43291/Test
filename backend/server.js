@@ -7,15 +7,57 @@ const OWNER = "yvkr43291";
 const REPO = "Test";
 const WORKFLOW = "playwright-TS.yml";
 
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+
+function send(res, status, data) {
+    res.writeHead(status);
+    res.end(JSON.stringify(data));
+}
+
+function getHeaders() {
+    const token = process.env.GITHUB_TOKEN;
+
+    if (!token) {
+        throw new Error("GITHUB_TOKEN is missing in Render");
+    }
+
+    return {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+    };
+}
+
+async function githubGet(url) {
+    const response = await fetch(url, {
+        headers: getHeaders()
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            `GitHub API ${response.status}: ${
+                data.message || "Request failed"
+            }`
+        );
+    }
+
+    return data;
+}
+
 const server = http.createServer(async (req, res) => {
+
     res.setHeader(
         "Access-Control-Allow-Origin",
         "https://yvkr43291.github.io"
     );
+
     res.setHeader(
         "Access-Control-Allow-Methods",
         "GET, POST, OPTIONS"
     );
+
     res.setHeader(
         "Access-Control-Allow-Headers",
         "Content-Type"
@@ -28,25 +70,18 @@ const server = http.createServer(async (req, res) => {
 
     res.setHeader("Content-Type", "application/json");
 
-    // Health check
-    if (req.method === "GET" && req.url === "/") {
-        res.writeHead(200);
-        return res.end(JSON.stringify({
-            success: true,
-            message: "Playwright Backend is running"
-        }));
-    }
+    try {
 
-    // GitHub Actions dispatch
-    if (req.method === "POST" && req.url === "/dispatch") {
-        try {
-            const token = process.env.GITHUB_TOKEN;
+        // 1. Health check
+        if (req.method === "GET" && req.url === "/") {
+            return send(res, 200, {
+                success: true,
+                message: "Playwright Backend is running"
+            });
+        }
 
-            if (!token) {
-                throw new Error(
-                    "GITHUB_TOKEN is missing in Render environment variables"
-                );
-            }
+        // 2. Trigger GitHub Actions
+        if (req.method === "POST" && req.url === "/dispatch") {
 
             let body = "";
 
@@ -56,103 +91,155 @@ const server = http.createServer(async (req, res) => {
 
             const data = JSON.parse(body);
 
-            // Accept both frontend naming conventions
             const branch =
                 data.branch_name || data.branch || "main";
 
             const testSuite =
                 data.test_suite || data.testSuite || "BVT";
 
-            const environment =
-                data.environment || "Test";
+            const environment = data.environment || "Test";
 
-            // Validate branch
             if (!["main", "KrishnTest"].includes(branch)) {
-                res.writeHead(400);
-                return res.end(JSON.stringify({
+                return send(res, 400, {
                     success: false,
-                    error: "Invalid branch: " + branch
-                }));
+                    error: "Invalid branch"
+                });
             }
 
-            // Validate suite
             if (!["BVT", "Smoke", "Regression", "All"].includes(testSuite)) {
-                res.writeHead(400);
-                return res.end(JSON.stringify({
+                return send(res, 400, {
                     success: false,
-                    error: "Invalid test suite: " + testSuite
-                }));
+                    error: "Invalid test suite"
+                });
             }
 
-            console.log("Starting GitHub workflow dispatch");
-            console.log("Branch:", branch);
-            console.log("Test Suite:", testSuite);
-
-            const githubResponse = await fetch(
-                `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
+            const response = await fetch(
+                `${API}/actions/workflows/${WORKFLOW}/dispatches`,
                 {
                     method: "POST",
                     headers: {
-                        Authorization: `Bearer ${token}`,
-                        Accept: "application/vnd.github+json",
-                        "Content-Type": "application/json",
-                        "X-GitHub-Api-Version": "2022-11-28"
+                        ...getHeaders(),
+                        "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
                         ref: branch,
                         inputs: {
                             branch_name: branch,
                             test_suite: testSuite,
-                            environment: environment
+                            environment
                         }
                     })
                 }
             );
 
-            if (!githubResponse.ok) {
-                const errorText = await githubResponse.text();
+            if (!response.ok) {
+                const error = await response.text();
 
-                console.error(
-                    "GitHub API error:",
-                    githubResponse.status,
-                    errorText
-                );
-
-                res.writeHead(githubResponse.status);
-                return res.end(JSON.stringify({
+                return send(res, response.status, {
                     success: false,
-                    status: githubResponse.status,
-                    error: errorText
-                }));
+                    error
+                });
             }
 
-            console.log("GitHub Actions triggered successfully");
-
-            res.writeHead(202);
-            return res.end(JSON.stringify({
+            // GitHub dispatch API returns 204.
+            // Find the resulting run through GET /runs.
+            return send(res, 202, {
                 success: true,
-                message: "GitHub Actions triggered successfully",
+                message: "GitHub Actions dispatch accepted",
                 branch,
                 testSuite,
                 environment
-            }));
-
-        } catch (error) {
-            console.error("Backend error:", error);
-
-            res.writeHead(500);
-            return res.end(JSON.stringify({
-                success: false,
-                error: error.message
-            }));
+            });
         }
-    }
 
-    res.writeHead(404);
-    res.end(JSON.stringify({
-        success: false,
-        error: "Endpoint not found"
-    }));
+        // 3. Get recent workflow runs
+        if (req.method === "GET" && req.url === "/runs") {
+
+            const url =
+                `${API}/actions/workflows/${WORKFLOW}/runs?per_page=10`;
+
+            const data = await githubGet(url);
+
+            return send(res, 200, {
+                success: true,
+                total: data.total_count,
+                runs: data.workflow_runs.map(run => ({
+                    id: run.id,
+                    name: run.name,
+                    status: run.status,
+                    conclusion: run.conclusion,
+                    branch: run.head_branch,
+                    created_at: run.created_at,
+                    updated_at: run.updated_at,
+                    html_url: run.html_url
+                }))
+            });
+        }
+
+        // 4. Get specific workflow run
+        const runMatch = req.url.match(/^\/runs\/(\d+)$/);
+
+        if (req.method === "GET" && runMatch) {
+
+            const runId = runMatch[1];
+
+            const data = await githubGet(
+                `${API}/actions/runs/${runId}`
+            );
+
+            return send(res, 200, {
+                success: true,
+                run: {
+                    id: data.id,
+                    status: data.status,
+                    conclusion: data.conclusion,
+                    branch: data.head_branch,
+                    created_at: data.created_at,
+                    updated_at: data.updated_at,
+                    html_url: data.html_url
+                }
+            });
+        }
+
+        // 5. Get jobs for a specific run
+        const jobsMatch =
+            req.url.match(/^\/runs\/(\d+)\/jobs$/);
+
+        if (req.method === "GET" && jobsMatch) {
+
+            const runId = jobsMatch[1];
+
+            const data = await githubGet(
+                `${API}/actions/runs/${runId}/jobs`
+            );
+
+            return send(res, 200, {
+                success: true,
+                jobs: data.jobs.map(job => ({
+                    id: job.id,
+                    name: job.name,
+                    status: job.status,
+                    conclusion: job.conclusion,
+                    started_at: job.started_at,
+                    completed_at: job.completed_at
+                }))
+            });
+        }
+
+        return send(res, 404, {
+            success: false,
+            error: "Endpoint not found"
+        });
+
+    } catch (error) {
+
+        console.error("Backend error:", error);
+
+        return send(res, 500, {
+            success: false,
+            error: error.message
+        });
+    }
 });
 
 server.listen(PORT, () => {
