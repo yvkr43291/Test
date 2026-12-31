@@ -869,8 +869,7 @@
         </div>
 
         <!-- Test Execution Options -->
-       <div class="chatbot-actions">
-
+    <div class="chatbot-actions">
     <button onclick="runTests('BVT')">
         🚀 Run BVT Tests
     </button>
@@ -887,6 +886,8 @@
         Run All Tests
     </button>
 
+    </div>
+    
 </div>
         <!-- Chat Input -->
         <div class="chatbot-input">
@@ -1112,7 +1113,7 @@ function runAll() {
 }
 
 function sendMessage() {
-    const input = document.getElementById("chat-input");
+   const input = document.getElementById("chat-input");
     const message = input.value.trim();
 
     if (!message) return;
@@ -1128,16 +1129,18 @@ function sendMessage() {
 
     const query = message.toLowerCase();
 
-    if (query.includes("BVT")) {
-        runBVT();
-    } else if (query.includes("Regression")) {
-        runRegression();
-    } else if (query.includes("Smoke")) {
-        runSmoke();
-    } else if (query.includes("All")) {
-        runAll();
+    if (query.includes("bvt")) {
+        runTests("BVT");
+    } else if (query.includes("regression")) {
+        runTests("Regression");
+    } else if (query.includes("smoke")) {
+        runTests("Smoke");
+    } else if (query.includes("all")) {
+        runTests("All");
     } else {
-        showMessage("I can help with BVT, Smoke, Regression, All.");
+        showMessage(
+            "I can help you execute BVT, Smoke, Regression and All tests."
+        );
     }
 
     messages.scrollTop = messages.scrollHeight;
