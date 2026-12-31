@@ -8,6 +8,7 @@ const REPO = "Test";
 const WORKFLOW = "playwright-TS.yml";
 
 const server = http.createServer(async (req, res) => {
+
     res.setHeader(
         "Access-Control-Allow-Origin",
         "https://yvkr43291.github.io"
@@ -30,6 +31,7 @@ const server = http.createServer(async (req, res) => {
 
     res.setHeader("Content-Type", "application/json");
 
+    // Health check
     if (req.method === "GET" && req.url === "/") {
         res.writeHead(200);
         return res.end(JSON.stringify({
@@ -38,12 +40,13 @@ const server = http.createServer(async (req, res) => {
         }));
     }
 
+    // GitHub Actions workflow dispatch
     if (req.method === "POST" && req.url === "/dispatch") {
         try {
-            const token = process.env.GH_TOKEN;
+            const token = process.env.GITHUB_TOKEN;
 
             if (!token) {
-                throw new Error("GitHub token is missing");
+                throw new Error("GITHUB_TOKEN is missing in Render");
             }
 
             let body = "";
@@ -73,6 +76,7 @@ const server = http.createServer(async (req, res) => {
                     headers: {
                         Authorization: `Bearer ${token}`,
                         Accept: "application/vnd.github+json",
+                        "Content-Type": "application/json",
                         "X-GitHub-Api-Version": "2022-11-28"
                     },
                     body: JSON.stringify({
@@ -89,10 +93,12 @@ const server = http.createServer(async (req, res) => {
             if (!githubResponse.ok) {
                 const error = await githubResponse.text();
 
+                console.error("GitHub API error:", error);
+
                 res.writeHead(githubResponse.status);
                 return res.end(JSON.stringify({
                     success: false,
-                    error
+                    error: error
                 }));
             }
 
@@ -105,6 +111,8 @@ const server = http.createServer(async (req, res) => {
             }));
 
         } catch (error) {
+            console.error("Dispatch error:", error);
+
             res.writeHead(500);
             return res.end(JSON.stringify({
                 success: false,
