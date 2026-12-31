@@ -1,4 +1,4 @@
-
+```javascript
 const http = require("http");
 
 const PORT = process.env.PORT || 3000;
@@ -44,6 +44,41 @@ async function githubGet(url) {
     }
 
     return data;
+}
+
+// Find the newly dispatched workflow run
+async function waitForWorkflowRun(branch, startedAt) {
+
+    const url =
+        `${API}/actions/workflows/${WORKFLOW}/runs` +
+        `?branch=${encodeURIComponent(branch)}` +
+        `&event=workflow_dispatch&per_page=20`;
+
+    for (let attempt = 1; attempt <= 15; attempt++) {
+
+        console.log(
+            `Searching workflow run... ${attempt}/15`
+        );
+
+        const data = await githubGet(url);
+
+        const run = data.workflow_runs.find(run =>
+            run.head_branch === branch &&
+            run.event === "workflow_dispatch" &&
+            new Date(run.created_at).getTime() >= startedAt - 15000
+        );
+
+        if (run) {
+            console.log("Workflow run found:", run.id);
+            return run;
+        }
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 2000)
+        );
+    }
+
+    return null;
 }
 
 const server = http.createServer(async (req, res) => {
@@ -113,6 +148,14 @@ const server = http.createServer(async (req, res) => {
                 });
             }
 
+            // Capture time before dispatch
+            const startedAt = Date.now();
+
+            console.log("Starting workflow dispatch...");
+            console.log("Branch:", branch);
+            console.log("Suite:", testSuite);
+
+            // Trigger GitHub workflow
             const response = await fetch(
                 `${API}/actions/workflows/${WORKFLOW}/dispatches`,
                 {
@@ -141,24 +184,51 @@ const server = http.createServer(async (req, res) => {
                 });
             }
 
-            // GitHub dispatch API returns 204.
-            // Find the resulting run through GET /runs.
-            return send(res, 202, {
-                success: true,
-                message: "GitHub Actions dispatch accepted",
+            console.log("GitHub dispatch accepted.");
+
+            // Wait until GitHub registers the workflow run
+            const run = await waitForWorkflowRun(
                 branch,
-                testSuite,
-                environment
+                startedAt
+            );
+
+            if (!run) {
+                return send(res, 202, {
+                    success: true,
+                    runFound: false,
+                    message:
+                        "Workflow accepted, but run is not visible yet. Retry GET /runs.",
+                    branch,
+                    testSuite,
+                    environment
+                });
+            }
+
+            // Return actual workflow run information
+            return send(res, 200, {
+                success: true,
+                runFound: true,
+                message: "Playwright workflow started successfully",
+                suite: testSuite,
+                branch,
+                environment,
+                run: {
+                    id: run.id,
+                    name: run.name,
+                    status: run.status,
+                    conclusion: run.conclusion,
+                    html_url: run.html_url,
+                    created_at: run.created_at
+                }
             });
         }
 
         // 3. Get recent workflow runs
         if (req.method === "GET" && req.url === "/runs") {
 
-            const url =
-                `${API}/actions/workflows/${WORKFLOW}/runs?per_page=10`;
-
-            const data = await githubGet(url);
+            const data = await githubGet(
+                `${API}/actions/workflows/${WORKFLOW}/runs?per_page=10`
+            );
 
             return send(res, 200, {
                 success: true,
@@ -166,6 +236,7 @@ const server = http.createServer(async (req, res) => {
                 runs: data.workflow_runs.map(run => ({
                     id: run.id,
                     name: run.name,
+                    event: run.event,
                     status: run.status,
                     conclusion: run.conclusion,
                     branch: run.head_branch,
@@ -226,6 +297,7 @@ const server = http.createServer(async (req, res) => {
             });
         }
 
+        // 6. Invalid endpoint
         return send(res, 404, {
             success: false,
             error: "Endpoint not found"
