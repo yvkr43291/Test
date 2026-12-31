@@ -196,7 +196,7 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-      s- name: Capture Execution Details
+      - name: Capture Execution Details
         if: always()
         shell: bash
         run: |
