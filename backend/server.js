@@ -7,6 +7,10 @@ const REPO = "Test";
 const WORKFLOW = "playwright-TS.yml";
 
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main`;
+
+const SUMMARY_URL = `${RAW}/reports/latest-results.json`;
+const PLAYWRIGHT_URL = `${RAW}/test-results/results.json`;
 
 function send(res, status, data) {
     res.writeHead(status);
@@ -36,13 +40,36 @@ async function githubGet(url) {
 
     if (!response.ok) {
         throw new Error(
-            `GitHub API ${response.status}: ${
-                data.message || "Request failed"
-            }`
+            `GitHub API ${response.status}: ${data.message || "Request failed"}`
         );
     }
 
     return data;
+}
+
+// Fetch published JSON without using cached responses
+async function fetchRawJson(url) {
+    const response = await fetch(
+        `${url}?t=${Date.now()}`,
+        {
+            headers: {
+                "Cache-Control": "no-cache",
+                "Accept": "application/json"
+            }
+        }
+    );
+
+    if (!response.ok) {
+        return {
+            found: false,
+            status: response.status
+        };
+    }
+
+    return {
+        found: true,
+        data: await response.json()
+    };
 }
 
 // Find the newly dispatched workflow run
@@ -55,9 +82,7 @@ async function waitForWorkflowRun(branch, startedAt) {
 
     for (let attempt = 1; attempt <= 15; attempt++) {
 
-        console.log(
-            `Searching workflow run... ${attempt}/15`
-        );
+        console.log(`Searching workflow run... ${attempt}/15`);
 
         const data = await githubGet(url);
 
@@ -72,13 +97,83 @@ async function waitForWorkflowRun(branch, startedAt) {
             return run;
         }
 
-        await new Promise(resolve =>
-            setTimeout(resolve, 2000)
-        );
+        await new Promise(resolve => setTimeout(resolve, 2000));
     }
 
     return null;
 }
+
+// Recursively extract individual Playwright tests
+function extractTests(suites, output = []) {
+
+    for (const suite of suites || []) {
+
+        for (const spec of suite.specs || []) {
+
+            for (const test of spec.tests || []) {
+
+                const results = test.results || [];
+                const lastResult = results[results.length - 1];
+
+                let status = "passed";
+
+                if (
+                    test.status === "flaky"
+                ) {
+                    status = "flaky";
+                } else if (
+                    test.status === "skipped" ||
+                    test.expectedStatus === "skipped"
+                ) {
+                    status = "skipped";
+                } else if (
+                    test.status === "unexpected" ||
+                    lastResult?.status === "failed" ||
+                    lastResult?.status === "timedOut" ||
+                    lastResult?.status === "interrupted"
+                ) {
+                    status = "failed";
+                }
+
+                const failedAttempt = results.find(result =>
+                    result.status === "failed" ||
+                    result.status === "timedOut" ||
+                    result.status === "interrupted"
+                );
+
+                output.push({
+                    title: spec.title,
+                    file: spec.file || suite.file,
+                    line: spec.line,
+                    column: spec.column,
+                    project: test.projectName || test.projectId,
+                    tags: spec.tags || [],
+                    status,
+                    duration: results.reduce(
+                        (total, result) => total + (result.duration || 0),
+                        0
+                    ),
+                    retries: Math.max(0, results.length - 1),
+                    error: failedAttempt?.error || null,
+                    attempts: results.map(result => ({
+                        status: result.status,
+                        duration: result.duration,
+                        retry: result.retry,
+                        startTime: result.startTime,
+                        error: result.error || null
+                    }))
+                });
+            }
+        }
+
+        // Support nested suites too
+        extractTests(suite.suites, output);
+    }
+
+    return output;
+}
+
+// --------------- HTTP SERVER ---------------
 
 const server = http.createServer(async (req, res) => {
 
@@ -104,10 +199,15 @@ const server = http.createServer(async (req, res) => {
 
     res.setHeader("Content-Type", "application/json");
 
+    const pathname = new URL(
+        req.url,
+        `http://${req.headers.host}`
+    ).pathname;
+
     try {
 
         // 1. Health check
-        if (req.method === "GET" && req.url === "/") {
+        if (req.method === "GET" && pathname === "/") {
             return send(res, 200, {
                 success: true,
                 message: "Playwright Backend is running"
@@ -115,7 +215,7 @@ const server = http.createServer(async (req, res) => {
         }
 
         // 2. Trigger GitHub Actions
-        if (req.method === "POST" && req.url === "/dispatch") {
+        if (req.method === "POST" && pathname === "/dispatch") {
 
             let body = "";
 
@@ -147,14 +247,12 @@ const server = http.createServer(async (req, res) => {
                 });
             }
 
-            // Capture time before dispatch
             const startedAt = Date.now();
 
             console.log("Starting workflow dispatch...");
             console.log("Branch:", branch);
             console.log("Suite:", testSuite);
 
-            // Trigger GitHub workflow
             const response = await fetch(
                 `${API}/actions/workflows/${WORKFLOW}/dispatches`,
                 {
@@ -185,7 +283,6 @@ const server = http.createServer(async (req, res) => {
 
             console.log("GitHub dispatch accepted.");
 
-            // Wait until GitHub registers the workflow run
             const run = await waitForWorkflowRun(
                 branch,
                 startedAt
@@ -195,15 +292,13 @@ const server = http.createServer(async (req, res) => {
                 return send(res, 202, {
                     success: true,
                     runFound: false,
-                    message:
-                        "Workflow accepted, but run is not visible yet. Retry GET /runs.",
+                    message: "Workflow accepted, but run is not visible yet.",
                     branch,
                     testSuite,
                     environment
                 });
             }
 
-            // Return actual workflow run information
             return send(res, 200, {
                 success: true,
                 runFound: true,
@@ -223,7 +318,7 @@ const server = http.createServer(async (req, res) => {
         }
 
         // 3. Get recent workflow runs
-        if (req.method === "GET" && req.url === "/runs") {
+        if (req.method === "GET" && pathname === "/runs") {
 
             const data = await githubGet(
                 `${API}/actions/workflows/${WORKFLOW}/runs?per_page=10`
@@ -247,7 +342,7 @@ const server = http.createServer(async (req, res) => {
         }
 
         // 4. Get specific workflow run
-        const runMatch = req.url.match(/^\/runs\/(\d+)$/);
+        const runMatch = pathname.match(/^\/runs\/(\d+)$/);
 
         if (req.method === "GET" && runMatch) {
 
@@ -272,8 +367,7 @@ const server = http.createServer(async (req, res) => {
         }
 
         // 5. Get jobs for a specific run
-        const jobsMatch =
-            req.url.match(/^\/runs\/(\d+)\/jobs$/);
+        const jobsMatch = pathname.match(/^\/runs\/(\d+)\/jobs$/);
 
         if (req.method === "GET" && jobsMatch) {
 
@@ -296,7 +390,95 @@ const server = http.createServer(async (req, res) => {
             });
         }
 
-        // 6. Invalid endpoint
+        // 6. Get summary + detailed Playwright results
+        const resultsMatch = pathname.match(/^\/results\/(\d+)$/);
+
+        if (req.method === "GET" && resultsMatch) {
+
+            const runId = resultsMatch[1];
+
+            console.log("Fetching Playwright reports for:", runId);
+
+            // Fetch both published reports
+            const [summaryResponse, reportResponse] =
+                await Promise.all([
+                    fetchRawJson(SUMMARY_URL),
+                    fetchRawJson(PLAYWRIGHT_URL)
+                ]);
+
+            if (!summaryResponse.found || !reportResponse.found) {
+                return send(res, 202, {
+                    success: false,
+                    ready: false,
+                    runId,
+                    message: "Playwright reports are not published yet.",
+                    summaryStatus: summaryResponse.status,
+                    reportStatus: reportResponse.status
+                });
+            }
+
+            const summary = summaryResponse.data;
+            const report = reportResponse.data;
+
+            // Verify summary belongs to requested run
+            if (String(summary.runId) !== runId) {
+                return send(res, 202, {
+                    success: false,
+                    ready: false,
+                    runId,
+                    message: "Summary JSON belongs to a different workflow run.",
+                    publishedRunId: summary.runId
+                });
+            }
+
+            // Verify detailed report belongs to requested run
+            const buildHref = report.config?.metadata?.ci?.buildHref;
+
+            if (!buildHref || !buildHref.includes(`/runs/${runId}`)) {
+                return send(res, 202, {
+                    success: false,
+                    ready: false,
+                    runId,
+                    message: "Detailed Playwright report does not match this workflow run.",
+                    buildHref: buildHref || null
+                });
+            }
+
+            const tests = extractTests(report.suites);
+
+            const counts = {
+                total: tests.length,
+                passed: tests.filter(test => test.status === "passed").length,
+                failed: tests.filter(test => test.status === "failed").length,
+                skipped: tests.filter(test => test.status === "skipped").length,
+                flaky: tests.filter(test => test.status === "flaky").length
+            };
+
+            console.log("Reports matched successfully.");
+            console.log("Test counts:", counts);
+
+            return send(res, 200, {
+                success: true,
+                ready: true,
+                runId,
+                suite: summary.testSuite,
+                branch: summary.branch,
+                environment: summary.environment,
+                conclusion: summary.conclusion,
+                htmlUrl: summary.htmlUrl,
+
+                summary: {
+                    ...summary,
+                    ...counts
+                },
+
+                playwrightStats: report.stats,
+
+                tests
+            });
+        }
+
+        // 7. Invalid endpoint
         return send(res, 404, {
             success: false,
             error: "Endpoint not found"
