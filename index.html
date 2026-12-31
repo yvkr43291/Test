@@ -656,7 +656,7 @@ const REPO = "Test";
 const WORKFLOW = "playwright-TS.yml";
 
 const RESULTS_URL =
-    `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/reports/latest-results.json`;
+    `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/test-results/results.json`;
 
 let executionInProgress = false;
 
@@ -691,6 +691,7 @@ function addUserMessage(message) {
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+
 async function runTests(testSuite) {
 
     if (executionInProgress) {
@@ -711,7 +712,7 @@ async function runTests(testSuite) {
             "Connecting to GitHub Actions..."
         );
 
-        // Trigger workflow through Render backend
+        // STEP 1: Trigger GitHub Actions
         const response = await fetch(`${WORKER_URL}/dispatch`, {
             method: "POST",
             headers: {
@@ -724,103 +725,128 @@ async function runTests(testSuite) {
             })
         });
 
-        const result = await response.json();
+        const dispatchData = await response.json();
 
-        if (!response.ok) {
+        if (!response.ok || !dispatchData.success) {
             throw new Error(
-                result.error || "GitHub workflow dispatch failed."
+                dispatchData.error || "Workflow dispatch failed."
             );
         }
 
         showMessage(
-            "✅ GitHub Actions triggered successfully!\n\n" +
+            `✅ GitHub Actions triggered successfully!\n\n` +
             `Suite: ${testSuite}\n` +
-            "Branch: main\n" +
-            "Waiting for Playwright execution..."
+            `Branch: main`
         );
 
-        // Find the newly triggered workflow run.
-        // This assumes your backend exposes GET /runs
-        // and returns GitHub's workflow_runs array.
+        // STEP 2: Get actual run ID from backend
+        let workflowRun = dispatchData.run;
 
-        let workflowRun = null;
-        const startTime = Date.now();
+        // Handle backend's 202 response if run is not visible yet
+        if (!workflowRun?.id) {
 
-        for (let i = 0; i < 30; i++) {
-
-            await delay(5000);
-
-            const runsResponse = await fetch(
-                `${API_BASE_URL}/runs`
+            showMessage(
+                "⏳ GitHub accepted the workflow. Waiting for run registration..."
             );
 
-            if (!runsResponse.ok) {
-                throw new Error("Unable to retrieve GitHub workflow runs.");
+            for (let i = 0; i < 40; i++) {
+
+                await delay(3000);
+
+                const runsResponse = await fetch(
+                    `${API_BASE_URL}/runs?branch=main`,
+                    { cache: "no-store" }
+                );
+
+                if (!runsResponse.ok) {
+                    throw new Error("Unable to retrieve workflow runs.");
+                }
+
+                const runsData = await runsResponse.json();
+
+                workflowRun = (runsData.runs || []).find(run =>
+                    run.event === "workflow_dispatch" &&
+                    run.branch === "main" &&
+                    run.created_at
+                );
+
+                if (workflowRun?.id) break;
             }
-
-            const runsData = await runsResponse.json();
-
-            workflowRun = runsData.workflow_runs?.find(run =>
-                new Date(run.created_at).getTime() >= startTime - 10000
-            );
-
-            if (workflowRun) break;
         }
 
-        if (!workflowRun) {
+        if (!workflowRun?.id) {
             throw new Error(
-                "Workflow triggered, but its run was not found. Check GitHub Actions."
+                "Workflow triggered, but its run ID could not be retrieved."
             );
         }
+
+        const runId = workflowRun.id;
 
         showMessage(
-            `⏳ Workflow started!\nRun ID: ${workflowRun.id}`
+            `✅ Workflow run identified!\n\n` +
+            `Run ID: ${runId}\n` +
+            `Suite: ${testSuite}\n` +
+            `Status: ${workflowRun.status}`
         );
 
-        // Poll workflow status
-
-        let completedRun = workflowRun;
+        // STEP 3: Poll the exact workflow run
+        let completedRun = null;
 
         for (let i = 0; i < 180; i++) {
 
             await delay(10000);
 
             const runResponse = await fetch(
-                `${API_BASE_URL}/runs/${workflowRun.id}`
+                `${API_BASE_URL}/runs/${runId}`,
+                { cache: "no-store" }
             );
 
             if (!runResponse.ok) {
                 throw new Error("Unable to retrieve workflow status.");
             }
 
-            completedRun = await runResponse.json();
+            const runData = await runResponse.json();
 
-            showMessage(
-                "GitHub Actions status: " + completedRun.status
-            );
+            completedRun = runData.run;
 
-            if (completedRun.status === "completed") break;
+            if (!completedRun) {
+                throw new Error("Workflow status response is invalid.");
+            }
+
+            console.log("Workflow status:", completedRun.status);
+
+            if (completedRun.status === "completed") {
+                break;
+            }
         }
 
-        if (completedRun.status !== "completed") {
-            throw new Error("Execution is taking longer than 30 minutes.");
+        if (!completedRun || completedRun.status !== "completed") {
+            throw new Error("Execution timed out after 30 minutes.");
         }
 
-        // Retrieve actual Playwright report
+        showMessage(
+            `🏁 Workflow completed!\n\n` +
+            `Run ID: ${runId}\n` +
+            `Conclusion: ${completedRun.conclusion}\n` +
+            `GitHub: ${completedRun.html_url}\n\n` +
+            "Fetching Playwright test results..."
+        );
 
+        // STEP 4: Fetch Playwright results JSON
         let report = null;
 
         for (let i = 0; i < 20; i++) {
 
             const reportResponse = await fetch(
-                `${RESULTS_URL}?t=${Date.now()}`
+                `${RESULTS_URL}?t=${Date.now()}`,
+                { cache: "no-store" }
             );
 
             if (reportResponse.ok) {
 
                 const data = await reportResponse.json();
 
-                if (String(data.runId) === String(workflowRun.id)) {
+                if (String(data.runId) === String(runId)) {
                     report = data;
                     break;
                 }
@@ -835,18 +861,20 @@ async function runTests(testSuite) {
             );
         }
 
+        // STEP 5: Display actual results
         showMessage(
-            `🎭 PLAYWRIGHT EXECUTION COMPLETED\n\n` +
+            `🎭 PLAYWRIGHT EXECUTION RESULTS\n\n` +
+            `Application: Demo Web Shop\n` +
             `Suite: ${report.testSuite}\n` +
-            `Run ID: ${report.runId}\n` +
-            `Branch: ${report.branch}\n\n` +
+            `Branch: ${report.branch}\n` +
+            `Run ID: ${report.runId}\n\n` +
             `Total Tests: ${report.total}\n` +
             `✅ Passed: ${report.passed}\n` +
             `❌ Failed: ${report.failed}\n` +
             `⏭ Skipped: ${report.skipped}\n` +
             `🔄 Flaky: ${report.flaky}\n\n` +
             `Conclusion: ${report.conclusion}\n\n` +
-            `GitHub Report:\n${completedRun.html_url}`
+            `GitHub Actions:\n${completedRun.html_url}`
         );
 
     } catch (error) {
@@ -854,15 +882,17 @@ async function runTests(testSuite) {
         console.error("Playwright execution error:", error);
 
         showMessage(
-            "❌ Execution failed!\n\n" + error.message
+            `❌ Execution failed!\n\n${error.message}`
         );
 
     } finally {
 
         executionInProgress = false;
+
         buttons.forEach(button => button.disabled = false);
     }
 }
+
 
 function runBVT() {
     return runTests("BVT");
