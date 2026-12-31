@@ -887,7 +887,7 @@
     </button>
 
     </div>
-    
+
 </div>
         <!-- Chat Input -->
         <div class="chatbot-input">
@@ -1062,6 +1062,12 @@
 </style>
 
 <script>
+
+const API_URL =
+    "https://playwright-chatbot-api.YOUR-SUBDOMAIN.workers.dev";
+
+let executionInProgress = false;
+
 function toggleChatbot() {
     const chatbot = document.getElementById("chatbot-window");
 
@@ -1080,44 +1086,7 @@ function showMessage(message) {
     messages.scrollTop = messages.scrollHeight;
 }
 
-function runBVT() {
-    showMessage(
-        "🚀 BVT execution requested!\n\n" +
-        "Application: Demo Web Shop\n" +
-        "Status: GitHub Actions integration pending."
-    );
-}
-
-function runSmoke() {
-    showMessage(
-        "🚀 BVT execution requested!\n\n" +
-        "Application: Demo Web Shop\n" +
-        "Status: GitHub Actions integration pending."
-    );
-}
-
-function runRegression() {
-    showMessage(
-        "🚀 BVT execution requested!\n\n" +
-        "Application: Demo Web Shop\n" +
-        "Status: GitHub Actions integration pending."
-    );
-}
-
-function runAll() {
-    showMessage(
-        "🚀 BVT execution requested!\n\n" +
-        "Application: Demo Web Shop\n" +
-        "Status: GitHub Actions integration pending."
-    );
-}
-
-function sendMessage() {
-   const input = document.getElementById("chat-input");
-    const message = input.value.trim();
-
-    if (!message) return;
-
+function addUserMessage(message) {
     const messages = document.getElementById("chatbot-messages");
     const div = document.createElement("div");
 
@@ -1125,6 +1094,144 @@ function sendMessage() {
     div.textContent = message;
 
     messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+async function runTests(suite) {
+
+    if (executionInProgress) {
+        showMessage("⚠️ Another execution is already in progress.");
+        return;
+    }
+
+    executionInProgress = true;
+
+    try {
+        showMessage(
+            `🚀 Starting ${suite} execution...\n\n` +
+            "Application: Demo Web Shop\n" +
+            "Connecting to GitHub Actions..."
+        );
+
+        const startTime = new Date().toISOString();
+
+        const response = await fetch(`${API_URL}/run`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                suite: suite,
+                branch: "main",
+                environment: "Test"
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to trigger workflow");
+        }
+
+        showMessage(
+            `✅ GitHub Actions triggered successfully!\n\n` +
+            `Suite: ${suite}\n` +
+            `Branch: main\n` +
+            "Status: Running..."
+        );
+
+        await pollTestResults("main", data.dispatched_at || startTime);
+
+    } catch (error) {
+
+        showMessage(
+            "❌ Execution failed to start.\n\n" +
+            error.message
+        );
+
+    } finally {
+        executionInProgress = false;
+    }
+}
+
+async function pollTestResults(branch, dispatchedAt) {
+
+    showMessage("⏳ Waiting for Playwright test results...");
+
+    for (let attempt = 1; attempt <= 120; attempt++) {
+
+        await new Promise(resolve => setTimeout(resolve, 10000));
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/status?branch=${encodeURIComponent(branch)}` +
+                `&since=${encodeURIComponent(dispatchedAt)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to get test status");
+            }
+
+            if (data.status === "completed") {
+
+                const result = data.results;
+
+                if (!result) {
+                    showMessage(
+                        "⚠️ Workflow completed, but result JSON is unavailable.\n" +
+                        data.run_url
+                    );
+                    return;
+                }
+
+                showMessage(
+                    "🎭 PLAYWRIGHT TEST EXECUTION RESULTS\n\n" +
+                    `Suite: ${result.suite}\n` +
+                    `Execution Status: ${data.conclusion}\n\n` +
+                    `Total Tests: ${result.total}\n` +
+                    `✅ Passed: ${result.passed}\n` +
+                    `❌ Failed: ${result.failed}\n` +
+                    `⏭ Skipped: ${result.skipped}\n\n` +
+                    `GitHub Actions:\n${data.run_url}`
+                );
+
+                return;
+            }
+
+            if (data.status === "queued" || data.status === "in_progress") {
+                if (attempt % 3 === 0) {
+                    showMessage(
+                        `⏳ Execution is ${data.status}...\n` +
+                        `Checking again. Attempt: ${attempt}`
+                    );
+                }
+            }
+
+        } catch (error) {
+
+            showMessage("❌ Status error: " + error.message);
+            return;
+        }
+    }
+
+    showMessage(
+        "⚠️ Execution is taking longer than expected.\n" +
+        "Please check GitHub Actions."
+    );
+}
+
+function sendMessage() {
+
+    const input = document.getElementById("chat-input");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addUserMessage(message);
+
     input.value = "";
 
     const query = message.toLowerCase();
@@ -1139,12 +1246,13 @@ function sendMessage() {
         runTests("All");
     } else {
         showMessage(
-            "I can help you execute BVT, Smoke, Regression and All tests."
+            "I can execute BVT, Smoke, Regression and All tests."
         );
     }
-
     messages.scrollTop = messages.scrollHeight;
 }
+
+
 </script>
 
 
