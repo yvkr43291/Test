@@ -195,3 +195,17 @@ jobs:
           path: Playwright/test-results/results.json
           retention-days: 30
           if-no-files-found: ignore
+
+      s- name: Capture Execution Details
+        if: always()
+        shell: bash
+        run: |
+          echo "RUN_ID=${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+          echo "RUN_NUMBER=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          echo "BRANCH=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          echo "COMMIT=${GITHUB_SHA}" >> "$GITHUB_ENV"
+
+          echo "## Execution Details" >> "$GITHUB_STEP_SUMMARY"
+          echo "Run ID: ${GITHUB_RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
