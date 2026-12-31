@@ -1,132 +1,318 @@
 
 const express = require("express");
 const cors = require("cors");
+const AdmZip = require("adm-zip");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+const GITHUB_REPOSITORY =
+  process.env.GITHUB_REPOSITORY || "yvkr43291/Test";
+const WORKFLOW_FILE =
+  process.env.WORKFLOW_FILE || "playwright-TS.yml";
+
+const FRONTEND_ORIGIN =
+  process.env.FRONTEND_ORIGIN || "https://yvkr43291.github.io";
+
 app.use(cors({
-    origin: "https://yvkr43291.github.io"
+  origin(origin, callback) {
+    if (!origin || origin === FRONTEND_ORIGIN) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  }
 }));
 
 app.use(express.json());
 
-const OWNER = "yvkr43291";
-const REPO = "Test";
-const WORKFLOW = "playwright-TS.yml";
+let lastDispatch = null;
 
-const headers = {
-    Accept: "application/vnd.github+json",
-    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-    "X-GitHub-Api-Version": "2022-11-28"
-};
+// GitHub API helper
+async function githubRequest(path, options = {}) {
+  if (!GITHUB_TOKEN) {
+    throw new Error("GITHUB_TOKEN is not configured.");
+  }
 
-// Trigger BVT execution
+  const response = await fetch(
+    `https://api.github.com${path}`,
+    {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(options.headers || {})
+      }
+    }
+  );
+
+  if (!response.ok) {
+    const details = await response.text();
+    throw new Error(
+      `GitHub API ${response.status}: ${details}`
+    );
+  }
+
+  if (response.status === 204) return null;
+
+  return response.json();
+}
+
+// Backend health check
+app.get("/", (req, res) => {
+  res.json({
+    message: "Playwright chatbot backend is running."
+  });
+});
+
+app.get("/health", (req, res) => {
+  res.json({
+    ok: true,
+    repository: GITHUB_REPOSITORY
+  });
+});
+
+// Trigger GitHub Actions
 app.post("/api/run-bvt", async (req, res) => {
-    try {
-        const {
-            branch = "main",
-            testSuite = "BVT",
-            environment = "Test"
-        } = req.body;
+  const branch =
+    req.body.branch || req.body.branch_name || "main";
 
-        if (!["main", "KrishnTest"].includes(branch)) {
-            return res.status(400).json({
-                error: "Invalid branch"
-            });
-        }
+  const testSuite =
+    req.body.testSuite || req.body.test_suite || "BVT";
 
-        if (!["BVT", "Smoke", "Regression", "All"].includes(testSuite)) {
-            return res.status(400).json({
-                error: "Invalid test suite"
-            });
-        }
+  const environment = req.body.environment || "Test";
 
-        if (!["Development", "Test", "Production"].includes(environment)) {
-            return res.status(400).json({
-                error: "Invalid environment"
-            });
-        }
+  const allowedBranches = ["main", "KrishnTest"];
+  const allowedSuites = [
+    "Smoke",
+    "BVT",
+    "Regression",
+    "All"
+  ];
+  const allowedEnvironments = [
+    "Development",
+    "Test",
+    "Production"
+  ];
 
-        const dispatchTime = new Date().toISOString();
+  if (!allowedBranches.includes(branch)) {
+    return res.status(400).json({
+      error: `Invalid branch: ${branch}`
+    });
+  }
 
-        const response = await fetch(
-            `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
-            {
-                method: "POST",
-                headers,
-                body: JSON.stringify({
-                    ref: "main",
-                    inputs: {
-                        branch_name: branch,
-                        test_suite: testSuite,
-                        environment
-                    }
-                })
-            }
-        );
+  if (!allowedSuites.includes(testSuite)) {
+    return res.status(400).json({
+      error: `Invalid test suite: ${testSuite}`
+    });
+  }
 
-        if (!response.ok) {
-            const error = await response.text();
-            throw new Error(error);
-        }
+  if (!allowedEnvironments.includes(environment)) {
+    return res.status(400).json({
+      error: `Invalid environment: ${environment}`
+    });
+  }
 
-        res.status(202).json({
-            success: true,
-            message: "GitHub Actions execution triggered",
-            dispatchTime,
-            branch,
-            testSuite,
-            environment,
-            actionsUrl: `https://github.com/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}`
-        });
+  try {
+    const dispatchedAt = new Date().toISOString();
 
-    } catch (error) {
-        console.error(error);
+    await githubRequest(
+      `/repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ref: branch,
+          inputs: {
+            branch_name: branch,
+            test_suite: testSuite,
+            environment: environment
+          }
+        })
+      }
+    );
 
-        res.status(500).json({
-            success: false,
-            error: error.message
-        });
-    }
+    lastDispatch = {
+      branch,
+      testSuite,
+      environment,
+      dispatchedAt,
+      workflowUrl:
+        `https://github.com/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_FILE}`
+    };
+
+    res.status(202).json({
+      success: true,
+      message: `${testSuite} execution requested.`,
+      ...lastDispatch
+    });
+
+  } catch (error) {
+    console.error("Workflow dispatch failed:", error);
+
+    res.status(502).json({
+      error: error.message
+    });
+  }
 });
 
-// Check latest workflow execution
+// Get latest execution status and test results
 app.get("/api/latest-run", async (req, res) => {
-    try {
-        const response = await fetch(
-            `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/runs?per_page=1`,
-            { headers }
-        );
+  if (!lastDispatch) {
+    return res.status(404).json({
+      message: "No execution requested yet."
+    });
+  }
 
-        if (!response.ok) {
-            throw new Error(await response.text());
-        }
+  try {
+    const {
+      branch,
+      dispatchedAt,
+      testSuite,
+      environment
+    } = lastDispatch;
 
-        const data = await response.json();
-        const run = data.workflow_runs?.[0];
+    const query = new URLSearchParams({
+      event: "workflow_dispatch",
+      branch,
+      per_page: "10"
+    });
 
-        if (!run) {
-            return res.status(404).json({
-                error: "No workflow execution found"
-            });
-        }
+    const runsData = await githubRequest(
+      `/repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_FILE}/runs?${query}`
+    );
 
-        res.json({
-            runId: run.id,
-            status: run.status,
-            conclusion: run.conclusion,
-            htmlUrl: run.html_url,
-            branch: run.head_branch
-        });
+    const dispatchTime =
+      new Date(dispatchedAt).getTime();
 
-    } catch (error) {
-        res.status(500).json({
-            error: error.message
-        });
+    const run = (runsData.workflow_runs || []).find(
+      item =>
+        item.head_branch === branch &&
+        new Date(item.created_at).getTime() >=
+          dispatchTime - 15000
+    );
+
+    if (!run) {
+      return res.status(202).json({
+        status: "queued",
+        conclusion: null,
+        message: "Waiting for GitHub Actions run.",
+        branch,
+        testSuite,
+        environment
+      });
     }
+
+    const result = {
+      runId: run.id,
+      runNumber: run.run_number,
+      status: run.status,
+      conclusion: run.conclusion,
+      branch: run.head_branch,
+      testSuite,
+      environment,
+      htmlUrl: run.html_url
+    };
+
+    if (run.status !== "completed") {
+      return res.json(result);
+    }
+
+    // Download Playwright JSON artifact
+    const artifactsData = await githubRequest(
+      `/repos/${GITHUB_REPOSITORY}/actions/runs/${run.id}/artifacts?per_page=100`
+    );
+
+    const artifact =
+      (artifactsData.artifacts || []).find(
+        item =>
+          item.name === "playwright-results" &&
+          !item.expired
+      );
+
+    if (!artifact) {
+      return res.json({
+        ...result,
+        resultsAvailable: false,
+        message: "playwright-results artifact not found."
+      });
+    }
+
+    const zipResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact.id}/zip`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${GITHUB_TOKEN}`,
+          "X-GitHub-Api-Version": "2022-11-28"
+        }
+      }
+    );
+
+    if (!zipResponse.ok) {
+      throw new Error(
+        `Artifact download failed: ${zipResponse.status}`
+      );
+    }
+
+    const zipBuffer = Buffer.from(
+      await zipResponse.arrayBuffer()
+    );
+
+    const zip = new AdmZip(zipBuffer);
+
+    const jsonEntry = zip.getEntries().find(
+      entry =>
+        !entry.isDirectory &&
+        entry.entryName.toLowerCase().endsWith("results.json")
+    );
+
+    if (!jsonEntry) {
+      return res.json({
+        ...result,
+        resultsAvailable: false,
+        message: "results.json not found inside artifact."
+      });
+    }
+
+    const report = JSON.parse(
+      jsonEntry.getData().toString("utf8")
+    );
+
+    const stats = report.stats || {};
+
+    const passedNormally = Number(stats.expected || 0);
+    const flaky = Number(stats.flaky || 0);
+    const failed = Number(stats.unexpected || 0);
+    const skipped = Number(stats.skipped || 0);
+
+    res.json({
+      ...result,
+      resultsAvailable: true,
+      total:
+        passedNormally + flaky + failed + skipped,
+      passed: passedNormally + flaky,
+      passedNormally,
+      flaky,
+      failed,
+      skipped
+    });
+
+  } catch (error) {
+    console.error("Result retrieval failed:", error);
+
+    res.status(502).json({
+      error: error.message
+    });
+  }
 });
 
+// Start server
 app.listen(PORT, () => {
-    console.log(`Playwright backend running on port ${PORT}`);
+  console.log(
+    `Playwright chatbot backend running on port ${PORT}`
+  );
 });
