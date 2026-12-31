@@ -1,0 +1,12 @@
+{
+  "name": "playwright-testing-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Playwright Testing Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
