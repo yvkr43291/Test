@@ -1131,11 +1131,11 @@ function sendMessage() {
     if (query.includes("BVT")) {
         runBVT();
     } else if (query.includes("Regression")) {
-        showMessage("Regression testing selected.");
+        runRegression();
     } else if (query.includes("Smoke")) {
-        showMessage("Smoke testing selected.");
+        runSmoke();
     } else if (query.includes("All")) {
-        showMessage("All testing selected.");
+        runAll();
     } else {
         showMessage("I can help with BVT, Smoke, Regression, All.");
     }
