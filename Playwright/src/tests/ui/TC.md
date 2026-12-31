@@ -156,5 +156,14 @@ click on continue
 Verify successful order
 ==========================================================
 Test14: Verify Change Password
+steps:
+Navigate to https://demowebshop.tricentis.com/
+Login with Email and password
+CLick on Logged mail id
+Click on change password
+Enter the old and new password
+Clcik on change passwrod
+verify success password
+============================================================
 Test15: Verify Add New addresses to my account
 
