@@ -941,14 +941,11 @@
     <script>
         const WORKER_URL = "https://playwright-testing-api.onrender.com";
         const API_BASE_URL = WORKER_URL;
-
         const OWNER = "yvkr43291";
         const REPO = "Test";
         const WORKFLOW = "playwright-TS.yml";
-
         //const RESULTS_URL =
         //  `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/test-results/results.json`;
-
         const RESULTS_URL = `${API_BASE_URL}/results`;
 
         let executionInProgress = false;
@@ -1006,6 +1003,8 @@
                 );
 
                 // STEP 1: Trigger GitHub Actions
+                const dispatchStartedAt = Date.now();
+
                 const response = await fetch(`${WORKER_URL}/dispatch`, {
                     method: "POST",
                     headers: {
@@ -1057,11 +1056,19 @@
 
                         const runsData = await runsResponse.json();
 
-                        workflowRun = (runsData.runs || []).find(run =>
-                            run.event === "workflow_dispatch" &&
-                            run.branch === "main" &&
-                            run.created_at
-                        );
+                        const matchingRuns = (runsData.runs || [])
+                            .filter(run =>
+                                run.event === "workflow_dispatch" &&
+                                run.branch === "main" &&
+                                run.created_at &&
+                                new Date(run.created_at).getTime() >= dispatchStartedAt - 60000
+                            )
+                            .sort((a, b) =>
+                                new Date(b.created_at).getTime() -
+                                new Date(a.created_at).getTime()
+                            );
+
+                        workflowRun = matchingRuns[0];
 
                         if (workflowRun?.id) break;
                     }
@@ -1147,7 +1154,9 @@
                             data.success === true &&
                             data.ready === true &&
                             String(data.runId) === String(runId) &&
-                            Array.isArray(data.tests)
+                            Array.isArray(data.tests) &&
+                            data.summary &&
+                            typeof data.summary.total === "number"
                         ) {
                             report = data;
                             break;
@@ -1164,21 +1173,30 @@
                 }
 
                 // STEP 5: Display actual results
+
+                const summary = report.summary || {};
+                const stats = report.playwrightStats || {};
+
+                const total = summary.total ?? 0;
+                const passed = summary.passed ?? stats.expected ?? 0;
+                const failed = summary.failed ?? stats.unexpected ?? 0;
+                const skipped = summary.skipped ?? stats.skipped ?? 0;
+                const flaky = summary.flaky ?? stats.flaky ?? 0;
+
                 showMessage(
                     `🎭 PLAYWRIGHT EXECUTION RESULTS\n\n` +
                     `Application: Demo Web Shop\n` +
-                    `Suite: ${report.testSuite}\n` +
-                    `Branch: ${report.branch}\n` +
+                    `Suite: ${summary.testSuite || report.suite || "N/A"}\n` +
+                    `Branch: ${summary.branch || report.branch || "N/A"}\n` +
                     `Run ID: ${report.runId}\n\n` +
-                    `Total Tests: ${report.total}\n` +
-                    `✅ Passed: ${report.passed}\n` +
-                    `❌ Failed: ${report.failed}\n` +
-                    `⏭ Skipped: ${report.skipped}\n` +
-                    `🔄 Flaky: ${report.flaky}\n\n` +
-                    `Conclusion: ${report.conclusion}\n\n` +
-                    `GitHub Actions:\n${completedRun.html_url}`
+                    `Total Tests: ${total}\n` +
+                    `✅ Passed: ${passed}\n` +
+                    `❌ Failed: ${failed}\n` +
+                    `⏭ Skipped: ${skipped}\n` +
+                    `🔄 Flaky: ${flaky}\n\n` +
+                    `Conclusion: ${summary.conclusion || report.conclusion}\n\n` +
+                    `GitHub Actions:\n${summary.htmlUrl || report.htmlUrl || completedRun.html_url}`
                 );
-
             } catch (error) {
 
                 console.error("Playwright execution error:", error);
