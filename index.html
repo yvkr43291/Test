@@ -39,13 +39,15 @@
                 <a href="https://www.linkedin.com/in/basheer-mohammad-292458140" target="_blank"
                     rel="noopener noreferrer" aria-label="Visit Basheer Mohammad on LinkedIn" title="LinkedIn">
                     <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
-                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z" />
+                        <path
+                            d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z" />
                     </svg>
                 </a>
                 <a href="https://www.youtube.com/@e-qualitytech" target="_blank" rel="noopener noreferrer"
                     aria-label="Visit E-Quality Tech on YouTube" title="YouTube">
                     <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
-                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
                     </svg>
                 </a>
             </div>
@@ -820,469 +822,467 @@
         </table>
     </section>
 
-<!-- Playwright Chatbot -->
-<div id="playwright-chatbot">
+    <!-- Playwright Chatbot -->
+    <div id="playwright-chatbot">
 
-    <!-- Floating Button -->
-    <button id="chatbot-toggle" onclick="toggleChatbot()"
-            aria-label="Open Playwright chatbot">
-        🤖
-    </button>
+        <!-- Floating Button -->
+        <button id="chatbot-toggle" onclick="toggleChatbot()" aria-label="Open Playwright chatbot">
+            🤖
+        </button>
 
-    <!-- Chatbot Window -->
-    <div id="chatbot-window">
+        <!-- Chatbot Window -->
+        <div id="chatbot-window">
 
-        <!-- Header -->
-        <div class="chatbot-header">
-            <div>
-                <strong>Playwright Testing Assistant</strong>
-                <small>Automation Hub | Online</small>
+            <!-- Header -->
+            <div class="chatbot-header">
+                <div>
+                    <strong>Playwright Testing Assistant</strong>
+                    <small>Automation Hub | Online</small>
+                </div>
+                <button onclick="toggleChatbot()">✕</button>
             </div>
-            <button onclick="toggleChatbot()">✕</button>
-        </div>
 
-        <!-- Application Links -->
-        <div class="aut-info">
-            <strong>Testing Applications</strong>
+            <!-- Application Links -->
+            <div class="aut-info">
+                <strong>Testing Applications</strong>
 
-            <a href="https://yvkr43291.github.io/Test/"
-               target="_blank" rel="noopener noreferrer">
-                🎭 Playwright Testing Hub ↗
-            </a>
+                <a href="https://yvkr43291.github.io/Test/" target="_blank" rel="noopener noreferrer">
+                    🎭 Playwright Testing Hub ↗
+                </a>
 
-            <a href="https://demowebshop.tricentis.com/"
-               target="_blank" rel="noopener noreferrer">
-                🛒 Demo Web Shop (AUT) ↗
-            </a>
-        </div>
-
-        <!-- Messages -->
-        <div id="chatbot-messages">
-            <div class="bot-message">
-                Hello! 👋 Welcome to Playwright Testing Hub.
-
-                I can help you execute and understand
-                Demo Web Shop automation tests.
-
-                Select an option below.
+                <a href="https://demowebshop.tricentis.com/" target="_blank" rel="noopener noreferrer">
+                    🛒 Demo Web Shop (AUT) ↗
+                </a>
             </div>
+
+            <!-- Messages -->
+            <div id="chatbot-messages">
+                <div class="bot-message">
+                    Hello! 👋 Welcome to Playwright Testing Hub.
+
+                    I can help you execute and understand
+                    Demo Web Shop automation tests.
+
+                    Select an option below.
+                </div>
+            </div>
+
+            <!-- Test Execution Options -->
+            <div class="chatbot-actions">
+                <button onclick="runTests('BVT')">
+                    🚀 Run BVT Tests
+                </button>
+
+                <button onclick="runTests('Regression')">
+                    Run Regression Tests
+                </button>
+
+                <button onclick="runTests('Smoke')">
+                    Run Smoke Tests
+                </button>
+
+                <button onclick="runTests('All')">
+                    Run All Tests
+                </button>
+
+            </div>
+
         </div>
-
-        <!-- Test Execution Options -->
-    <div class="chatbot-actions">
-    <button onclick="runTests('BVT')">
-        🚀 Run BVT Tests
-    </button>
-
-    <button onclick="runTests('Regression')">
-        Run Regression Tests
-    </button>
-
-    <button onclick="runTests('Smoke')">
-        Run Smoke Tests
-    </button>
-
-    <button onclick="runTests('All')">
-        Run All Tests
-    </button>
-
-    </div>
-
-</div>
         <!-- Chat Input -->
         <div class="chatbot-input">
-            <input type="text" id="chat-input"
-                   placeholder="Ask Playwright Assistant..."
-                   onkeydown="if(event.key==='Enter') sendMessage()">
+            <input type="text" id="chat-input" placeholder="Ask Playwright Assistant..."
+                onkeydown="if(event.key==='Enter') sendMessage()">
 
             <button onclick="sendMessage()">➤</button>
         </div>
 
     </div>
-</div>
+    </div>
 
-<style>
-#playwright-chatbot {
-    font-family: Arial, sans-serif;
-}
-
-#chatbot-toggle {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 60px;
-    height: 60px;
-    border: none;
-    border-radius: 50%;
-    background: #2563eb;
-    color: white;
-    font-size: 28px;
-    cursor: pointer;
-    z-index: 9999;
-    box-shadow: 0 4px 15px #0004;
-}
-
-#chatbot-window {
-    display: none;
-    position: fixed;
-    bottom: 100px;
-    right: 25px;
-    width: 350px;
-    height: 560px;
-    max-height: calc(100vh - 120px);
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px #0004;
-    overflow: hidden;
-    z-index: 9999;
-    flex-direction: column;
-}
-
-.chatbot-header {
-    background: #172554;
-    color: white;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.chatbot-header small {
-    display: block;
-    margin-top: 5px;
-    color: #bfdbfe;
-}
-
-.chatbot-header button {
-    background: transparent;
-    color: white;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.aut-info {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    padding: 12px 15px;
-    background: #eff6ff;
-    font-size: 12px;
-}
-
-.aut-info a {
-    color: #2563eb;
-    text-decoration: none;
-}
-
-#chatbot-messages {
-    flex: 1;
-    padding: 15px;
-    overflow-y: auto;
-    background: #f8fafc;
-}
-
-.bot-message, .user-message {
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: pre-line;
-}
-
-.bot-message {
-    background: #e2e8f0;
-    color: #172554;
-}
-
-.user-message {
-    background: #dbeafe;
-    text-align: right;
-    margin-left: 35px;
-}
-
-.chatbot-actions {
-    padding: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    max-height: 170px;
-    overflow-y: auto;
-    border-top: 1px solid #ddd;
-}
-
-.chatbot-actions button {
-    padding: 10px 5px;
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.chatbot-actions button:first-child {
-    grid-column: span 2;
-    background: #2563eb;
-    color: white;
-    font-weight: bold;
-}
-
-.chatbot-input {
-    display: flex;
-    padding: 10px;
-    gap: 5px;
-}
-
-.chatbot-input input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-}
-
-.chatbot-input button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 15px;
-    cursor: pointer;
-}
-
-@media(max-width:450px) {
-    #chatbot-window {
-        left: 10px;
-        right: 10px;
-        width: auto;
-    }
-}
-</style>
-
-<script>
-    
-const WORKER_URL = "https://playwright-testing-api.onrender.com/";
-const OWNER = "yvkr43291";
-const REPO = "Test";
-const WORKFLOW = "playwright-TS.yml";
-const RESULTS_URL =
-    `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/reports/latest-results.json`;
-
-let executionInProgress = false;
-
-function toggleChatbot() {
-    const chatbot = document.getElementById("chatbot-window");
-    chatbot.style.display =
-        chatbot.style.display === "flex" ? "none" : "flex";
-}
-
-function showMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
-    div.className = "bot-message";
-    div.textContent = message;
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-function addUserMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
-    div.className = "user-message";
-    div.textContent = message;
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-async function runTests(testSuite) {
-    if (executionInProgress) {
-        showMessage("⏳ Another execution is already running.");
-        return;
-    }
-
-    executionInProgress = true;
-
-    const buttons = document.querySelectorAll(".chatbot-actions button");
-    buttons.forEach(button => button.disabled = true);
-
-    try {
-        showMessage(
-            `🚀 Starting ${testSuite} execution...\n\n` +
-            "Application: Demo Web Shop\n" +
-            "Connecting to GitHub Actions..."
-        );
-
-        // Trigger GitHub Actions through the secure Worker.
-        const response = await fetch(`${WORKER_URL}/dispatch`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                branch: "main",
-                testSuite,
-                environment: "Test"
-            })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "GitHub workflow dispatch failed.");
+    <style>
+        #playwright-chatbot {
+            font-family: Arial, sans-serif;
         }
 
-        showMessage(
-            "✅ GitHub Actions triggered successfully!\n\n" +
-            `Suite: ${testSuite}\n` +
-            "Branch: main\n" +
-            "Waiting for Playwright execution..."
-        );
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px #0004;
+        }
 
-        // Wait for a new workflow run to appear.
-        let workflowRun = null;
-        const startTime = Date.now();
+        #chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 350px;
+            height: 560px;
+            max-height: calc(100vh - 120px);
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0004;
+            overflow: hidden;
+            z-index: 9999;
+            flex-direction: column;
+        }
 
-        for (let i = 0; i < 30; i++) {
-            await delay(5000);
+        .chatbot-header {
+            background: #172554;
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-            const runsResponse = await fetch(
-                `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&branch=main&per_page=5`
-            );
+        .chatbot-header small {
+            display: block;
+            margin-top: 5px;
+            color: #bfdbfe;
+        }
 
-            if (!runsResponse.ok) {
-                throw new Error("Unable to retrieve GitHub workflow status.");
+        .chatbot-header button {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .aut-info {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 12px 15px;
+            background: #eff6ff;
+            font-size: 12px;
+        }
+
+        .aut-info a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        #chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .bot-message,
+        .user-message {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .bot-message {
+            background: #e2e8f0;
+            color: #172554;
+        }
+
+        .user-message {
+            background: #dbeafe;
+            text-align: right;
+            margin-left: 35px;
+        }
+
+        .chatbot-actions {
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            max-height: 170px;
+            overflow-y: auto;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-actions button {
+            padding: 10px 5px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .chatbot-actions button:first-child {
+            grid-column: span 2;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            gap: 5px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .chatbot-input button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        @media(max-width:450px) {
+            #chatbot-window {
+                left: 10px;
+                right: 10px;
+                width: auto;
+            }
+        }
+    </style>
+
+    <script>
+
+        const WORKER_URL = "https://playwright-testing-api.onrender.com";
+        const OWNER = "yvkr43291";
+        const REPO = "Test";
+        const WORKFLOW = "playwright-TS.yml";
+        const RESULTS_URL =
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/reports/latest-results.json`;
+
+        let executionInProgress = false;
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById("chatbot-window");
+            chatbot.style.display =
+                chatbot.style.display === "flex" ? "none" : "flex";
+        }
+
+        function showMessage(message) {
+            const messages = document.getElementById("chatbot-messages");
+            const div = document.createElement("div");
+            div.className = "bot-message";
+            div.textContent = message;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function addUserMessage(message) {
+            const messages = document.getElementById("chatbot-messages");
+            const div = document.createElement("div");
+            div.className = "user-message";
+            div.textContent = message;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+        async function runTests(testSuite) {
+            if (executionInProgress) {
+                showMessage("⏳ Another execution is already running.");
+                return;
             }
 
-            const runsData = await runsResponse.json();
+            executionInProgress = true;
 
-            workflowRun = runsData.workflow_runs.find(run =>
-                new Date(run.created_at).getTime() >= startTime - 10000
-            );
+            const buttons = document.querySelectorAll(".chatbot-actions button");
+            buttons.forEach(button => button.disabled = true);
 
-            if (workflowRun) break;
-        }
+            try {
+                showMessage(
+                    `🚀 Starting ${testSuite} execution...\n\n` +
+                    "Application: Demo Web Shop\n" +
+                    "Connecting to GitHub Actions..."
+                );
 
-        if (!workflowRun) {
-            throw new Error(
-                "Workflow was triggered, but its run was not found. Check GitHub Actions."
-            );
-        }
+                // Trigger GitHub Actions through the secure Worker.
+                const response = await fetch(`${API_BASE_URL}/dispatch`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branch_name: "main",
+                        test_suite: testSuite,
+                        environment: "Test"
+                    })
+                });
+                const result = await response.json();
 
-        showMessage(
-            `⏳ Workflow started!\nRun ID: ${workflowRun.id}`
-        );
-
-        // Poll the workflow until completed.
-        let completedRun = workflowRun;
-
-        for (let i = 0; i < 180; i++) {
-            await delay(10000);
-
-            const runResponse = await fetch(
-                `https://api.github.com/repos/${OWNER}/${REPO}/actions/runs/${workflowRun.id}`
-            );
-
-            if (!runResponse.ok) {
-                throw new Error("Unable to retrieve workflow run details.");
-            }
-
-            completedRun = await runResponse.json();
-
-            showStatus(completedRun.status);
-
-            if (completedRun.status === "completed") break;
-        }
-
-        if (completedRun.status !== "completed") {
-            throw new Error("Execution is taking longer than 30 minutes.");
-        }
-
-        // Retrieve actual Playwright JSON summary published by workflow.
-        let report = null;
-
-        for (let i = 0; i < 20; i++) {
-            const reportResponse = await fetch(
-                `${RESULTS_URL}?t=${Date.now()}`
-            );
-
-            if (reportResponse.ok) {
-                const data = await reportResponse.json();
-
-                if (String(data.runId) === String(workflowRun.id)) {
-                    report = data;
-                    break;
+                if (!response.ok) {
+                    throw new Error(result.error || "GitHub workflow dispatch failed.");
                 }
+
+                showMessage(
+                    "✅ GitHub Actions triggered successfully!\n\n" +
+                    `Suite: ${testSuite}\n` +
+                    "Branch: main\n" +
+                    "Waiting for Playwright execution..."
+                );
+
+                // Wait for a new workflow run to appear.
+                let workflowRun = null;
+                const startTime = Date.now();
+
+                for (let i = 0; i < 30; i++) {
+                    await delay(5000);
+
+                    const runsResponse = await fetch(
+                        `${API_BASE_URL}/runs/${workflowRun.id}`
+                    );
+
+                    if (!runsResponse.ok) {
+                        throw new Error("Unable to retrieve GitHub workflow status.");
+                    }
+
+                    const runsData = await runsResponse.json();
+
+                    workflowRun = runsData.workflow_runs.find(run =>
+                        new Date(run.created_at).getTime() >= startTime - 10000
+                    );
+
+                    if (workflowRun) break;
+                }
+
+                if (!workflowRun) {
+                    throw new Error(
+                        "Workflow was triggered, but its run was not found. Check GitHub Actions."
+                    );
+                }
+
+                showMessage(
+                    `⏳ Workflow started!\nRun ID: ${workflowRun.id}`
+                );
+
+                // Poll the workflow until completed.
+                let completedRun = workflowRun;
+
+                for (let i = 0; i < 180; i++) {
+                    await delay(10000);
+
+                    const runResponse = await fetch(
+                        `${API_BASE_URL}/runs/${workflowRun.id}`
+                    );
+
+                    if (!runResponse.ok) {
+                        throw new Error("Unable to retrieve workflow run details.");
+                    }
+
+                    completedRun = await runResponse.json();
+
+                    showStatus(completedRun.status);
+
+                    if (completedRun.status === "completed") break;
+                }
+
+                if (completedRun.status !== "completed") {
+                    throw new Error("Execution is taking longer than 30 minutes.");
+                }
+
+                // Retrieve actual Playwright JSON summary published by workflow.
+                let report = null;
+
+                for (let i = 0; i < 20; i++) {
+                    const reportResponse = await fetch(
+                        `${RESULTS_URL}?t=${Date.now()}`
+                    );
+
+                    if (reportResponse.ok) {
+                        const data = await reportResponse.json();
+
+                        if (String(data.runId) === String(workflowRun.id)) {
+                            report = data;
+                            break;
+                        }
+                    }
+
+                    await delay(5000);
+                }
+
+                if (!report) {
+                    throw new Error(
+                        "Workflow completed, but its matching Playwright results JSON was not published."
+                    );
+                }
+
+                showMessage(
+                    `🎭 PLAYWRIGHT EXECUTION COMPLETED\n\n` +
+                    `Suite: ${report.testSuite}\n` +
+                    `Run ID: ${report.runId}\n` +
+                    `Branch: ${report.branch}\n\n` +
+                    `Total Tests: ${report.total}\n` +
+                    `✅ Passed: ${report.passed}\n` +
+                    `❌ Failed: ${report.failed}\n` +
+                    `⏭ Skipped: ${report.skipped}\n` +
+                    `🔄 Flaky: ${report.flaky}\n\n` +
+                    `Conclusion: ${report.conclusion}\n\n` +
+                    `GitHub Report:\n${completedRun.html_url}`
+                );
+
+            } catch (error) {
+                console.error(error);
+                showMessage("❌ Execution failed!\n\n" + error.message);
+            } finally {
+                executionInProgress = false;
+                buttons.forEach(button => button.disabled = false);
             }
-
-            await delay(5000);
         }
 
-        if (!report) {
-            throw new Error(
-                "Workflow completed, but its matching Playwright results JSON was not published."
-            );
+        function showStatus(status) {
+            showMessage("GitHub Actions status: " + status);
         }
 
-        showMessage(
-            `🎭 PLAYWRIGHT EXECUTION COMPLETED\n\n` +
-            `Suite: ${report.testSuite}\n` +
-            `Run ID: ${report.runId}\n` +
-            `Branch: ${report.branch}\n\n` +
-            `Total Tests: ${report.total}\n` +
-            `✅ Passed: ${report.passed}\n` +
-            `❌ Failed: ${report.failed}\n` +
-            `⏭ Skipped: ${report.skipped}\n` +
-            `🔄 Flaky: ${report.flaky}\n\n` +
-            `Conclusion: ${report.conclusion}\n\n` +
-            `GitHub Report:\n${completedRun.html_url}`
-        );
+        function runBVT() {
+            return runTests("BVT");
+        }
 
-    } catch (error) {
-        console.error(error);
-        showMessage("❌ Execution failed!\n\n" + error.message);
-    } finally {
-        executionInProgress = false;
-        buttons.forEach(button => button.disabled = false);
-    }
-}
+        function sendMessage() {
+            const input = document.getElementById("chat-input");
+            const message = input.value.trim();
 
-function showStatus(status) {
-    showMessage("GitHub Actions status: " + status);
-}
+            if (!message) return;
 
-function runBVT() {
-    return runTests("BVT");
-}
+            addUserMessage(message);
+            input.value = "";
 
-function sendMessage() {
-    const input = document.getElementById("chat-input");
-    const message = input.value.trim();
+            const query = message.toLowerCase();
 
-    if (!message) return;
+            if (query.includes("bvt")) {
+                runTests("BVT");
+            } else if (query.includes("regression")) {
+                runTests("Regression");
+            } else if (query.includes("smoke")) {
+                runTests("Smoke");
+            } else if (query.includes("all")) {
+                runTests("All");
+            } else {
+                showMessage(
+                    "I can execute BVT, Smoke, Regression and All tests."
+                );
+            }
+        }
 
-    addUserMessage(message);
-    input.value = "";
-
-    const query = message.toLowerCase();
-
-    if (query.includes("bvt")) {
-        runTests("BVT");
-    } else if (query.includes("regression")) {
-        runTests("Regression");
-    } else if (query.includes("smoke")) {
-        runTests("Smoke");
-    } else if (query.includes("all")) {
-        runTests("All");
-    } else {
-        showMessage(
-            "I can execute BVT, Smoke, Regression and All tests."
-        );
-    }
-}
-
-</script>
+    </script>
 
 
 </body>
