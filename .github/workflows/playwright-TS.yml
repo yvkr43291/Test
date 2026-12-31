@@ -46,6 +46,10 @@ jobs:
   playwright-tests:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+      actions: read
+
     defaults:
       run:
         working-directory: ./Playwright

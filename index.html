@@ -869,40 +869,25 @@
         </div>
 
         <!-- Test Execution Options -->
-        <div class="chatbot-actions">
+       <div class="chatbot-actions">
 
-            <button onclick="runBVT()">🚀 Run BVT Tests</button>
+    <button onclick="runTests('BVT')">
+        🚀 Run BVT Tests
+    </button>
 
-            <button onclick="showMessage('Regression execution selected.')">
-                Run Regression Tests
-            </button>
+    <button onclick="runTests('Regression')">
+        Run Regression Tests
+    </button>
 
-            <button onclick="showMessage('Smoke execution selected.')">
-                Run Smoke Tests
-            </button>
+    <button onclick="runTests('Smoke')">
+        Run Smoke Tests
+    </button>
 
-            <button onclick="showMessage('Registration test scenarios selected.')">
-                Registration Tests
-            </button>
+    <button onclick="runTests('All')">
+        Run All Tests
+    </button>
 
-            <button onclick="showMessage('Login and Logout scenarios selected.')">
-                Login / Logout
-            </button>
-
-            <button onclick="showMessage('Shopping cart test scenarios selected.')">
-                Shopping Cart
-            </button>
-
-            <button onclick="showMessage('Gift card test scenarios selected.')">
-                Gift Cards
-            </button>
-
-            <button onclick="showMessage('Checkout and order placement scenarios selected.')">
-                Checkout / Orders
-            </button>
-
-        </div>
-
+</div>
         <!-- Chat Input -->
         <div class="chatbot-input">
             <input type="text" id="chat-input"
@@ -1119,20 +1104,16 @@ function sendMessage() {
 
     const query = message.toLowerCase();
 
-    if (query.includes("bvt")) {
+    if (query.includes("BVT")) {
         runBVT();
-    } else if (query.includes("login")) {
+    } else if (query.includes("Regression")) {
         showMessage("Login and Logout testing selected.");
-    } else if (query.includes("cart")) {
+    } else if (query.includes("Smoke")) {
         showMessage("Shopping Cart testing selected.");
-    } else if (query.includes("gift")) {
+    } else if (query.includes("All")) {
         showMessage("Gift Card testing selected.");
-    } else if (query.includes("register")) {
-        showMessage("Registration testing selected.");
-    } else if (query.includes("checkout") || query.includes("order")) {
-        showMessage("Checkout and Order testing selected.");
     } else {
-        showMessage("I can help with BVT, Smoke, Regression, Registration, Login, Cart, Gift Cards and Checkout.");
+        showMessage("I can help with BVT, Smoke, Regression, All.");
     }
 
     messages.scrollTop = messages.scrollHeight;
