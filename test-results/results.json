@@ -6,7 +6,7 @@
       "test",
       "src/tests/ui/Assignment.spec.ts",
       "--grep",
-      "@BVT",
+      "@Smoke",
       "--reporter=html,json"
     ],
     "configFile": "/home/runner/work/Test/Test/Playwright/playwright.config.ts",
@@ -22,24 +22,24 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/yvkr43291/Test/commit/bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-        "commitHash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-        "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003054919"
+        "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
       },
       "gitCommit": {
-        "shortHash": "bfdd583",
-        "hash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-        "subject": "latest results yml updated",
-        "body": "latest results yml updated\n",
+        "shortHash": "7b117db",
+        "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+        "subject": "Update latest Playwright results [skip ci]",
+        "body": "Update latest Playwright results [skip ci]\n",
         "author": {
-          "name": "Krishna Reddy",
-          "email": "yvkr43291@gmail.com",
-          "time": 1798735871000
+          "name": "github-actions[bot]",
+          "email": "41898282+github-actions[bot]@users.noreply.github.com",
+          "time": 1798736041000
         },
         "committer": {
-          "name": "Krishna Reddy",
-          "email": "yvkr43291@gmail.com",
-          "time": 1798735871000
+          "name": "github-actions[bot]",
+          "email": "41898282+github-actions[bot]@users.noreply.github.com",
+          "time": 1798736041000
         },
         "branch": "main"
       },
@@ -53,24 +53,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/yvkr43291/Test/commit/bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "commitHash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003054919"
+            "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
           },
           "gitCommit": {
-            "shortHash": "bfdd583",
-            "hash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "subject": "latest results yml updated",
-            "body": "latest results yml updated\n",
+            "shortHash": "7b117db",
+            "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "subject": "Update latest Playwright results [skip ci]",
+            "body": "Update latest Playwright results [skip ci]\n",
             "author": {
-              "name": "Krishna Reddy",
-              "email": "yvkr43291@gmail.com",
-              "time": 1798735871000
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
             },
             "committer": {
-              "name": "Krishna Reddy",
-              "email": "yvkr43291@gmail.com",
-              "time": 1798735871000
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
             },
             "branch": "main"
           },
@@ -95,24 +95,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/yvkr43291/Test/commit/bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "commitHash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003054919"
+            "commitHref": "https://github.com/yvkr43291/Test/commit/7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "commitHash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "buildHref": "https://github.com/yvkr43291/Test/actions/runs/53003549187"
           },
           "gitCommit": {
-            "shortHash": "bfdd583",
-            "hash": "bfdd5838a9cc9827c2ac4c930da4d4e2aa949718",
-            "subject": "latest results yml updated",
-            "body": "latest results yml updated\n",
+            "shortHash": "7b117db",
+            "hash": "7b117db0fdc9d07f64a37a0a6326a1f526c2d667",
+            "subject": "Update latest Playwright results [skip ci]",
+            "body": "Update latest Playwright results [skip ci]\n",
             "author": {
-              "name": "Krishna Reddy",
-              "email": "yvkr43291@gmail.com",
-              "time": 1798735871000
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
             },
             "committer": {
-              "name": "Krishna Reddy",
-              "email": "yvkr43291@gmail.com",
-              "time": 1798735871000
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "time": 1798736041000
             },
             "branch": "main"
           },
@@ -177,42 +177,6 @@
       "line": 0,
       "specs": [
         {
-          "title": "Test1: Registration success message",
-          "ok": true,
-          "tags": [
-            "BVT"
-          ],
-          "tests": [
-            {
-              "timeout": 400000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3302,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-31T16:52:14.172Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "faa9d0ebab802e1e546d-d0486fb9018a1c2ea5a9",
-          "file": "Assignment.spec.ts",
-          "line": 23,
-          "column": 1
-        },
-        {
           "title": "Test2: Verify Login success after registration",
           "ok": true,
           "tags": [
@@ -232,12 +196,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3020,
+                  "duration": 3236,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:17.577Z",
+                  "startTime": "2026-12-31T16:55:38.015Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -270,7 +234,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3056,
+                  "duration": 3148,
                   "errors": [],
                   "stdout": [
                     {
@@ -279,7 +243,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:20.600Z",
+                  "startTime": "2026-12-31T16:55:41.374Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -312,7 +276,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2947,
+                  "duration": 3144,
                   "errors": [],
                   "stdout": [
                     {
@@ -321,7 +285,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:23.659Z",
+                  "startTime": "2026-12-31T16:55:44.525Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -354,7 +318,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 19601,
+                  "duration": 20029,
                   "error": {
                     "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\u001b[22m\n",
                     "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-picture').getByAltText('Picture of $5 Virtual Gift Card')\u001b[22m\n\n    at /home/runner/work/Test/Test/Playwright/src/tests/ui/Assignment.spec.ts:95:28",
@@ -378,7 +342,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:26.609Z",
+                  "startTime": "2026-12-31T16:55:47.672Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -397,7 +361,7 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5261,
+                  "duration": 5703,
                   "errors": [],
                   "stdout": [
                     {
@@ -406,7 +370,7 @@
                   ],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-12-31T16:52:46.643Z",
+                  "startTime": "2026-12-31T16:56:08.141Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -445,12 +409,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3229,
+                  "duration": 3231,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:52.213Z",
+                  "startTime": "2026-12-31T16:56:14.148Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -483,19 +447,19 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4956,
+                  "duration": 5717,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "2\n"
+                      "text": "3\n"
                     },
                     {
-                      "text": "21\n"
+                      "text": "31\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:52:55.448Z",
+                  "startTime": "2026-12-31T16:56:17.383Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -528,12 +492,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5860,
+                  "duration": 6691,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:00.409Z",
+                  "startTime": "2026-12-31T16:56:23.102Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -566,12 +530,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4754,
+                  "duration": 4866,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:06.272Z",
+                  "startTime": "2026-12-31T16:56:29.797Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -604,12 +568,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9279,
+                  "duration": 9494,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:11.031Z",
+                  "startTime": "2026-12-31T16:56:34.667Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -642,12 +606,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9126,
+                  "duration": 9243,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:20.313Z",
+                  "startTime": "2026-12-31T16:56:44.165Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -680,12 +644,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8634,
+                  "duration": 8635,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:29.442Z",
+                  "startTime": "2026-12-31T16:56:53.411Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -718,12 +682,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 13754,
+                  "duration": 14226,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:38.079Z",
+                  "startTime": "2026-12-31T16:57:02.049Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -756,12 +720,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3558,
+                  "duration": 3625,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-31T16:53:51.837Z",
+                  "startTime": "2026-12-31T16:57:16.283Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -779,9 +743,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-31T16:52:13.591Z",
-    "duration": 101861.003,
-    "expected": 13,
+    "startTime": "2026-12-31T16:55:37.437Z",
+    "duration": 102527.33,
+    "expected": 12,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 1
