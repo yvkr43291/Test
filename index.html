@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,923 +12,1226 @@
 
 <body>
 
-<!-- Navigation Menu -->
-<nav id="playwright-nav">
-    <h3>Playwright Playground</h3>
-    <ul>
-        <li><a href="#data-testid-demo">Buttons</a></li>
-        <li><a href="#dropdown-single">Dropdowns</a></li>
-        <li><a href="#checkbox-radio-demo">Checkboxes & Radios</a></li>
-        <li><a href="#alerts">Alerts / Prompt</a></li>
-        <li><a href="#table-demo">Table</a></li>
-        <li><a href="#text-methods-demo">Text Methods</a></li>
-        <li><a href="#same-name-buttons">Same Name Buttons</a></li>
-        <li><a href="#advanced-interactions">Advanced Interactions</a></li>
-        <li><a href="#file-upload-download">File Upload & Download</a></li>
-        <li><a href="#getby-locators">getBy Locators</a></li>
-        <li><a href="#and-or-locators">AND / OR / Filter Locators</a></li>
-        <li><a href="#right-click-demo">Right Click</a></li>
-        <li><a href="#modal-demo">Modal Box</a></li>
-        <li><a href="#table1">Table 1</a></li>
-        <li><a href="#table2">Table 2</a></li>
-        <li><a href="#table3">Table 3</a></li>
-    </ul>
-</nav>
+    <!-- Navigation Menu -->
+    <nav id="playwright-nav">
+        <h3>Playwright Playground</h3>
+        <ul>
+            <li><a href="#data-testid-demo">Buttons</a></li>
+            <li><a href="#dropdown-single">Dropdowns</a></li>
+            <li><a href="#checkbox-radio-demo">Checkboxes & Radios</a></li>
+            <li><a href="#alerts">Alerts / Prompt</a></li>
+            <li><a href="#table-demo">Table</a></li>
+            <li><a href="#text-methods-demo">Text Methods</a></li>
+            <li><a href="#same-name-buttons">Same Name Buttons</a></li>
+            <li><a href="#advanced-interactions">Advanced Interactions</a></li>
+            <li><a href="#file-upload-download">File Upload & Download</a></li>
+            <li><a href="#getby-locators">getBy Locators</a></li>
+            <li><a href="#and-or-locators">AND / OR / Filter Locators</a></li>
+            <li><a href="#right-click-demo">Right Click</a></li>
+            <li><a href="#modal-demo">Modal Box</a></li>
+            <li><a href="#table1">Table 1</a></li>
+            <li><a href="#table2">Table 2</a></li>
+            <li><a href="#table3">Table 3</a></li>
+        </ul>
+    </nav>
 
-<header class="page-header">
-    <div class="header-top">
-        <div class="social-links" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/basheer-mohammad-292458140"
-               target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.youtube.com/@e-qualitytech"
-               target="_blank" rel="noopener noreferrer">YouTube</a>
+    <header class="page-header">
+        <div class="header-top">
+            <div class="social-links" aria-label="Social links">
+                <a href="https://www.linkedin.com/in/basheer-mohammad-292458140" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.youtube.com/@e-qualitytech" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
         </div>
-    </div>
-    <img class="brand-banner" src="Banner1.png" alt="Basheer banner">
-</header>
+        <img class="brand-banner" src="Banner1.png" alt="Basheer banner">
+    </header>
 
-<!-- Test ID Demo -->
-<section id="data-testid-demo">
-    <button data-testid="myTestBtn" id="testidBtn">Click Me 1</button>
-    <button data-qa-id="customBtn" id="customTestidBtn">Click Me 2</button>
-    <div id="testidMsg">You clicked the button with data-testid!</div>
-    <div id="customTestidMsg">You clicked the button with custom test ID!</div>
-</section>
+    <!-- Test ID Demo -->
+    <section id="data-testid-demo">
+        <button data-testid="myTestBtn" id="testidBtn">Click Me 1</button>
+        <button data-qa-id="customBtn" id="customTestidBtn">Click Me 2</button>
+        <div id="testidMsg">You clicked the button with data-testid!</div>
+        <div id="customTestidMsg">You clicked the button with custom test ID!</div>
+    </section>
 
-<!-- GetBy Locators -->
-<section id="getby-locators">
-    <h2>Playwright getBy Locators Demo</h2>
-    <p>This section demonstrates various Playwright getBy* locators.</p>
+    <!-- GetBy Locators -->
+    <section id="getby-locators">
+        <h2>Playwright getBy Locators Demo</h2>
+        <p>This section demonstrates various Playwright getBy* locators.</p>
 
-    <label for="usernameInput">User Name</label>
-    <input type="text" id="usernameInput" placeholder="Enter username">
-    <input type="password" id="passwordInput" placeholder="Enter password">
+        <label for="usernameInput">User Name</label>
+        <input type="text" id="usernameInput" placeholder="Enter username">
+        <input type="password" id="passwordInput" placeholder="Enter password">
 
-    <button id="loginBtn">Login</button>
-    <button id="cancelBtn">Cancel</button>
+        <button id="loginBtn">Login</button>
+        <button id="cancelBtn">Cancel</button>
 
-    <p id="infoText">This is a sample paragraph for getByText demo.</p>
-    <a href="#" title="Help Link" id="helpLink">Help</a>
-    <img src="cjs.png" alt="Sample Image" id="sampleImg">
-    <p id="getByResult"></p>
-</section>
+        <p id="infoText">This is a sample paragraph for getByText demo.</p>
+        <a href="#" title="Help Link" id="helpLink">Help</a>
+        <img src="cjs.png" alt="Sample Image" id="sampleImg">
+        <p id="getByResult"></p>
+    </section>
 
-<!-- Text Input -->
-<section id="text-input">
-    <h2>TextBox Interaction</h2>
-    <label for="name">Enter Name:</label>
-    <input type="text" id="name" placeholder="Type your name">
-    <input type="email" id="email" placeholder="Enter email">
-    <button onclick="showName()">Show Entered Info</button>
-    <p id="nameResult"></p>
-</section>
+    <!-- Text Input -->
+    <section id="text-input">
+        <h2>TextBox Interaction</h2>
+        <label for="name">Enter Name:</label>
+        <input type="text" id="name" placeholder="Type your name">
+        <input type="email" id="email" placeholder="Enter email">
+        <button onclick="showName()">Show Entered Info</button>
+        <p id="nameResult"></p>
+    </section>
 
-<!-- Buttons -->
-<section id="buttons">
-    <h2>Button Clicks</h2>
-    <button id="btnClickMe">Click Here</button>
-    <button id="btnGreet">Greet</button>
-    <p id="clickResult"></p>
-</section>
+    <!-- Buttons -->
+    <section id="buttons">
+        <h2>Button Clicks</h2>
+        <button id="btnClickMe">Click Here</button>
+        <button id="btnGreet">Greet</button>
+        <p id="clickResult"></p>
+    </section>
 
-<!-- Dropdown -->
-<section id="dropdown-single">
-    <h2>Single-select Dropdown (Indian States)</h2>
-    <select id="statesDropdown">
-        <option value="">Select a state</option>
-        <option value="MH">Maharashtra</option>
-        <option value="KA">Karnataka</option>
-        <option value="DL">Delhi</option>
-        <option value="TN">Tamil Nadu</option>
-        <option value="WB">West Bengal</option>
-        <option value="UP">Uttar Pradesh</option>
-        <option value="GJ">Gujarat</option>
-    </select>
-    <p id="stateResult"></p>
-</section>
+    <!-- Dropdown -->
+    <section id="dropdown-single">
+        <h2>Single-select Dropdown (Indian States)</h2>
+        <select id="statesDropdown">
+            <option value="">Select a state</option>
+            <option value="MH">Maharashtra</option>
+            <option value="KA">Karnataka</option>
+            <option value="DL">Delhi</option>
+            <option value="TN">Tamil Nadu</option>
+            <option value="WB">West Bengal</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="GJ">Gujarat</option>
+        </select>
+        <p id="stateResult"></p>
+    </section>
 
-<section id="dropdown-multi">
-    <h2>Multi-select Dropdown (Fruits)</h2>
-    <select id="fruitsDropdown" multiple size="10">
-        <option value="apple">Apple</option>
-        <option value="banana">Banana</option>
-        <option value="mango">Mango</option>
-        <option value="orange">Orange</option>
-        <option value="grapes">Grapes</option>
-        <option value="pineapple">Pineapple</option>
-        <option value="papaya">Papaya</option>
-        <option value="kiwi">Kiwi</option>
-        <option value="strawberry">Strawberry</option>
-        <option value="blueberry">Blueberry</option>
-    </select>
-    <button onclick="showSelectedFruits()">Show Selected Fruits</button>
-    <p id="fruitsResult"></p>
-</section>
+    <section id="dropdown-multi">
+        <h2>Multi-select Dropdown (Fruits)</h2>
+        <select id="fruitsDropdown" multiple size="10">
+            <option value="apple">Apple</option>
+            <option value="banana">Banana</option>
+            <option value="mango">Mango</option>
+            <option value="orange">Orange</option>
+            <option value="grapes">Grapes</option>
+            <option value="pineapple">Pineapple</option>
+            <option value="papaya">Papaya</option>
+            <option value="kiwi">Kiwi</option>
+            <option value="strawberry">Strawberry</option>
+            <option value="blueberry">Blueberry</option>
+        </select>
+        <button onclick="showSelectedFruits()">Show Selected Fruits</button>
+        <p id="fruitsResult"></p>
+    </section>
 
-<!-- Alerts -->
-<section id="alerts">
-    <h2>Alerts, Confirm & Prompt</h2>
-    <button onclick="showAlert()">Show Alert</button>
-    <button onclick="showConfirm()">Show Confirm</button>
-    <button onclick="showPrompt()">Show Prompt</button>
-    <p id="alertResult"></p>
-</section>
+    <!-- Alerts -->
+    <section id="alerts">
+        <h2>Alerts, Confirm & Prompt</h2>
+        <button onclick="showAlert()">Show Alert</button>
+        <button onclick="showConfirm()">Show Confirm</button>
+        <button onclick="showPrompt()">Show Prompt</button>
+        <p id="alertResult"></p>
+    </section>
 
-<!-- Product Table -->
-<section id="table-demo">
-    <h2>Table Interaction</h2>
-    <table id="productTable">
-        <thead>
-            <tr><th>Product</th><th>Price</th><th>Stock</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>Apple</td><td>100</td><td>50</td></tr>
-            <tr><td>Banana</td><td>30</td><td>150</td></tr>
-            <tr><td>Mango</td><td>120</td><td>70</td></tr>
-            <tr><td>Orange</td><td>80</td><td>90</td></tr>
-        </tbody>
-    </table>
-    <button onclick="showTableData()">Show Table Data in Console</button>
-</section>
+    <!-- Product Table -->
+    <section id="table-demo">
+        <h2>Table Interaction</h2>
+        <table id="productTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Apple</td>
+                    <td>100</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Banana</td>
+                    <td>30</td>
+                    <td>150</td>
+                </tr>
+                <tr>
+                    <td>Mango</td>
+                    <td>120</td>
+                    <td>70</td>
+                </tr>
+                <tr>
+                    <td>Orange</td>
+                    <td>80</td>
+                    <td>90</td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="showTableData()">Show Table Data in Console</button>
+    </section>
 
-<!-- Locator All -->
-<section id="locator-all-demo">
-    <h2>Locator All Demo</h2>
-    <p>This section shows multiple elements.</p>
-    <ul id="fruitList">
-        <li class="fruit">Apple</li>
-        <li class="fruit">Banana</li>
-        <li class="fruit">Mango</li>
-        <li class="fruit">Orange</li>
-        <li class="fruit">Grapes</li>
-        <li class="fruit">Papaya</li>
-        <li class="fruit">Peach</li>
-        <li class="fruit">Avacado</li>
-    </ul>
-    <button onclick="highlightAllFruits()">Highlight All Fruits</button>
-    <p id="locatorAllResult"></p>
-</section>
+    <!-- Locator All -->
+    <section id="locator-all-demo">
+        <h2>Locator All Demo</h2>
+        <p>This section shows multiple elements.</p>
+        <ul id="fruitList">
+            <li class="fruit">Apple</li>
+            <li class="fruit">Banana</li>
+            <li class="fruit">Mango</li>
+            <li class="fruit">Orange</li>
+            <li class="fruit">Grapes</li>
+            <li class="fruit">Papaya</li>
+            <li class="fruit">Peach</li>
+            <li class="fruit">Avacado</li>
+        </ul>
+        <button onclick="highlightAllFruits()">Highlight All Fruits</button>
+        <p id="locatorAllResult"></p>
+    </section>
 
-<!-- Text Methods -->
-<section id="text-methods-demo">
-    <h2>Playwright Text Methods Demo</h2>
-    <p>We have multiple fruit items, some with hidden text and HTML:</p>
-    <ul id="fruitTextListAdv">
-        <li class="fruitAdv" data-info="apple" id="appleId">
-            <span>Apple</span><span>Kashmir</span>
-        </li>
-        <li class="fruitAdv" data-info="banana" id="bananaId"><span>Banana</span></li>
-        <li class="fruitAdv" data-info="mango"><span>Mango</span><strong>!</strong></li>
-        <li class="fruitAdv" data-info="mango"><span>Papaya</span><strong>!</strong></li>
-        <li class="fruitAdv" data-info="mango"><span>Avacado</span><strong>!</strong></li>
-        <li class="fruitAdv" data-info="mango"><span>Water melon</span><strong>!</strong></li>
-    </ul>
-    <button onclick="showTextDemo()">Show Text Examples</button>
-    <p id="textDemoResult"></p>
-</section>
+    <!-- Text Methods -->
+    <section id="text-methods-demo">
+        <h2>Playwright Text Methods Demo</h2>
+        <p>We have multiple fruit items, some with hidden text and HTML:</p>
+        <ul id="fruitTextListAdv">
+            <li class="fruitAdv" data-info="apple" id="appleId">
+                <span>Apple</span><span>Kashmir</span>
+            </li>
+            <li class="fruitAdv" data-info="banana" id="bananaId"><span>Banana</span></li>
+            <li class="fruitAdv" data-info="mango"><span>Mango</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Papaya</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Avacado</span><strong>!</strong></li>
+            <li class="fruitAdv" data-info="mango"><span>Water melon</span><strong>!</strong></li>
+        </ul>
+        <button onclick="showTextDemo()">Show Text Examples</button>
+        <p id="textDemoResult"></p>
+    </section>
 
-<!-- Advanced Locators -->
-<section id="advanced-locators-demo">
-    <h2>Advanced Locators Demo</h2>
-    <p>This section demonstrates getByRole, getByLabel, filter, and nth methods.</p>
+    <!-- Advanced Locators -->
+    <section id="advanced-locators-demo">
+        <h2>Advanced Locators Demo</h2>
+        <p>This section demonstrates getByRole, getByLabel, filter, and nth methods.</p>
 
-    <label for="username">Username:</label>
-    <input type="text" id="username" placeholder="Enter username">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" placeholder="Enter password">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
 
-    <button id="logMeInBtn">Log Me In</button>
+        <button id="logMeInBtn">Log Me In</button>
 
-    <hr>
+        <hr>
 
-    <button class="colorBtn" data-color="red">Red</button>
-    <button class="colorBtn" data-color="green">Green</button>
-    <button class="colorBtn" data-color="blue">Blue</button>
-    <button class="colorBtn" data-color="yellow">Yellow</button>
+        <button class="colorBtn" data-color="red">Red</button>
+        <button class="colorBtn" data-color="green">Green</button>
+        <button class="colorBtn" data-color="blue">Blue</button>
+        <button class="colorBtn" data-color="yellow">Yellow</button>
 
-    <p id="advancedLocatorResult"></p>
-</section>
+        <p id="advancedLocatorResult"></p>
+    </section>
 
-<!-- AND OR Locators -->
-<section id="and-or-locators">
-    <h2>Playwright AND / OR / Filter Locators Demo</h2>
-    <p>Use .and(), .or(), and .filter() to demonstrate advanced locators.</p>
+    <!-- AND OR Locators -->
+    <section id="and-or-locators">
+        <h2>Playwright AND / OR / Filter Locators Demo</h2>
+        <p>Use .and(), .or(), and .filter() to demonstrate advanced locators.</p>
 
-    <h3>Real-world Playwright Examples</h3>
+        <h3>Real-world Playwright Examples</h3>
 
-    <div class="live-demo-grid">
-        <div class="live-demo-card" id="checkoutAndExample">
-            <h4>and(): Select checkout button precisely</h4>
-            <button data-testid="ck-submit">Dummy order</button>
-            <button data-testid="pk-submit">Dummy order</button>
-            <button data-testid="ck-submit">Place order</button>
-            <button data-testid="pk-submit">Place order</button>
+        <div class="live-demo-grid">
+            <div class="live-demo-card" id="checkoutAndExample">
+                <h4>and(): Select checkout button precisely</h4>
+                <button data-testid="ck-submit">Dummy order</button>
+                <button data-testid="pk-submit">Dummy order</button>
+                <button data-testid="ck-submit">Place order</button>
+                <button data-testid="pk-submit">Place order</button>
+            </div>
+
+            <div class="live-demo-card" id="checkoutOrExample">
+                <h4>or(): Match login button with random label</h4>
+                <button type="button">Login To App</button>
+                <p class="random-login-value"></p>
+            </div>
+
+            <div class="live-demo-card" id="productFilterExample">
+                <h4>filter(): Add a specific product to cart</h4>
+                <article class="filter-row">
+                    <h5>Wireless Mouse</h5>
+                    <p>Ergonomic Bluetooth mouse</p>
+                    <button type="button">Add to cart</button>
+                </article>
+                <article class="filter-row">
+                    <h5>Wireless Keyboard</h5>
+                    <p>Compact mechanical keyboard</p>
+                    <button type="button">Add to cart</button>
+                </article>
+            </div>
         </div>
 
-        <div class="live-demo-card" id="checkoutOrExample">
-            <h4>or(): Match login button with random label</h4>
-            <button type="button">Login To App</button>
-            <p class="random-login-value"></p>
+        <p id="andOrLocatorResult" aria-live="polite"></p>
+    </section>
+
+    <!-- Same-name Buttons -->
+    <section id="same-name-buttons">
+        <h2>Same-name Buttons Demo (6 Buttons)</h2>
+        <p>All buttons have the text "Click Me", but clicking each shows a different message.</p>
+
+        <button class="sameBtn" data-message="Hello from Button 1">Click Me</button>
+        <button class="sameBtn" data-message="Welcome from Button 2">Click Me</button>
+        <button class="sameBtn" data-message="Goodbye from Button 3">Click Me</button>
+        <button class="sameBtn" data-message="Greetings from Button 4">Click Me</button>
+        <button class="sameBtn" data-message="Cheers from Button 5">Click Me</button>
+        <button class="sameBtn" data-message="Farewell from Button 6">Click Me</button>
+
+        <p id="sameBtnResult"></p>
+    </section>
+
+    <!-- Checkboxes and Radios -->
+    <section id="checkbox-radio-demo">
+        <h2>Checkboxes & Radio Buttons Demo</h2>
+        <h3>Checkboxes</h3>
+        <label><input type="checkbox" id="cbEnabled"> Enabled / Unchecked</label><br>
+        <label><input type="checkbox" id="cbEnabledChecked" checked> Enabled / Checked</label><br>
+        <label><input type="checkbox" id="cbDisabled" disabled> Disabled / Unchecked</label><br>
+        <label><input type="checkbox" id="cbDisabledChecked" disabled checked> Disabled / Checked</label><br>
+
+        <h3>Radio Buttons (Group 1)</h3>
+        <label><input type="radio" name="radioGroup" id="radioEnabled"> Enabled / Unselected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioEnabledSelected" checked> Enabled / Selected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioDisabled" disabled> Disabled / Unselected</label><br>
+        <label><input type="radio" name="radioGroup" id="radioDisabledSelected" disabled checked> Disabled /
+            Selected</label><br>
+
+        <p id="checkboxRadioResult"></p>
+    </section>
+
+    <!-- Advanced Interactions -->
+    <section id="advanced-interactions">
+        <h2>Advanced Playwright Interactions</h2>
+
+        <button id="dblClickBtn">Double Click Me</button>
+        <p id="dblClickResult"></p>
+
+        <div id="dragContainer">
+            <div id="dragItem" draggable="true">Drag Me</div>
+            <div id="dropTarget">Drop Here</div>
         </div>
+        <p id="dragResult"></p>
 
-        <div class="live-demo-card" id="productFilterExample">
-            <h4>filter(): Add a specific product to cart</h4>
-            <article class="filter-row">
-                <h5>Wireless Mouse</h5>
-                <p>Ergonomic Bluetooth mouse</p>
-                <button type="button">Add to cart</button>
-            </article>
-            <article class="filter-row">
-                <h5>Wireless Keyboard</h5>
-                <p>Compact mechanical keyboard</p>
-                <button type="button">Add to cart</button>
-            </article>
-        </div>
-    </div>
+        <div id="hoverBox">Hover over me</div>
+        <p id="hoverResult"></p>
 
-    <p id="andOrLocatorResult" aria-live="polite"></p>
-</section>
+        <input type="date" id="dateField">
+        <p id="dateResult"></p>
 
-<!-- Same-name Buttons -->
-<section id="same-name-buttons">
-    <h2>Same-name Buttons Demo (6 Buttons)</h2>
-    <p>All buttons have the text "Click Me", but clicking each shows a different message.</p>
+        <ul id="menu">
+            <li id="menu1">Menu 1
+                <ul class="submenu">
+                    <li>Submenu 1-1</li>
+                    <li>Submenu 1-2</li>
+                </ul>
+            </li>
+            <li id="menu2">Menu 2
+                <ul class="submenu">
+                    <li>Submenu 2-1</li>
+                </ul>
+            </li>
+        </ul>
+        <p id="menuResult"></p>
 
-    <button class="sameBtn" data-message="Hello from Button 1">Click Me</button>
-    <button class="sameBtn" data-message="Welcome from Button 2">Click Me</button>
-    <button class="sameBtn" data-message="Goodbye from Button 3">Click Me</button>
-    <button class="sameBtn" data-message="Greetings from Button 4">Click Me</button>
-    <button class="sameBtn" data-message="Cheers from Button 5">Click Me</button>
-    <button class="sameBtn" data-message="Farewell from Button 6">Click Me</button>
+        <div id="shadowHost"></div>
+        <p id="shadowResult"></p>
+    </section>
 
-    <p id="sameBtnResult"></p>
-</section>
+    <!-- File Upload and Download -->
+    <section id="file-upload-download">
+        <h2>File Upload & Download Demo</h2>
+        <label for="uploadFile">Upload a file:</label>
+        <input type="file" id="uploadFile">
+        <p id="uploadResult"></p>
 
-<!-- Checkboxes and Radios -->
-<section id="checkbox-radio-demo">
-    <h2>Checkboxes & Radio Buttons Demo</h2>
-    <h3>Checkboxes</h3>
-    <label><input type="checkbox" id="cbEnabled"> Enabled / Unchecked</label><br>
-    <label><input type="checkbox" id="cbEnabledChecked" checked> Enabled / Checked</label><br>
-    <label><input type="checkbox" id="cbDisabled" disabled> Disabled / Unchecked</label><br>
-    <label><input type="checkbox" id="cbDisabledChecked" disabled checked> Disabled / Checked</label><br>
+        <a href="myInfo.txt" download id="downloadLink">Download Sample File</a>
+        <p id="downloadResult"></p>
+    </section>
 
-    <h3>Radio Buttons (Group 1)</h3>
-    <label><input type="radio" name="radioGroup" id="radioEnabled"> Enabled / Unselected</label><br>
-    <label><input type="radio" name="radioGroup" id="radioEnabledSelected" checked> Enabled / Selected</label><br>
-    <label><input type="radio" name="radioGroup" id="radioDisabled" disabled> Disabled / Unselected</label><br>
-    <label><input type="radio" name="radioGroup" id="radioDisabledSelected" disabled checked> Disabled / Selected</label><br>
+    <!-- Right Click -->
+    <section id="right-click-demo">
+        <h2>Right Click / Context Menu Demo</h2>
+        <p>Right-click the box below to see a context menu action.</p>
+        <div id="rightClickBox">Right Click Me</div>
+        <p id="rightClickResult"></p>
+    </section>
 
-    <p id="checkboxRadioResult"></p>
-</section>
+    <!-- Modal -->
+    <section id="modal-demo">
+        <h2>Modal Box Demo</h2>
+        <p>Click the button below to open a modal.</p>
+        <button id="openModalBtn">Open Modal</button>
 
-<!-- Advanced Interactions -->
-<section id="advanced-interactions">
-    <h2>Advanced Playwright Interactions</h2>
-
-    <button id="dblClickBtn">Double Click Me</button>
-    <p id="dblClickResult"></p>
-
-    <div id="dragContainer">
-        <div id="dragItem" draggable="true">Drag Me</div>
-        <div id="dropTarget">Drop Here</div>
-    </div>
-    <p id="dragResult"></p>
-
-    <div id="hoverBox">Hover over me</div>
-    <p id="hoverResult"></p>
-
-    <input type="date" id="dateField">
-    <p id="dateResult"></p>
-
-    <ul id="menu">
-        <li id="menu1">Menu 1
-            <ul class="submenu">
-                <li>Submenu 1-1</li>
-                <li>Submenu 1-2</li>
-            </ul>
-        </li>
-        <li id="menu2">Menu 2
-            <ul class="submenu">
-                <li>Submenu 2-1</li>
-            </ul>
-        </li>
-    </ul>
-    <p id="menuResult"></p>
-
-    <div id="shadowHost"></div>
-    <p id="shadowResult"></p>
-</section>
-
-<!-- File Upload and Download -->
-<section id="file-upload-download">
-    <h2>File Upload & Download Demo</h2>
-    <label for="uploadFile">Upload a file:</label>
-    <input type="file" id="uploadFile">
-    <p id="uploadResult"></p>
-
-    <a href="myInfo.txt" download id="downloadLink">Download Sample File</a>
-    <p id="downloadResult"></p>
-</section>
-
-<!-- Right Click -->
-<section id="right-click-demo">
-    <h2>Right Click / Context Menu Demo</h2>
-    <p>Right-click the box below to see a context menu action.</p>
-    <div id="rightClickBox">Right Click Me</div>
-    <p id="rightClickResult"></p>
-</section>
-
-<!-- Modal -->
-<section id="modal-demo">
-    <h2>Modal Box Demo</h2>
-    <p>Click the button below to open a modal.</p>
-    <button id="openModalBtn">Open Modal</button>
-
-    <div id="myModal">
-        <div>
-            <p>This is a modal box!</p>
-            <button id="closeModalBtn">Close Modal</button>
-        </div>
-    </div>
-    <p id="modalResult"></p>
-</section>
-
-<!-- Wait for Hidden -->
-<section id="wait-for-hidden-demo">
-    <h2>Wait for Hidden Demo</h2>
-    <p>Click the button to trigger a message which will appear after 15 seconds and then disappear after 10 seconds.</p>
-    <button id="showMessageBtn">Click Me</button>
-    <div id="messageContainer"></div>
-</section>
-
-<!-- Table 1 -->
-<section id="table1">
-    <h2>Table 1 – Static Data</h2>
-    <table border="1" id="mytable1">
-        <thead>
-            <tr><th>SNo</th><th>full Name</th><th>Country</th><th>Dept</th><th>Role</th><th>Age</th><th>Salary</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>1</td><td>Basheer</td><td>India</td><td>QA</td><td>Engineer</td><td>37</td><td>50K</td><td>Active</td></tr>
-            <tr><td>2</td><td>Rahul</td><td>India</td><td>Dev</td><td>Lead</td><td>35</td><td>80K</td><td>Active</td></tr>
-            <tr><td>3</td><td>Anita</td><td>USA</td><td>HR</td><td>Manager</td><td>40</td><td>70K</td><td>Active</td></tr>
-            <tr><td>4</td><td>John</td><td>UK</td><td>Sales</td><td>Rep</td><td>32</td><td>60K</td><td>Inactive</td></tr>
-            <tr><td>5</td><td>Sara</td><td>Canada</td><td>QA</td><td>Lead</td><td>34</td><td>65K</td><td>Active</td></tr>
-            <tr><td>6</td><td>Ali</td><td>UAE</td><td>Ops</td><td>Engineer</td><td>29</td><td>55K</td><td>Active</td></tr>
-            <tr><td>7</td><td>David</td><td>USA</td><td>IT</td><td>Admin</td><td>42</td><td>75K</td><td>Inactive</td></tr>
-            <tr><td>8</td><td>Meena</td><td>India</td><td>Finance</td><td>Analyst</td><td>36</td><td>68K</td><td>Active</td></tr>
-            <tr><td>9</td><td>Tom</td><td>UK</td><td>Support</td><td>Exec</td><td>31</td><td>48K</td><td>Active</td></tr>
-            <tr><td>10</td><td>Nina</td><td>Germany</td><td>QA</td><td>Engineer</td><td>28</td><td>52K</td><td>Active</td></tr>
-        </tbody>
-    </table>
-</section>
-
-<!-- Table 2 -->
-<section id="table2">
-    <h2>Table 2 – Select Rows</h2>
-    <table border="1" id="mytable2">
-        <thead>
-            <tr><th>SNo</th><th>full Name</th><th>Country</th><th>Dept</th><th>Role</th><th>Age</th><th>Salary</th><th>Select</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>1</td><td>Basheer</td><td>India</td><td>QA</td><td>Engineer</td><td>37</td><td>50K</td><td><input type="checkbox"></td></tr>
-            <tr><td>2</td><td>Rahul</td><td>India</td><td>Dev</td><td>Lead</td><td>35</td><td>80K</td><td><input type="checkbox"></td></tr>
-            <tr><td>3</td><td>Anita</td><td>USA</td><td>HR</td><td>Manager</td><td>40</td><td>70K</td><td><input type="checkbox"></td></tr>
-            <tr><td>4</td><td>John</td><td>UK</td><td>Sales</td><td>Rep</td><td>32</td><td>60K</td><td><input type="checkbox"></td></tr>
-            <tr><td>5</td><td>Sara</td><td>Canada</td><td>QA</td><td>Lead</td><td>34</td><td>65K</td><td><input type="checkbox"></td></tr>
-            <tr><td>6</td><td>Ali</td><td>UAE</td><td>Ops</td><td>Engineer</td><td>29</td><td>55K</td><td><input type="checkbox"></td></tr>
-            <tr><td>7</td><td>David</td><td>USA</td><td>IT</td><td>Admin</td><td>42</td><td>75K</td><td><input type="checkbox"></td></tr>
-        </tbody>
-    </table>
-</section>
-
-<!-- Table 3 -->
-<section id="table3">
-    <h2>Table 3 – Delete Row</h2>
-    <table border="1" id="mytable3">
-        <thead>
-            <tr><th>SNo</th><th>full Name</th><th>Country</th><th>Department</th><th>Role</th><th>Age</th><th>Salary</th><th>Action</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>1</td><td>Basheer</td><td>India</td><td>QA</td><td>Engineer</td><td>37</td><td>50K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>2</td><td>Rahul</td><td>India</td><td>Dev</td><td>Lead</td><td>35</td><td>80K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>3</td><td>Anita</td><td>USA</td><td>HR</td><td>Manager</td><td>40</td><td>70K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>4</td><td>John</td><td>UK</td><td>Sales</td><td>Rep</td><td>32</td><td>60K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>5</td><td>Sara</td><td>Canada</td><td>QA</td><td>Lead</td><td>34</td><td>65K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>6</td><td>Ali</td><td>UAE</td><td>Ops</td><td>Engineer</td><td>29</td><td>55K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>7</td><td>David</td><td>USA</td><td>IT</td><td>Admin</td><td>42</td><td>75K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>8</td><td>Meena</td><td>India</td><td>Finance</td><td>Analyst</td><td>36</td><td>68K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>9</td><td>Tom</td><td>UK</td><td>Support</td><td>Exec</td><td>31</td><td>48K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-            <tr><td>10</td><td>Nina</td><td>Germany</td><td>QA</td><td>Engineer</td><td>28</td><td>52K</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
-        </tbody>
-    </table>
-</section>
-
-<!-- Playwright Chatbot -->
-<div id="playwright-chatbot">
-
-    <button id="chatbot-toggle" onclick="toggleChatbot()" aria-label="Open Playwright chatbot">
-        🤖
-    </button>
-
-    <div id="chatbot-window">
-
-        <div class="chatbot-header">
+        <div id="myModal">
             <div>
-                <strong>Playwright Testing Assistant</strong>
-                <small>Automation Hub | Online</small>
-            </div>
-            <button onclick="toggleChatbot()" aria-label="Close chatbot">✕</button>
-        </div>
-
-        <div class="aut-info">
-            <strong>Testing Applications</strong>
-            <a href="https://yvkr43291.github.io/Test/" target="_blank" rel="noopener noreferrer">
-                🎭 Playwright Testing Hub ↗
-            </a>
-            <a href="https://demowebshop.tricentis.com/" target="_blank" rel="noopener noreferrer">
-                🛒 Demo Web Shop (AUT) ↗
-            </a>
-        </div>
-
-        <div id="chatbot-messages" aria-live="polite">
-            <div class="bot-message">
-                Hello! 👋 Welcome to Playwright Testing Hub.
-
-                I can help you execute and understand
-                Demo Web Shop automation tests.
-
-                Select an option below.
+                <p>This is a modal box!</p>
+                <button id="closeModalBtn">Close Modal</button>
             </div>
         </div>
+        <p id="modalResult"></p>
+    </section>
 
-        <div class="chatbot-actions">
-            <button onclick="runTests('BVT')">🚀 Run BVT Tests</button>
-            <button onclick="runTests('Regression')">Run Regression Tests</button>
-            <button onclick="runTests('Smoke')">Run Smoke Tests</button>
-            <button onclick="runTests('All')">Run All Tests</button>
+    <!-- Wait for Hidden -->
+    <section id="wait-for-hidden-demo">
+        <h2>Wait for Hidden Demo</h2>
+        <p>Click the button to trigger a message which will appear after 15 seconds and then disappear after 10 seconds.
+        </p>
+        <button id="showMessageBtn">Click Me</button>
+        <div id="messageContainer"></div>
+    </section>
+
+    <!-- Table 1 -->
+    <section id="table1">
+        <h2>Table 1 – Static Data</h2>
+        <table border="1" id="mytable1">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Dept</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td>Inactive</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td>Inactive</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Meena</td>
+                    <td>India</td>
+                    <td>Finance</td>
+                    <td>Analyst</td>
+                    <td>36</td>
+                    <td>68K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Tom</td>
+                    <td>UK</td>
+                    <td>Support</td>
+                    <td>Exec</td>
+                    <td>31</td>
+                    <td>48K</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Nina</td>
+                    <td>Germany</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>28</td>
+                    <td>52K</td>
+                    <td>Active</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Table 2 -->
+    <section id="table2">
+        <h2>Table 2 – Select Rows</h2>
+        <table border="1" id="mytable2">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Dept</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Select</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td><input type="checkbox"></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Table 3 -->
+    <section id="table3">
+        <h2>Table 3 – Delete Row</h2>
+        <table border="1" id="mytable3">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>full Name</th>
+                    <th>Country</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Age</th>
+                    <th>Salary</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Basheer</td>
+                    <td>India</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>37</td>
+                    <td>50K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rahul</td>
+                    <td>India</td>
+                    <td>Dev</td>
+                    <td>Lead</td>
+                    <td>35</td>
+                    <td>80K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Anita</td>
+                    <td>USA</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td>40</td>
+                    <td>70K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>John</td>
+                    <td>UK</td>
+                    <td>Sales</td>
+                    <td>Rep</td>
+                    <td>32</td>
+                    <td>60K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Sara</td>
+                    <td>Canada</td>
+                    <td>QA</td>
+                    <td>Lead</td>
+                    <td>34</td>
+                    <td>65K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Ali</td>
+                    <td>UAE</td>
+                    <td>Ops</td>
+                    <td>Engineer</td>
+                    <td>29</td>
+                    <td>55K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>David</td>
+                    <td>USA</td>
+                    <td>IT</td>
+                    <td>Admin</td>
+                    <td>42</td>
+                    <td>75K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Meena</td>
+                    <td>India</td>
+                    <td>Finance</td>
+                    <td>Analyst</td>
+                    <td>36</td>
+                    <td>68K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Tom</td>
+                    <td>UK</td>
+                    <td>Support</td>
+                    <td>Exec</td>
+                    <td>31</td>
+                    <td>48K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Nina</td>
+                    <td>Germany</td>
+                    <td>QA</td>
+                    <td>Engineer</td>
+                    <td>28</td>
+                    <td>52K</td>
+                    <td><button onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Playwright Chatbot -->
+    <div id="playwright-chatbot">
+
+        <button id="chatbot-toggle" onclick="toggleChatbot()" aria-label="Open Playwright chatbot">
+            🤖
+        </button>
+
+        <div id="chatbot-window">
+
+            <div class="chatbot-header">
+                <div>
+                    <strong>Playwright Testing Assistant</strong>
+                    <small>Automation Hub | Online</small>
+                </div>
+                <button onclick="toggleChatbot()" aria-label="Close chatbot">✕</button>
+            </div>
+
+            <div class="aut-info">
+                <strong>Testing Applications</strong>
+                <a href="https://yvkr43291.github.io/Test/" target="_blank" rel="noopener noreferrer">
+                    🎭 Playwright Testing Hub ↗
+                </a>
+                <a href="https://demowebshop.tricentis.com/" target="_blank" rel="noopener noreferrer">
+                    🛒 Demo Web Shop (AUT) ↗
+                </a>
+            </div>
+
+            <div id="chatbot-messages" aria-live="polite">
+                <div class="bot-message">
+                    Hello! 👋 Welcome to Playwright Testing Hub.
+
+                    I can help you execute and understand
+                    Demo Web Shop automation tests.
+
+                    Select an option below.
+                </div>
+            </div>
+
+            <div class="chatbot-actions">
+                <button onclick="runTests('BVT')">🚀 Run BVT Tests</button>
+                <button onclick="runTests('Regression')">Run Regression Tests</button>
+                <button onclick="runTests('Smoke')">Run Smoke Tests</button>
+                <button onclick="runTests('All')">Run All Tests</button>
+            </div>
+
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Ask Playwright Assistant..."
+                    onkeydown="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" aria-label="Send message">➤</button>
+            </div>
+
         </div>
-
-        <div class="chatbot-input">
-            <input type="text" id="chat-input"
-                   placeholder="Ask Playwright Assistant..."
-                   onkeydown="if(event.key==='Enter') sendMessage()">
-            <button onclick="sendMessage()" aria-label="Send message">➤</button>
-        </div>
-
     </div>
-</div>
 
-<style>
-#playwright-chatbot {
-    font-family: Arial, sans-serif;
-}
-
-#chatbot-toggle {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 60px;
-    height: 60px;
-    border: none;
-    border-radius: 50%;
-    background: #2563eb;
-    color: white;
-    font-size: 28px;
-    cursor: pointer;
-    z-index: 9999;
-    box-shadow: 0 4px 15px #0004;
-}
-
-#chatbot-window {
-    display: none;
-    position: fixed;
-    bottom: 100px;
-    right: 25px;
-    width: 350px;
-    height: 560px;
-    max-height: calc(100vh - 120px);
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px #0004;
-    overflow: hidden;
-    z-index: 9999;
-    flex-direction: column;
-}
-
-.chatbot-header {
-    background: #172554;
-    color: white;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.chatbot-header small {
-    display: block;
-    margin-top: 5px;
-    color: #bfdbfe;
-}
-
-.chatbot-header button {
-    background: transparent;
-    color: white;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.aut-info {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    padding: 12px 15px;
-    background: #eff6ff;
-    font-size: 12px;
-}
-
-.aut-info a {
-    color: #2563eb;
-    text-decoration: none;
-}
-
-#chatbot-messages {
-    flex: 1;
-    min-height: 0;
-    padding: 15px;
-    overflow-y: auto;
-    background: #f8fafc;
-}
-
-.bot-message, .user-message {
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: pre-line;
-}
-
-.bot-message {
-    background: #e2e8f0;
-    color: #172554;
-}
-
-.user-message {
-    background: #dbeafe;
-    text-align: right;
-    margin-left: 35px;
-}
-
-/* Same style for BVT, Regression, Smoke and All */
-
-.chatbot-actions {
-    padding: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    border-top: 1px solid #ddd;
-}
-
-.chatbot-actions button {
-    grid-column: auto;
-    padding: 11px 5px;
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 400;
-}
-
-.chatbot-actions button:hover {
-    background: #dbeafe;
-}
-
-.chatbot-actions button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.chatbot-input {
-    display: flex;
-    padding: 10px;
-    gap: 5px;
-    border-top: 1px solid #ddd;
-}
-
-.chatbot-input input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-}
-
-.chatbot-input button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 15px;
-    cursor: pointer;
-}
-
-@media(max-width:450px) {
-    #chatbot-window {
-        left: 10px;
-        right: 10px;
-        width: auto;
-    }
-}
-</style>
-
-<script>
-const WORKER_URL = "https://playwright-testing-api.onrender.com";
-const API_BASE_URL = WORKER_URL;
-
-const OWNER = "yvkr43291";
-const REPO = "Test";
-const WORKFLOW = "playwright-TS.yml";
-
-const RESULTS_URL =
-    `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/test-results/results.json`;
-
-let executionInProgress = false;
-
-function toggleChatbot() {
-    const chatbot = document.getElementById("chatbot-window");
-
-    chatbot.style.display =
-        chatbot.style.display === "flex" ? "none" : "flex";
-}
-
-function showMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
-
-    div.className = "bot-message";
-    div.textContent = message;
-
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-function addUserMessage(message) {
-    const messages = document.getElementById("chatbot-messages");
-    const div = document.createElement("div");
-
-    div.className = "user-message";
-    div.textContent = message;
-
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-
-async function runTests(testSuite) {
-
-    if (executionInProgress) {
-        showMessage("⏳ Another execution is already running.");
-        return;
-    }
-
-    executionInProgress = true;
-
-    const buttons = document.querySelectorAll(".chatbot-actions button");
-    buttons.forEach(button => button.disabled = true);
-
-    try {
-
-        showMessage(
-            `🚀 Starting ${testSuite} execution...\n\n` +
-            "Application: Demo Web Shop\n" +
-            "Connecting to GitHub Actions..."
-        );
-
-        // STEP 1: Trigger GitHub Actions
-        const response = await fetch(`${WORKER_URL}/dispatch`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                branch_name: "main",
-                test_suite: testSuite,
-                environment: "Test"
-            })
-        });
-
-        const dispatchData = await response.json();
-
-        if (!response.ok || !dispatchData.success) {
-            throw new Error(
-                dispatchData.error || "Workflow dispatch failed."
-            );
+    <style>
+        #playwright-chatbot {
+            font-family: Arial, sans-serif;
         }
 
-        showMessage(
-            `✅ GitHub Actions triggered successfully!\n\n` +
-            `Suite: ${testSuite}\n` +
-            `Branch: main`
-        );
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px #0004;
+        }
 
-        // STEP 2: Get actual run ID from backend
-        let workflowRun = dispatchData.run;
+        #chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 350px;
+            height: 560px;
+            max-height: calc(100vh - 120px);
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0004;
+            overflow: hidden;
+            z-index: 9999;
+            flex-direction: column;
+        }
 
-        // Handle backend's 202 response if run is not visible yet
-        if (!workflowRun?.id) {
+        .chatbot-header {
+            background: #172554;
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-            showMessage(
-                "⏳ GitHub accepted the workflow. Waiting for run registration..."
-            );
+        .chatbot-header small {
+            display: block;
+            margin-top: 5px;
+            color: #bfdbfe;
+        }
 
-            for (let i = 0; i < 40; i++) {
+        .chatbot-header button {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
 
-                await delay(3000);
+        .aut-info {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 12px 15px;
+            background: #eff6ff;
+            font-size: 12px;
+        }
 
-                const runsResponse = await fetch(
-                    `${API_BASE_URL}/runs?branch=main`,
-                    { cache: "no-store" }
+        .aut-info a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        #chatbot-messages {
+            flex: 1;
+            min-height: 0;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .bot-message,
+        .user-message {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .bot-message {
+            background: #e2e8f0;
+            color: #172554;
+        }
+
+        .user-message {
+            background: #dbeafe;
+            text-align: right;
+            margin-left: 35px;
+        }
+
+        /* Same style for BVT, Regression, Smoke and All */
+
+        .chatbot-actions {
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-actions button {
+            grid-column: auto;
+            padding: 11px 5px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .chatbot-actions button:hover {
+            background: #dbeafe;
+        }
+
+        .chatbot-actions button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            gap: 5px;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .chatbot-input button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        @media(max-width:450px) {
+            #chatbot-window {
+                left: 10px;
+                right: 10px;
+                width: auto;
+            }
+        }
+    </style>
+
+    <script>
+        const WORKER_URL = "https://playwright-testing-api.onrender.com";
+        const API_BASE_URL = WORKER_URL;
+
+        const OWNER = "yvkr43291";
+        const REPO = "Test";
+        const WORKFLOW = "playwright-TS.yml";
+
+        //const RESULTS_URL =
+        //  `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/test-results/results.json`;
+
+        const RESULTS_URL = `${API_BASE_URL}/results`;
+
+        let executionInProgress = false;
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById("chatbot-window");
+
+            chatbot.style.display =
+                chatbot.style.display === "flex" ? "none" : "flex";
+        }
+
+        function showMessage(message) {
+            const messages = document.getElementById("chatbot-messages");
+            const div = document.createElement("div");
+
+            div.className = "bot-message";
+            div.textContent = message;
+
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function addUserMessage(message) {
+            const messages = document.getElementById("chatbot-messages");
+            const div = document.createElement("div");
+
+            div.className = "user-message";
+            div.textContent = message;
+
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+
+        async function runTests(testSuite) {
+
+            if (executionInProgress) {
+                showMessage("⏳ Another execution is already running.");
+                return;
+            }
+
+            executionInProgress = true;
+
+            const buttons = document.querySelectorAll(".chatbot-actions button");
+            buttons.forEach(button => button.disabled = true);
+
+            try {
+
+                showMessage(
+                    `🚀 Starting ${testSuite} execution...\n\n` +
+                    "Application: Demo Web Shop\n" +
+                    "Connecting to GitHub Actions..."
                 );
 
-                if (!runsResponse.ok) {
-                    throw new Error("Unable to retrieve workflow runs.");
+                // STEP 1: Trigger GitHub Actions
+                const response = await fetch(`${WORKER_URL}/dispatch`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branch_name: "main",
+                        test_suite: testSuite,
+                        environment: "Test"
+                    })
+                });
+
+                const dispatchData = await response.json();
+
+                if (!response.ok || !dispatchData.success) {
+                    throw new Error(
+                        dispatchData.error || "Workflow dispatch failed."
+                    );
                 }
 
-                const runsData = await runsResponse.json();
-
-                workflowRun = (runsData.runs || []).find(run =>
-                    run.event === "workflow_dispatch" &&
-                    run.branch === "main" &&
-                    run.created_at
+                showMessage(
+                    `✅ GitHub Actions triggered successfully!\n\n` +
+                    `Suite: ${testSuite}\n` +
+                    `Branch: main`
                 );
 
-                if (workflowRun?.id) break;
-            }
-        }
+                // STEP 2: Get actual run ID from backend
+                let workflowRun = dispatchData.run;
 
-        if (!workflowRun?.id) {
-            throw new Error(
-                "Workflow triggered, but its run ID could not be retrieved."
-            );
-        }
+                // Handle backend's 202 response if run is not visible yet
+                if (!workflowRun?.id) {
 
-        const runId = workflowRun.id;
+                    showMessage(
+                        "⏳ GitHub accepted the workflow. Waiting for run registration..."
+                    );
 
-        showMessage(
-            `✅ Workflow run identified!\n\n` +
-            `Run ID: ${runId}\n` +
-            `Suite: ${testSuite}\n` +
-            `Status: ${workflowRun.status}`
-        );
+                    for (let i = 0; i < 40; i++) {
 
-        // STEP 3: Poll the exact workflow run
-        let completedRun = null;
+                        await delay(3000);
 
-        for (let i = 0; i < 180; i++) {
+                        const runsResponse = await fetch(
+                            `${API_BASE_URL}/runs?branch=main`,
+                            { cache: "no-store" }
+                        );
 
-            await delay(10000);
+                        if (!runsResponse.ok) {
+                            throw new Error("Unable to retrieve workflow runs.");
+                        }
 
-            const runResponse = await fetch(
-                `${API_BASE_URL}/runs/${runId}`,
-                { cache: "no-store" }
-            );
+                        const runsData = await runsResponse.json();
 
-            if (!runResponse.ok) {
-                throw new Error("Unable to retrieve workflow status.");
-            }
+                        workflowRun = (runsData.runs || []).find(run =>
+                            run.event === "workflow_dispatch" &&
+                            run.branch === "main" &&
+                            run.created_at
+                        );
 
-            const runData = await runResponse.json();
-
-            completedRun = runData.run;
-
-            if (!completedRun) {
-                throw new Error("Workflow status response is invalid.");
-            }
-
-            console.log("Workflow status:", completedRun.status);
-
-            if (completedRun.status === "completed") {
-                break;
-            }
-        }
-
-        if (!completedRun || completedRun.status !== "completed") {
-            throw new Error("Execution timed out after 30 minutes.");
-        }
-
-        showMessage(
-            `🏁 Workflow completed!\n\n` +
-            `Run ID: ${runId}\n` +
-            `Conclusion: ${completedRun.conclusion}\n` +
-            `GitHub: ${completedRun.html_url}\n\n` +
-            "Fetching Playwright test results..."
-        );
-
-        // STEP 4: Fetch Playwright results JSON
-        let report = null;
-
-        for (let i = 0; i < 20; i++) {
-
-            const reportResponse = await fetch(
-                `${RESULTS_URL}?t=${Date.now()}`,
-                { cache: "no-store" }
-            );
-
-            if (reportResponse.ok) {
-
-                const data = await reportResponse.json();
-
-                if (String(data.runId) === String(runId)) {
-                    report = data;
-                    break;
+                        if (workflowRun?.id) break;
+                    }
                 }
+
+                if (!workflowRun?.id) {
+                    throw new Error(
+                        "Workflow triggered, but its run ID could not be retrieved."
+                    );
+                }
+
+                const runId = workflowRun.id;
+
+                showMessage(
+                    `✅ Workflow run identified!\n\n` +
+                    `Run ID: ${runId}\n` +
+                    `Suite: ${testSuite}\n` +
+                    `Status: ${workflowRun.status}`
+                );
+
+                // STEP 3: Poll the exact workflow run
+                let completedRun = null;
+
+                for (let i = 0; i < 180; i++) {
+
+                    await delay(10000);
+
+                    const runResponse = await fetch(
+                        `${API_BASE_URL}/runs/${runId}`,
+                        { cache: "no-store" }
+                    );
+
+                    if (!runResponse.ok) {
+                        throw new Error("Unable to retrieve workflow status.");
+                    }
+
+                    const runData = await runResponse.json();
+
+                    completedRun = runData.run;
+
+                    if (!completedRun) {
+                        throw new Error("Workflow status response is invalid.");
+                    }
+
+                    console.log("Workflow status:", completedRun.status);
+
+                    if (completedRun.status === "completed") {
+                        break;
+                    }
+                }
+
+                if (!completedRun || completedRun.status !== "completed") {
+                    throw new Error("Execution timed out after 30 minutes.");
+                }
+
+                showMessage(
+                    `🏁 Workflow completed!\n\n` +
+                    `Run ID: ${runId}\n` +
+                    `Conclusion: ${completedRun.conclusion}\n` +
+                    `GitHub: ${completedRun.html_url}\n\n` +
+                    "Fetching Playwright test results..."
+                );
+
+
+                // STEP 4: Fetch Playwright results from Render backend
+
+                let report = null;
+
+                for (let i = 0; i < 20; i++) {
+
+                    const reportResponse = await fetch(
+                        `${RESULTS_URL}/${runId}`,
+                        { cache: "no-store" }
+                    );
+
+                    if (reportResponse.ok) {
+
+                        const data = await reportResponse.json();
+
+                        console.log("Playwright API response:", data);
+
+                        if (
+                            data.success === true &&
+                            data.ready === true &&
+                            String(data.runId) === String(runId) &&
+                            Array.isArray(data.tests)
+                        ) {
+                            report = data;
+                            break;
+                        }
+                    }
+
+                    await delay(5000);
+                }
+
+                if (!report) {
+                    throw new Error(
+                        "Workflow completed, but Playwright results could not be retrieved from the backend."
+                    );
+                }
+
+                // STEP 5: Display actual results
+                showMessage(
+                    `🎭 PLAYWRIGHT EXECUTION RESULTS\n\n` +
+                    `Application: Demo Web Shop\n` +
+                    `Suite: ${report.testSuite}\n` +
+                    `Branch: ${report.branch}\n` +
+                    `Run ID: ${report.runId}\n\n` +
+                    `Total Tests: ${report.total}\n` +
+                    `✅ Passed: ${report.passed}\n` +
+                    `❌ Failed: ${report.failed}\n` +
+                    `⏭ Skipped: ${report.skipped}\n` +
+                    `🔄 Flaky: ${report.flaky}\n\n` +
+                    `Conclusion: ${report.conclusion}\n\n` +
+                    `GitHub Actions:\n${completedRun.html_url}`
+                );
+
+            } catch (error) {
+
+                console.error("Playwright execution error:", error);
+
+                showMessage(
+                    `❌ Execution failed!\n\n${error.message}`
+                );
+
+            } finally {
+
+                executionInProgress = false;
+
+                buttons.forEach(button => button.disabled = false);
             }
-
-            await delay(5000);
         }
 
-        if (!report) {
-            throw new Error(
-                "Workflow completed, but matching Playwright results JSON was not published."
-            );
+
+        function runBVT() {
+            return runTests("BVT");
         }
 
-        // STEP 5: Display actual results
-        showMessage(
-            `🎭 PLAYWRIGHT EXECUTION RESULTS\n\n` +
-            `Application: Demo Web Shop\n` +
-            `Suite: ${report.testSuite}\n` +
-            `Branch: ${report.branch}\n` +
-            `Run ID: ${report.runId}\n\n` +
-            `Total Tests: ${report.total}\n` +
-            `✅ Passed: ${report.passed}\n` +
-            `❌ Failed: ${report.failed}\n` +
-            `⏭ Skipped: ${report.skipped}\n` +
-            `🔄 Flaky: ${report.flaky}\n\n` +
-            `Conclusion: ${report.conclusion}\n\n` +
-            `GitHub Actions:\n${completedRun.html_url}`
-        );
+        function sendMessage() {
 
-    } catch (error) {
+            const input = document.getElementById("chat-input");
+            const message = input.value.trim();
 
-        console.error("Playwright execution error:", error);
+            if (!message) return;
 
-        showMessage(
-            `❌ Execution failed!\n\n${error.message}`
-        );
+            addUserMessage(message);
+            input.value = "";
 
-    } finally {
+            const query = message.toLowerCase();
 
-        executionInProgress = false;
-
-        buttons.forEach(button => button.disabled = false);
-    }
-}
-
-
-function runBVT() {
-    return runTests("BVT");
-}
-
-function sendMessage() {
-
-    const input = document.getElementById("chat-input");
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    addUserMessage(message);
-    input.value = "";
-
-    const query = message.toLowerCase();
-
-    if (query.includes("bvt")) {
-        runTests("BVT");
-    }
-    else if (query.includes("regression")) {
-        runTests("Regression");
-    }
-    else if (query.includes("smoke")) {
-        runTests("Smoke");
-    }
-    else if (query.includes("all")) {
-        runTests("All");
-    }
-    else {
-        showMessage(
-            "I can execute BVT, Smoke, Regression and All tests."
-        );
-    }
-}
-</script>
+            if (query.includes("bvt")) {
+                runTests("BVT");
+            }
+            else if (query.includes("regression")) {
+                runTests("Regression");
+            }
+            else if (query.includes("smoke")) {
+                runTests("Smoke");
+            }
+            else if (query.includes("all")) {
+                runTests("All");
+            }
+            else {
+                showMessage(
+                    "I can execute BVT, Smoke, Regression and All tests."
+                );
+            }
+        }
+    </script>
 
 </body>
+
 </html>
