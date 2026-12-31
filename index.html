@@ -1097,60 +1097,47 @@ function addUserMessage(message) {
     messages.scrollTop = messages.scrollHeight;
 }
 
-async function runTests(suite) {
-
-    if (executionInProgress) {
-        showMessage("⚠️ Another execution is already in progress.");
-        return;
-    }
-
-    executionInProgress = true;
+async function runBVT() {
+    showMessage(
+        "🚀 Starting BVT execution...\n\n" +
+        "Application: Demo Web Shop\n" +
+        "Connecting to GitHub Actions..."
+    );
 
     try {
-        showMessage(
-            `🚀 Starting ${suite} execution...\n\n` +
-            "Application: Demo Web Shop\n" +
-            "Connecting to GitHub Actions..."
+        const response = await fetch(
+            "YOUR_BACKEND_API_URL/api/run-bvt",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    branch: "main",
+                    testSuite: "BVT",
+                    environment: "Test"
+                })
+            }
         );
-
-        const startTime = new Date().toISOString();
-
-        const response = await fetch(`${API_URL}/run`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                suite: suite,
-                branch: "main",
-                environment: "Test"
-            })
-        });
-
-        const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Unable to trigger workflow");
+            throw new Error(`HTTP Error: ${response.status}`);
         }
 
+        const result = await response.json();
+
         showMessage(
-            `✅ GitHub Actions triggered successfully!\n\n` +
-            `Suite: ${suite}\n` +
-            `Branch: main\n` +
-            "Status: Running..."
+            "✅ BVT execution started!\n\n" +
+            "Run ID: " + result.runId
         );
 
-        await pollTestResults("main", data.dispatched_at || startTime);
-
     } catch (error) {
-
         showMessage(
             "❌ Execution failed to start.\n\n" +
             error.message
         );
 
-    } finally {
-        executionInProgress = false;
+        console.error(error);
     }
 }
 
