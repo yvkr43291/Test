@@ -424,3 +424,24 @@ body {
     color: #2e7d32;
     font-weight: bold;
 }
+
+#rightClickBox {
+    width: 200px;
+    padding: 20px;
+    background: #0070f3;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    cursor: context-menu;
+    user-select: none;
+}
+
+#rightClickResult {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 5px;
+    font-weight: bold;
+}
