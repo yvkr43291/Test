@@ -59,6 +59,7 @@ th {
     background-color: #f0f0f0;
 }
 
+/* Push page content left of nav */
 
 #playwright-nav {
     position: fixed;
@@ -66,16 +67,17 @@ th {
     left: 0;
     width: 220px;
     height: 100%;
-    background: #f8f9fa;
-    border-right: 1px solid #ddd;
+    background: #0B1F3A;
+    border-right: 1px solid #1E3A5F;
     padding: 20px 10px;
     font-family: Arial, sans-serif;
+    box-sizing: border-box;
 }
 
 #playwright-nav h3 {
     margin-top: 0;
     font-size: 18px;
-    color: #0070f3;
+    color: #FFFFFF;
     text-align: center;
 }
 
@@ -91,7 +93,7 @@ th {
 
 #playwright-nav ul li a {
     text-decoration: none;
-    color: #333;
+    color: #E2E8F0;
     padding: 6px 10px;
     display: block;
     border-radius: 4px;
@@ -99,8 +101,8 @@ th {
 }
 
 #playwright-nav ul li a:hover {
-    background: #0070f3;
-    color: #fff;
+    background: #2563EB;
+    color: #FFFFFF;
 }
 
 /* Push page content right of nav */
