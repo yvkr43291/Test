@@ -124,9 +124,9 @@ body {
 .brand-banner {
     display: block;
     width: 100%;
-    max-height: 300px;
-    object-fit: cover;
-    border-radius: 8px;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 .social-links {
