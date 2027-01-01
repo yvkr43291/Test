@@ -1,16 +1,16 @@
 {
-  "runId": "53011612204",
-  "runNumber": "19",
-  "testSuite": "BVT",
+  "runId": "53017386947",
+  "runNumber": "21",
+  "testSuite": "Smoke",
   "branch": "main",
   "environment": "Test",
-  "commit": "a190737b4ed062189b6a86abe442dbe4e58d22d4",
-  "total": 14,
-  "passed": 14,
+  "commit": "1dad1f36db0a6475e1dd5a258673b7b62f1e643b",
+  "total": 13,
+  "passed": 13,
   "failed": 0,
   "skipped": 0,
   "flaky": 1,
   "conclusion": "success",
-  "createdAt": "2026-12-31T17:53:02.335Z",
-  "htmlUrl": "https://github.com/yvkr43291/Test/actions/runs/53011612204"
+  "createdAt": "2026-12-31T18:33:20.049Z",
+  "htmlUrl": "https://github.com/yvkr43291/Test/actions/runs/53017386947"
 }
