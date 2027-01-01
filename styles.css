@@ -44,22 +44,6 @@ section {
     font-weight: 600;
 }
 
-.page-header {
-    background: #F1F5F9;
-    color: #163B65;
-    padding: 12px 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: none;
-    border: 1px solid #DCE5EF;
-}
-
-.header-top {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin-bottom: 0;
-}
 
 h2 {
     color: #0066cc;
@@ -175,30 +159,56 @@ body {
     margin-bottom: 12px;
 }
 
+.page-header {
+    background: transparent;
+    min-height: 0;
+    padding: 10px 20px;
+    margin: 0 0 12px;
+    box-shadow: none;
+}
+
+.header-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
 /* Header Social Links */
 .social-links {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .social-links a {
-    font-size: 25px;
-    color: #0070f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+    background: #FFFFFF;
+    border: 1px solid #DCE5EF;
+    border-radius: 10px;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
-.social-links a:hover {
-    transform: translateY(-3px);
-}
-
-.social-links a:first-child:hover {
+/* LinkedIn */
+.social-links a:first-child {
     color: #0A66C2;
 }
 
-.social-links a:last-child:hover {
+/* YouTube */
+.social-links a:last-child {
     color: #FF0000;
+}
+
+/* Hover Effect */
+.social-links a:hover {
+    transform: translateY(-4px);
+    background: #E8F1FC;
+    box-shadow: 0 4px 10px rgba(30, 64, 110, 0.15);
 }
 
 .highlight {
