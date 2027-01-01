@@ -1,16 +1,16 @@
 {
-  "runId": "53115306757",
-  "runNumber": "22",
-  "testSuite": "Regression",
+  "runId": "53116583199",
+  "runNumber": "23",
+  "testSuite": "All",
   "branch": "main",
   "environment": "Test",
-  "commit": "327bc2ef4912758f5e217983ac750890996a2549",
-  "total": 13,
-  "passed": 13,
+  "commit": "ee600c67bf8b7f6adb7f2ed477d66a1f4d8cad95",
+  "total": 14,
+  "passed": 14,
   "failed": 0,
   "skipped": 0,
   "flaky": 1,
   "conclusion": "success",
-  "createdAt": "2027-01-01T08:52:44.866Z",
-  "htmlUrl": "https://github.com/yvkr43291/Test/actions/runs/53115306757"
+  "createdAt": "2027-01-01T09:04:34.901Z",
+  "htmlUrl": "https://github.com/yvkr43291/Test/actions/runs/53116583199"
 }
