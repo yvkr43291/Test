@@ -15,6 +15,36 @@ section {
     background-color: #FFFFFF;
 }
 
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, #0B1F3A, #1E40AF);
+    color: #FFFFFF;
+    padding: 25px 30px;
+    margin: 20px 22px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.welcome-banner h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+}
+
+.welcome-banner p {
+    font-size: 16px;
+    margin: 0 0 12px;
+    color: #DBEAFE;
+}
+
+.welcome-banner span {
+    font-size: 13px;
+    color: #BFDBFE;
+    font-weight: 600;
+}
+
+
 h2 {
     color: #0066cc;
     margin-top: 0;
