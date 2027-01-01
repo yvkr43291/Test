@@ -44,6 +44,25 @@ section {
     font-weight: 600;
 }
 
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, #102D50, #2563EB);
+    color: #FFFFFF;
+    padding: 30px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #E0ECFF;
+}
 
 h2 {
     color: #0066cc;
