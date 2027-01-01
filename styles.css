@@ -1,13 +1,18 @@
+/* Main Page - Light Blue Grey */
 body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
+    background-color: #F1F5F9;
 }
 
+/* Main content sections */
+main,
 section {
-    border: 1px solid #ccc;
-    margin-bottom: 20px;
-    padding: 15px;
-    border-radius: 8px;
+    background-color: transparent;
+}
+
+/* Demo cards and content containers */
+.demo-container,
+.card {
+    background-color: #FFFFFF;
 }
 
 h2 {
