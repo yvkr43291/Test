@@ -261,10 +261,14 @@ document.getElementById('downloadLink').addEventListener('click', (event) => {
     downloadResult.textContent = 'Download initiated!';
 });
 
-const box = document.getElementById('rightClickBox');
-box.addEventListener('contextmenu', (e) => {
-    e.preventDefault(); // prevent default browser menu
-    document.getElementById('rightClickResult').textContent = 'Right-click detected!';
+const rightClickBox = document.getElementById("rightClickBox");
+const rightClickResult = document.getElementById("rightClickResult");
+
+rightClickBox.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+
+    rightClickResult.textContent = "Right-click action performed successfully!";
+    rightClickResult.style.display = "block";
 });
 
 const modal = document.getElementById('myModal');
