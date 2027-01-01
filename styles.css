@@ -44,24 +44,21 @@ section {
     font-weight: 600;
 }
 
-/* Page Header */
 .page-header {
-    background: linear-gradient(135deg, #102D50, #2563EB);
-    color: #FFFFFF;
-    padding: 30px 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
+    background: #F1F5F9;
+    color: #163B65;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: none;
+    border: 1px solid #DCE5EF;
 }
 
-.page-header h1 {
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.page-header p {
-    font-size: 16px;
-    color: #E0ECFF;
+.header-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 0;
 }
 
 h2 {
