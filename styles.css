@@ -3,10 +3,18 @@ body {
     background-color: #F1F5F9;
 }
 
-/* Main content sections */
-main,
-section {
+/* Main content */
+main {
     background-color: transparent;
+}
+
+/* White demo cards */
+section {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
 /* Demo cards and content containers */
@@ -209,6 +217,29 @@ body {
     transform: translateY(-4px);
     background: #E8F1FC;
     box-shadow: 0 4px 10px rgba(30, 64, 110, 0.15);
+}
+
+section h2 {
+    color: #1769AA;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #D6E8FA;
+    letter-spacing: 0.3px;
+}
+
+/* Section description */
+section p {
+    color: #526273;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Consistent section spacing */
+section {
+    margin-bottom: 25px;
 }
 
 .highlight {
