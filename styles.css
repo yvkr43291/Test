@@ -11,8 +11,9 @@ section {
 }
 
 h2 {
-    color: #0070f3;
+    color: #0066cc;
     margin-top: 0;
+    font-weight: 600;
 }
 
 input,
@@ -121,7 +122,7 @@ body {
     margin-bottom: 12px;
 }
 
-
+/* Header Social Links */
 .social-links {
     display: flex;
     align-items: center;
@@ -130,9 +131,9 @@ body {
 
 .social-links a {
     font-size: 25px;
-    color: #ffffff;
+    color: #0070f3;
     text-decoration: none;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .social-links a:hover {
