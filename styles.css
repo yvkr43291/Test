@@ -602,23 +602,19 @@ section {
 }
 
 
-/* =====================================
-   MOBILE RESPONSIVE DESIGN
-===================================== */
+/* =========================================
+   FINAL RESPONSIVE LAYOUT
+   Desktop + Tablet + Mobile
+========================================= */
 
+/* Common settings */
 * {
     box-sizing: border-box;
 }
 
 html {
     width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-    margin: 0;
-    font-family: Arial, sans-serif;
+    max-width: 100%;
 }
 
 img {
@@ -626,17 +622,128 @@ img {
     height: auto;
 }
 
-/* Mobile and Small Screens */
-@media screen and (max-width: 480px) {
+/* =========================================
+   DESKTOP / LAPTOP
+========================================= */
 
-    /* Remove desktop sidebar positioning */
+@media screen and (min-width: 769px) {
+
     body {
-        margin-left: 0;
+        width: auto;
+        margin: 0 0 0 240px;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    #playwright-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 220px;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    main {
         width: 100%;
+        min-width: 0;
+        padding: 0 20px;
+    }
+
+    .page-header {
+        width: 100%;
+        padding: 10px 20px;
+    }
+
+    .welcome-banner {
+        width: auto;
+        margin: 20px 20px 30px;
+    }
+
+    section {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 25px;
+        padding: 24px;
+    }
+
+    #and-or-locators .live-demo-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(220px, 100%), 1fr)
+        );
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+
+    body {
+        width: 100%;
+        margin: 0;
         padding: 0;
     }
 
-    /* Sidebar */
+    #playwright-nav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    #playwright-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 12px;
+    }
+
+    #playwright-nav ul li {
+        margin: 0;
+    }
+
+    main {
+        width: 100%;
+        padding: 0 12px;
+    }
+
+    .page-header {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .welcome-banner {
+        margin: 15px 10px 20px;
+        padding: 22px;
+    }
+
+    section {
+        width: 100%;
+        margin: 0 0 20px;
+        padding: 20px;
+    }
+
+    #and-or-locators .live-demo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
     #playwright-nav {
         position: relative;
         width: 100%;
@@ -648,7 +755,6 @@ img {
 
     #playwright-nav h3 {
         font-size: 18px;
-        margin: 5px 0 12px;
     }
 
     #playwright-nav ul {
@@ -667,7 +773,11 @@ img {
         font-size: 14px;
     }
 
-    /* Header */
+    main {
+        width: 100%;
+        padding: 0 10px;
+    }
+
     .page-header {
         width: 100%;
         padding: 10px;
@@ -682,10 +792,9 @@ img {
         gap: 15px;
     }
 
-    /* Welcome Banner */
     .welcome-banner {
-        width: calc(100% - 20px);
-        margin: 10px auto 20px;
+        width: 100%;
+        margin: 10px 0 20px;
         padding: 20px 15px;
     }
 
@@ -699,15 +808,9 @@ img {
         line-height: 1.6;
     }
 
-    /* Main Sections */
-    main {
-        width: 100%;
-        padding: 0;
-    }
-
     section {
-        width: calc(100% - 20px);
-        margin: 10px auto 18px;
+        width: 100%;
+        margin: 0 0 18px;
         padding: 15px;
         border-radius: 10px;
     }
@@ -715,8 +818,6 @@ img {
     section h2 {
         font-size: 19px;
         line-height: 1.4;
-        margin-bottom: 12px;
-        padding-bottom: 10px;
     }
 
     section p {
@@ -724,7 +825,6 @@ img {
         line-height: 1.6;
     }
 
-    /* Inputs */
     input,
     select,
     textarea {
@@ -734,7 +834,6 @@ img {
         padding: 10px;
     }
 
-    /* Buttons */
     button {
         max-width: 100%;
         min-height: 42px;
@@ -742,23 +841,19 @@ img {
         font-size: 14px;
     }
 
-    /* Tables */
+    /* Tables scroll independently */
     table {
+        display: block;
         width: 100%;
-        min-width: 500px;
-    }
-
-    /* Enable horizontal scrolling for tables */
-    section {
+        max-width: 100%;
         overflow-x: auto;
+        white-space: nowrap;
     }
 
-    /* Demo Grid */
     #and-or-locators .live-demo-grid {
         grid-template-columns: 1fr;
     }
 
-    /* Drag and Drop */
     #dragContainer {
         flex-wrap: wrap;
         gap: 10px;
@@ -769,73 +864,21 @@ img {
         max-width: 100%;
     }
 
-    /* Right Click Demo */
     #rightClickBox {
         max-width: 100%;
     }
 
-    /* Modal */
     #myModal > div {
         width: calc(100% - 40px);
         max-width: 300px;
         margin: 35% auto;
     }
 
-    /* Sample Images */
-    .sample-image {
-        width: 100%;
-        height: auto;
-    }
-}
-
-
-
-/* =====================================
-   DESKTOP / LAPTOP RESPONSIVE FIX
-===================================== */
-
-@media screen and (min-width: 481px) {
-
-    body {
-        width: auto;
-        margin-left: 240px;
-        margin-right: 0;
-        padding: 0;
+    .inline-style-7 {
+        flex-wrap: wrap;
     }
 
-    #playwright-nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 220px;
-        height: 100vh;
-        overflow-y: auto;
-    }
-
-    main {
-        width: auto;
-        min-width: 0;
-        margin: 0;
-        padding: 0 15px;
-    }
-
-    .page-header {
-        width: 100%;
-    }
-
-    .welcome-banner {
-        width: auto;
-        margin: 20px 15px 30px;
-    }
-
-    section {
-        width: 100%;
-        max-width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    img {
+    .inline-style-16 {
         max-width: 100%;
     }
 }
