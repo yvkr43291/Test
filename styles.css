@@ -600,3 +600,150 @@ section {
     margin: 15px auto;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
+
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
+/* Common responsive settings */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+
+    #playwright-nav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    #playwright-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+    }
+
+    #playwright-nav ul li {
+        list-style: none;
+    }
+
+    .page-header {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .welcome-banner {
+        width: 100%;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .welcome-banner h1 {
+        font-size: clamp(24px, 5vw, 34px);
+    }
+
+    section {
+        width: calc(100% - 24px);
+        max-width: 100%;
+        margin: 12px auto;
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+
+    #playwright-nav {
+        padding: 12px;
+    }
+
+    #playwright-nav h3 {
+        font-size: 19px;
+    }
+
+    #playwright-nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    #playwright-nav ul li a {
+        display: block;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .header-top {
+        justify-content: center;
+    }
+
+    .social-links {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .welcome-banner {
+        padding: 22px 12px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
+
+    .welcome-banner p {
+        font-size: 14px;
+    }
+
+    section {
+        width: calc(100% - 20px);
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 40px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+}
